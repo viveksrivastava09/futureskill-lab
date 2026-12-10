@@ -415,7 +415,7 @@
     var ctx = canvas.getContext("2d");
     var C = 144, R = 96, N = C * R;            // model grid
     var SCALE = canvas.width / C;              // 5 px per cell on a 720 x 480 canvas
-    var KM_NS = 1500;                          // illustrative north–south extent
+    var KM_NS = 1500;                          // illustrative north-south extent
     var off = document.createElement("canvas"); off.width = C; off.height = R;
     var octx = off.getContext("2d");
     var img = octx.createImageData(C, R);
@@ -545,8 +545,8 @@
         $("#statElev").textContent = Math.round(s1.elev).toLocaleString("en-CA") + " m";
         $("#statElevDelta").textContent = warming === 0 ? "above sea level" : (de >= 0 ? "+" : "−") + Math.abs(Math.round(de)) + " m vs today";
       } else {
-        $("#statShift").textContent = "—";
-        $("#statElev").textContent = "—";
+        $("#statShift").textContent = "-";
+        $("#statElev").textContent = "-";
         $("#statElevDelta").textContent = "no suitable habitat left";
       }
     }

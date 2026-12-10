@@ -182,7 +182,7 @@
     }
 
     // Reference library: stands whose cause is known (30 per class, clean imagery),
-    // with start years spread evenly across 1992–2020
+    // with start years spread evenly across 1992-2020
     var refs = [], rr = rng(4242);
     ORDER.forEach(function (cls) {
       for (var i = 0; i < 30; i++) {
@@ -526,7 +526,7 @@
     }
     function describe(cl, short) {
       var d = delta(cl, year), ev = cl.ev;
-      var evs = !ev ? "none" : ev.type === "regrow" ? EVNAME.regrow : EVNAME[ev.type] + " (" + (ev.type === "defol" ? "2014–2018" : ev.y) + ")";
+      var evs = !ev ? "none" : ev.type === "regrow" ? EVNAME.regrow : EVNAME[ev.type] + " (" + (ev.type === "defol" ? "2014-2018" : ev.y) + ")";
       var line = "Canopy " + Math.round(cl.cv[0]) + "% in 1986 → " + Math.round(cl.cv[year - Y0]) + "% in " + year + " (" + fmtD(d) + ")";
       if (short) return "<b>Cell " + esc(cl.id) + " · " + cl.basin + "</b><span>" + line + "</span>";
       return "<b>Cell " + esc(cl.id) + " · " + cl.basin + " sub-basin</b>" +

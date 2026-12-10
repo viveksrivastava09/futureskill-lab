@@ -18,6 +18,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/logo-mark.png" type="image/png" sizes="400x400">
+  <link rel="apple-touch-icon" href="assets/img/logo-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -98,7 +100,7 @@
         </ul>
       </div>
       <aside class="legend-card reveal" aria-hidden="true">
-        <span class="mono">LIVE LAYER · RISK SURFACE</span>
+        <span class="mono">ILLUSTRATIVE · RISK SURFACE</span>
         <div class="legend-ramp"></div>
         <div class="legend-ends"><span>low</span><span>high</span></div>
         <span class="mono small">Move your cursor to add a hotspot</span>
@@ -111,7 +113,7 @@
       <div class="container impact-grid">
         <div class="stat reveal"><b data-count="10" data-suffix="+">0</b><span>years turning data into decisions</span></div>
         <div class="stat reveal"><b data-count="20" data-suffix="+">0</b><span>peer-reviewed publications</span></div>
-        <div class="stat reveal"><b data-count="870" data-prefix="$" data-suffix="K">0</b><span>competitive funding as PI or co-PI (CAD)</span></div>
+        <div class="stat reveal"><b data-count="870" data-prefix="$" data-suffix="K">0</b><span>competitive research funding as principal or co-investigator (CAD)</span></div>
         <div class="stat reveal"><b data-count="204" data-prefix="~$" data-suffix="M">0</b><span>a year: what Prairie crop insect pests cost Canada (first national estimate)</span></div>
         <div class="stat reveal"><b data-count="99" data-suffix="%">0</b><span>accuracy of a forest pest early-warning model</span></div>
         <div class="stat reveal"><b data-count="1.35" data-decimals="2" data-suffix="M+">0</b><span>spatial features cleaned for old-growth analysis</span></div>
@@ -231,7 +233,7 @@
                 <div class="demo-info">
                   <h3>Disturbance detective</h3>
                   <p class="q">“Was it bark beetles, fire or logging, and when?”</p>
-                  <p>Each forest stand leaves a 36-year record in Landsat imagery. This model compares a stand's Normalized Burn Ratio (NBR) record with a library of stands whose cause is known, and the closest matches vote. That is time-series k-nearest-neighbour classification, the method behind my 99%-accurate provincial pest early-warning model, applied here to synthetic satellite records.</p>
+                  <p>Each forest stand leaves a 36-year record in Landsat imagery. This model compares a stand's Normalized Burn Ratio (NBR) record with a library of stands whose cause is known, and the closest matches vote. That is time-series k-nearest-neighbour classification, the method behind my 99%-accurate provincial pest early-warning model, applied here to synthetic satellite records. Closeness is measured with dynamic time warping, so two stands still match when the same disturbance started a year or two apart.</p>
                   <p>Click a stand to see its record and the neighbours that voted. Then add haze and cloud and watch the accuracy fall: cleaning the imagery matters as much as the model.</p>
                 </div>
                 <div class="demo-info">
@@ -273,7 +275,7 @@
                 <div class="split-2">
                   <div class="col">
                     <div class="acc-row">
-                      <div class="acc"><span>Accuracy</span><b id="knnAcc">–</b></div>
+                      <div class="acc"><span>Accuracy</span><b id="knnAcc">-</b></div>
                       <p class="acc-note" id="knnAccNote">&nbsp;</p>
                     </div>
                     <div class="gridmap-box"><svg id="knnMap" role="img" aria-label="Grid map of a synthetic forest landscape. Each square is a stand, coloured by the selected view. Use the arrow keys to move and Enter to choose a stand."></svg></div>
@@ -282,7 +284,7 @@
                   <div class="col">
                     <div class="hex-info" id="knnInfo" aria-live="polite">Click or tap a stand to see why the model chose its cause.</div>
                     <figure class="mini-chart knn-chart">
-                      <figcaption>NBR record of the selected stand and the neighbours that voted, 1990–2025</figcaption>
+                      <figcaption>NBR record of the selected stand and the neighbours that voted, 1990-2025</figcaption>
                       <div class="fig" id="knnFig"></div>
                     </figure>
                     <details class="table-view">
@@ -309,9 +311,9 @@
             <div class="proof-grid">
               <div><b>Province-wide</b><span>BC Bark Beetle Data Hub, portal and field apps, designed and built for the Ministry of Forests</span></div>
               <div><b>99%</b><span>classification accuracy of a forest pest early-warning model</span></div>
-              <div><b>$290K</b><span>in forest pest research grants as PI or co-PI (fRI Research, BC Ministry of Forests)</span></div>
+              <div><b>$290K</b><span>in forest pest research grants as principal or co-investigator (fRI Research, BC Ministry of Forests)</span></div>
             </div>
-            <a class="btn btn-magnet" href="#contact" data-topic="Forest health or pest risk">Talk about your forest <span aria-hidden="true">→</span></a>
+            <a class="btn btn-magnet" href="#contact" data-topic="A forest health, pest or disturbance tool">Talk about your forest <span aria-hidden="true">→</span></a>
           </div>
         </div>
 
@@ -357,9 +359,9 @@
                   <button type="button" class="btn btn-small" id="wsWatch" aria-pressed="false">Build watch list</button>
                 </div>
                 <div class="calc-stats ws-stats">
-                  <div><span>Forest with canopy loss</span><b id="wsLoss">–</b><small>10+ points below 1986</small></div>
-                  <div><span>Forest with canopy gain</span><b id="wsGain">–</b><small>10+ points above 1986</small></div>
-                  <div><span>Mean canopy cover</span><b id="wsMean">–</b><small id="wsMeanNote">&nbsp;</small></div>
+                  <div><span>Forest with canopy loss</span><b id="wsLoss">-</b><small>10+ points below 1986</small></div>
+                  <div><span>Forest with canopy gain</span><b id="wsGain">-</b><small>10+ points above 1986</small></div>
+                  <div><span>Mean canopy cover</span><b id="wsMean">-</b><small id="wsMeanNote">&nbsp;</small></div>
                 </div>
                 <div class="split-2">
                   <div class="col">
@@ -406,7 +408,7 @@
               <div><b>3 indices</b><span>NDVI, EVI and NBR from Landsat and Sentinel-2, computed by a tested Python tool</span></div>
               <div><b>Every year</b><span>update designed so in-house staff can repeat it</span></div>
             </div>
-            <a class="btn btn-magnet" href="#contact" data-topic="Watershed or forest health monitoring">Talk about your watershed <span aria-hidden="true">→</span></a>
+            <a class="btn btn-magnet" href="#contact" data-topic="Watershed or canopy monitoring">Talk about your watershed <span aria-hidden="true">→</span></a>
           </div>
         </div>
 
@@ -469,9 +471,9 @@
                 </div>
                 <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
                 <div class="calc-stats">
-                  <div><span>Economic injury level</span><b id="oEIL">–</b><small>pests per sample</small></div>
-                  <div><span>Action threshold</span><b id="oET">–</b><small>set at 80% of EIL in this demo</small></div>
-                  <div><span>Net return of spraying</span><b id="oNet">–</b><small id="oNetField">&nbsp;</small></div>
+                  <div><span>Economic injury level</span><b id="oEIL">-</b><small>pests per sample</small></div>
+                  <div><span>Action threshold</span><b id="oET">-</b><small>set at 80% of EIL in this demo</small></div>
+                  <div><span>Net return of spraying</span><b id="oNet">-</b><small id="oNetField">&nbsp;</small></div>
                 </div>
                 <figure class="mini-chart">
                   <figcaption>Net return from spraying ($/ac) by pest count</figcaption>
@@ -527,7 +529,7 @@
                 </div>
                 <div class="hex-legend" id="hexLegend"></div>
                 <div class="hex-info" id="hexInfo" aria-live="polite">Hover or tap a hexagon for details. Reports are pooled into hexagons, so no individual farm is ever shown.</div>
-                <p class="demo-note">Synthetic region and reports. The privacy design (GPS optional, reports pooled to hexagons) follows good practice for farmer-reported data, the same practice used in the IRIS research project.</p>
+                <p class="demo-note">Synthetic region and reports. For simplicity the pest layer combines all pests into one score; a real map gives each pest its own layer and threshold. The privacy design (GPS optional, reports pooled to hexagons) follows good practice for farmer-reported data, the same practice used in the IRIS research project.</p>
               </div>
             </div>
           </div>
@@ -558,9 +560,9 @@
                   <label class="mini-range"><span>Emergence threshold <output id="ddThrOut">600 DD</output></span><input type="range" id="ddThr" min="150" max="1500" step="25" value="600"></label>
                 </div>
                 <div class="calc-stats dd-stats">
-                  <div><span>Predicted emergence</span><b id="ddDate">–</b><small id="ddDiff">&nbsp;</small></div>
-                  <div><span>Start scouting by</span><b id="ddScout">–</b><small>a week before emergence</small></div>
-                  <div><span>Average year</span><b id="ddNormal">–</b><small>same threshold</small></div>
+                  <div><span>Predicted emergence</span><b id="ddDate">-</b><small id="ddDiff">&nbsp;</small></div>
+                  <div><span>Start scouting by</span><b id="ddScout">-</b><small>a week before emergence</small></div>
+                  <div><span>Average year</span><b id="ddNormal">-</b><small>same threshold</small></div>
                 </div>
                 <figure class="dd-chart">
                   <figcaption>Cumulative degree-days from April 1, this season vs an average year</figcaption>
@@ -647,9 +649,9 @@
             <div class="slider-ticks mono" aria-hidden="true"><span>today</span><span>+1</span><span>+2</span><span>+3</span><span>+4 °C</span></div>
             <label class="check"><input type="checkbox" id="showToday" checked> Outline today's range</label>
             <div class="lab-stats">
-              <div><span class="mono">Suitable area</span><b id="statArea">–</b><small id="statAreaDelta">&nbsp;</small></div>
-              <div><span class="mono">Range centre moves</span><b id="statShift">–</b><small>north, relative to today</small></div>
-              <div><span class="mono">Mean elevation of range</span><b id="statElev">–</b><small id="statElevDelta">&nbsp;</small></div>
+              <div><span class="mono">Suitable area</span><b id="statArea">-</b><small id="statAreaDelta">&nbsp;</small></div>
+              <div><span class="mono">Range centre moves</span><b id="statShift">-</b><small>north, relative to today</small></div>
+              <div><span class="mono">Mean elevation of range</span><b id="statElev">-</b><small id="statElevDelta">&nbsp;</small></div>
             </div>
             <div class="lab-legend" aria-hidden="true"><span>unsuitable</span><i></i><span>highly suitable</span></div>
             <button class="btn btn-ghost btn-small" id="playWarming" type="button">▶ Animate 0 → 4 °C</button>
@@ -664,14 +666,14 @@
         <header class="section-head reveal">
           <p class="kicker">Evidence behind the work</p>
           <h2 id="research-title">Research, funding and publications</h2>
-          <p>Peer-reviewed methods, used in operational tools. About CAD $870,000 in competitive funding across six grants as principal or co-principal investigator.</p>
+          <p>Peer-reviewed methods, used in operational tools. About CAD $870,000 in competitive funding across six grants as principal or co-investigator.</p>
         </header>
 
         <div class="research-grid">
           <figure class="card chart-card reveal" aria-labelledby="grantsTitle">
             <figcaption>
-              <h3 id="grantsTitle">Competitive funding secured as PI or co-PI, by grant (CAD)</h3>
-              <p class="mono small">2018–2028 · total ≈ $870K</p>
+              <h3 id="grantsTitle">Competitive research funding by grant, as principal or co-investigator (CAD)</h3>
+              <p class="mono small">2018-2028 · total ≈ $870K</p>
             </figcaption>
             <div class="bars" id="grantBars"></div>
             <details class="table-view">
@@ -749,7 +751,7 @@
           </div>
           <div class="pillars reveal">
             <div><b>Rigorous</b><span>Peer-reviewed methods, validated models, quantified uncertainty.</span></div>
-            <div><b>Practical</b><span>Tools people use: portals, apps and dashboards, not just reports.</span></div>
+            <div><b>Practical</b><span>Tools people use day to day: portals, field apps and dashboards.</span></div>
             <div><b>Accountable</b><span>Scope, budget and timeline managed; every figure traceable.</span></div>
           </div>
         </div>
@@ -767,7 +769,7 @@
         </div>
         <div>
           <h3 class="mono">Service to the field</h3>
-          <p>Associate Editor, <i>Management of Biological Invasions</i> (2023–). Guest Editor, <i>Frontiers in Insect Science</i> (2022–23). Reviewer for 13 journals, including <i>Journal of Applied Ecology</i> and <i>Science of the Total Environment</i>.</p>
+          <p>Associate Editor, <i>Management of Biological Invasions</i> (2023-present). Guest Editor, <i>Frontiers in Insect Science</i> (2022-23). Reviewer for 13 journals, including <i>Journal of Applied Ecology</i> and <i>Science of the Total Environment</i>.</p>
         </div>
         <div>
           <h3 class="mono">Funders, partners &amp; employers</h3>

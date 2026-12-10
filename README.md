@@ -7,10 +7,12 @@ A fast, static website for FutureSkill Lab Ltd. with no build step, no framework
 ```
 website/
 ├── index.html              the page
+├── 404.html                friendly "page not found" page
+├── robots.txt, sitemap.xml help search engines find the site
 ├── .nojekyll               tells GitHub Pages to serve files as they are
 ├── assets/
 │   ├── css/style.css       all styling
-│   ├── js/data.js          ← ALL CONTENT: projects, publications, grants, timeline, contact email
+│   ├── js/data.js          ALL CONTENT: projects, publications, grants, timeline, contact email
 │   ├── js/main.js          site interactions (hero map, climate model, filters, pop-ups, funding chart)
 │   ├── js/agri.js          farm tools: spray calculator, field-report hex map, degree-day forecast
 │   ├── js/tools.js         sector tabs, forest disturbance classifier, watershed canopy explorer
@@ -33,16 +35,16 @@ This folder is already a Git repository with everything committed, so there is n
    - **Untick "Keep this code private".** Pages on a free account needs a public repository.
    - Click **Publish repository**.
 4. On github.com, open the repository: **Settings → Pages**. Under *Build and deployment* choose **Source: Deploy from a branch**, **Branch: main**, folder **/ (root)**, then **Save**.
-5. Wait 1–2 minutes and refresh that page. It shows **"Your site is live at https://viveksrivastava09.github.io/futureskill-lab/"**.
+5. Wait 1-2 minutes and refresh that page. It shows **"Your site is live at https://viveksrivastava09.github.io/futureskill-lab/"**.
 
 **Updating later:** edit the files, then in GitHub Desktop write a short summary, click **Commit to main**, then **Push origin**. The site updates in a minute or two.
 
-**If you choose a different repository name**, search `index.html` for `viveksrivastava09.github.io/futureskill-lab` and change all four addresses to match.
+**If you choose a different repository name or a custom domain**, search the folder for `futureskill-lab` and update the addresses in `index.html` (four), `robots.txt`, `sitemap.xml` and `404.html` to match.
 
 ## A nicer address (optional)
 
 - **Free:** create a free GitHub organization named, for example, `futureskill-lab`, and publish the repository there as `futureskill-lab.github.io`. The site is then at `https://futureskill-lab.github.io`.
-- **Own domain (about $15–25 a year):** buy e.g. `futureskilllab.ca` (`.ca` needs a Canadian presence, which you have). In **Settings → Pages → Custom domain** enter it and save, add the DNS records GitHub lists at your registrar, and tick **Enforce HTTPS** once it is offered.
+- **Own domain (about $15-25 a year):** buy e.g. `futureskilllab.ca` (`.ca` needs a Canadian presence, which you have). In **Settings → Pages → Custom domain** enter it and save, add the DNS records GitHub lists at your registrar, and tick **Enforce HTTPS** once it is offered.
 - Either way, update the four addresses in `index.html` (see above) so LinkedIn previews keep working.
 
 ## After it's live

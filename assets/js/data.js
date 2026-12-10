@@ -22,7 +22,7 @@ window.SITE = {
       id: "iris",
       title: "IRIS: Insect Risk Intelligence System",
       status: "current",
-      years: "2025 – 2028",
+      years: "2025-2028",
       sectors: ["agriculture"],
       role: "Co-principal investigator · lead for models, maps, portal and field app",
       with: "Agriculture and Agri-Food Canada (Saskatoon) · Saskatchewan Agriculture Development Fund",
@@ -30,14 +30,14 @@ window.SITE = {
       metric: { value: "22", label: "pest & beneficial taxa in scope" },
       challenge: "Prairie growers, agronomists and regulators need to know where crop pests are likely to establish and spread as the climate warms and pest management options change, including ahead of the 2026 PMRA regulatory review of neonicotinoid seed treatments.",
       did: [
-        "Species distribution models and spread maps for priority Prairie crop pests and their natural enemies, under climate and management scenarios.",
+        "Species distribution models and spread maps for priority Prairie crop pests and their natural enemies, under climate change scenarios.",
         "A bilingual (English/French) Survey123 app for farmers and agronomists to report pests and beneficial insects. It is deployed and collecting reports.",
         "A project ArcGIS Hub with species pages and interactive distribution maps, with public StoryMaps in development.",
         "Privacy by design: GPS sharing is optional, and public maps aggregate reports to hexagons."
       ],
       outcome: [
         "Models and maps in development for 22 pest and beneficial insect taxa (13 pests, 9 beneficial groups).",
-        "Funded by a CAD $320,000 Agriculture Development Fund grant (2025–2028), co-funded by Saskatchewan's oilseed, pulse and wheat commissions. Principal investigators: Tyler Wist and Vivek Srivastava.",
+        "Funded by a CAD $320,000 Agriculture Development Fund grant (2025-2028), co-funded by Saskatchewan's oilseed, pulse and wheat commissions. Principal investigators: Tyler Wist and Vivek Srivastava.",
         "Builds on an earlier CAD $253,000 Western Grains Research Foundation project.",
         "IRIS is publicly funded research. Its tools are delivered through the project, not by FutureSkill Lab."
       ],
@@ -47,7 +47,7 @@ window.SITE = {
       id: "sof",
       title: "State of the Forest reporting platform",
       status: "current",
-      years: "2026 – 2027",
+      years: "2026-2027",
       sectors: ["forests"],
       role: "Consultant, FutureSkill Lab · data architecture, analytics and portal prototype",
       with: "BC Ministry of Forests, Office of the Chief Forester",
@@ -71,7 +71,7 @@ window.SITE = {
       id: "watershed",
       title: "Forest health data hub: Victoria watershed",
       status: "current",
-      years: "2026 – 2027",
+      years: "2026-2027",
       sectors: ["watersheds", "forests"],
       role: "Lead developer · forest health portal and satellite monitoring",
       with: "Victoria watershed managers, with UBC's Forest Insect Disturbance Ecology Lab",
@@ -114,7 +114,7 @@ window.SITE = {
       id: "bbhub",
       title: "BC Bark Beetle Data Hub, portal and field apps",
       status: "completed",
-      years: "2022 – 2025",
+      years: "2022-2025",
       sectors: ["forests"],
       role: "Designer and lead developer",
       with: "BC Ministry of Forests, Office of the Chief Forester",
@@ -136,7 +136,7 @@ window.SITE = {
       id: "forecast",
       title: "Forest health risk forecasting for British Columbia",
       status: "completed",
-      years: "2022 – 2025",
+      years: "2022-2025",
       sectors: ["forests", "research"],
       role: "Research climatologist and data analyst",
       with: "BC Ministry of Forests · University of British Columbia",
@@ -159,7 +159,7 @@ window.SITE = {
       id: "cost",
       title: "What crop insect pests cost Canada",
       status: "completed",
-      years: "2023 – 2025",
+      years: "2023-2025",
       sectors: ["agriculture", "research"],
       role: "Lead author",
       with: "Agriculture and Agri-Food Canada",
@@ -174,13 +174,13 @@ window.SITE = {
         "About CAD $204 million a year, published in the Canadian Journal of Plant Science (2025).",
         "Covered by The Western Producer and Top Crop Manager. The figure is now used to set research funding priorities."
       ],
-      tools: ["Economic analysis", "R", "Literature synthesis"]
+      tools: ["Economic analysis", "Literature synthesis"]
     },
     {
       id: "cropsdm",
       title: "Invasive crop pest risk across North America",
       status: "completed",
-      years: "2022 – 2025",
+      years: "2022-2025",
       sectors: ["agriculture", "research"],
       role: "Co-principal investigator · modelling lead",
       with: "Agriculture and Agri-Food Canada · University of Saskatchewan · Western Grains Research Foundation",
@@ -202,11 +202,11 @@ window.SITE = {
       id: "dodm",
       title: "Dynamic outbreak distribution models",
       status: "completed",
-      years: "2020 – 2024",
+      years: "2020-2024",
       sectors: ["forests", "research"],
       role: "Principal investigator · lead author",
-      with: "University of British Columbia · fRI Research (Federal–Provincial Mountain Pine Beetle Research Program)",
-      summary: "Models that follow insect outbreaks as they move through time, not just where a species could live.",
+      with: "University of British Columbia · fRI Research (Federal-Provincial Mountain Pine Beetle Research Program)",
+      summary: "Models that track where insect outbreaks will be, year by year, as well as where a species could live.",
       metric: { value: "First", label: "DODM for an irruptive folivore" },
       challenge: "Standard species distribution models show where a species could live. Managers dealing with outbreak insects need to know where outbreaks will happen next.",
       did: [
@@ -216,8 +216,7 @@ window.SITE = {
       ],
       outcome: [
         "Two papers in Ecological Modelling (2023, 2024).",
-        "CAD $180,000 research grant as principal investigator.",
-        "The DODM framework now underpins later pest risk work, including IRIS."
+        "CAD $180,000 research grant as principal investigator, with Allan Carroll."
       ],
       tools: ["R", "Machine learning", "Remote sensing", "Phenology models"]
     },
@@ -245,7 +244,7 @@ window.SITE = {
       id: "biosafe",
       title: "bioSAFE: risk mapping for forest invaders",
       status: "completed",
-      years: "2017 – 2020",
+      years: "2017-2020",
       sectors: ["research", "forests"],
       role: "Doctoral researcher",
       with: "University of British Columbia · INRIA (France) · Mitacs",
@@ -256,7 +255,7 @@ window.SITE = {
         "Species distribution models for invasive insects and pathogens, with environmental, human and dispersal predictors.",
         "Tested whether invaders' climatic niches shift between their native and invaded ranges.",
         "Built a road-network spread model of human-mediated dispersal at INRIA, France.",
-        "Measured female flight capability in Asian gypsy moth, and what it means for spread."
+        "Assessed methods for determining female flight capability in Asian gypsy moth, and what it means for spread."
       ],
       outcome: [
         "Papers in Scientific Reports, Biological Invasions, Insects and Forests.",
@@ -270,8 +269,8 @@ window.SITE = {
      topic: "forest" | "agriculture" | "invasion" | "methods" | "ecology"
      note: optional text shown after the venue                               */
   publications: [
-    { year: 2025, authors: "Srivastava, V., Wist, T., & Cárcamo, H.", title: "Prairie crop insect pests: how can we improve our economic impact estimate?", venue: "Canadian Journal of Plant Science, 105, 1–12", topic: "agriculture" },
-    { year: 2024, authors: "Wertman, D. L., Srivastava, V., & Wist, T. J.", title: "Evaluating the establishment potential of cabbage stem flea beetle and pollen beetle in canola-growing regions of North America using ensemble species distribution models", venue: "Journal of Economic Entomology, 117(3), 813–824", topic: "agriculture" },
+    { year: 2025, authors: "Srivastava, V., Wist, T., & Cárcamo, H.", title: "Prairie crop insect pests: how can we improve our economic impact estimate?", venue: "Canadian Journal of Plant Science, 105, 1-12", topic: "agriculture" },
+    { year: 2024, authors: "Wertman, D. L., Srivastava, V., & Wist, T. J.", title: "Evaluating the establishment potential of cabbage stem flea beetle and pollen beetle in canola-growing regions of North America using ensemble species distribution models", venue: "Journal of Economic Entomology, 117(3), 813-824", topic: "agriculture" },
     { year: 2024, authors: "Adhikari, S., Srivastava, V.*, Wist, T., & Eigenbrode, S. D.", title: "Charting the course of invasion: ensemble species distribution models predict the range expansion of a newly invasive aphid pest, _Metopolophium festucae cerealium_, in North America", venue: "Crop Protection, 107042", topic: "agriculture", note: "* shared first authorship" },
     { year: 2024, authors: "Srivastava, V., Tai, R. A., Robert, A. J., & Carroll, A. L.", title: "A dynamic outbreak distribution model (DODM) for an irruptive folivore: the western spruce budworm", venue: "Ecological Modelling, 492, 110737", topic: "forest" },
     { year: 2024, authors: "Hartl, T., Srivastava, V., Prager, S., & Wist, T.", title: "Evaluating climate change scenarios on global pea aphid habitat suitability using species distribution models", venue: "Climate Change Ecology, 100084", topic: "agriculture" },
@@ -284,38 +283,38 @@ window.SITE = {
     { year: 2020, authors: "Liang, W., Tran, L., Grant, J., & Srivastava, V.", title: "Estimating invasion dynamics with geopolitical unit-level records: the optimal method depends on irregularity and stochasticity of spread", venue: "Sustainability, 12(20), 8526", topic: "methods" },
     { year: 2020, authors: "Srivastava, V., Liang, W., Keena, M. A., Roe, A. D., Hamelin, R. C., & Griess, V. C.", title: "Assessing niche shifts and conservatism by comparing the native and post-invasion niches of major forest invasive species", venue: "Insects, 11, 479", topic: "invasion" },
     { year: 2020, authors: "Srivastava, V., Griess, V. C., & Keena, M. A.", title: "Assessing the potential distribution of Asian gypsy moth in Canada: a comparison of two methodological approaches", venue: "Scientific Reports, 10, 22", topic: "invasion" },
-    { year: 2019, authors: "Lafond, V., Lingua, F., Lumnitz, S., Paradis, G., Srivastava, V., & Griess, V. C.", title: "Challenges and opportunities in developing decision support systems for risk assessment and management of forest invasive alien species", venue: "Environmental Reviews, 1–28", topic: "invasion" },
-    { year: 2019, authors: "Srivastava, V., Lafond, V., & Griess, V. C.", title: "Species distribution models (SDM): applications, benefits and challenges in invasive species management", venue: "CAB Reviews, 14, 1–13", topic: "methods" },
-    { year: 2018, authors: "Srivastava, V., Griess, V. C., & Padalia, H.", title: "Mapping invasion potential using ensemble modelling: a case study on _Yushania maling_ in the Darjeeling Himalayas", venue: "Ecological Modelling, 385, 35–44", topic: "invasion" },
-    { year: 2018, authors: "Roe, A. D., Torson, A. S., Bilodeau, G., Bilodeau, P., Blackburn, G. S., … Srivastava, V., … & Paradis, G.", title: "Biosurveillance of forest insects: part I, integration and application of genomic tools to the surveillance of non-native forest insects", venue: "Journal of Pest Science, 1–20", topic: "invasion" },
-    { year: 2018, authors: "Bilodeau, P., Roe, A. D., Bilodeau, G., Blackburn, G. S., Cui, M., … Srivastava, V., … & Paradis, G.", title: "Biosurveillance of forest insects: part II, adoption of genomic tools by end-user communities and barriers to integration", venue: "Journal of Pest Science, 1–12", topic: "invasion" },
+    { year: 2019, authors: "Lafond, V., Lingua, F., Lumnitz, S., Paradis, G., Srivastava, V., & Griess, V. C.", title: "Challenges and opportunities in developing decision support systems for risk assessment and management of forest invasive alien species", venue: "Environmental Reviews, 1-28", topic: "invasion" },
+    { year: 2019, authors: "Srivastava, V., Lafond, V., & Griess, V. C.", title: "Species distribution models (SDM): applications, benefits and challenges in invasive species management", venue: "CAB Reviews, 14, 1-13", topic: "methods" },
+    { year: 2018, authors: "Srivastava, V., Griess, V. C., & Padalia, H.", title: "Mapping invasion potential using ensemble modelling: a case study on _Yushania maling_ in the Darjeeling Himalayas", venue: "Ecological Modelling, 385, 35-44", topic: "invasion" },
+    { year: 2018, authors: "Roe, A. D., Torson, A. S., Bilodeau, G., Bilodeau, P., Blackburn, G. S., … Srivastava, V., … & Paradis, G.", title: "Biosurveillance of forest insects: part I, integration and application of genomic tools to the surveillance of non-native forest insects", venue: "Journal of Pest Science, 1-20", topic: "invasion" },
+    { year: 2018, authors: "Bilodeau, P., Roe, A. D., Bilodeau, G., Blackburn, G. S., Cui, M., … Srivastava, V., … & Paradis, G.", title: "Biosurveillance of forest insects: part II, adoption of genomic tools by end-user communities and barriers to integration", venue: "Journal of Pest Science, 1-12", topic: "invasion" },
     { year: 2015, authors: "Padalia, H., Srivastava, V., & Kushwaha, S. P. S.", title: "How climate change might influence the potential distribution of the weed bushmint (_Hyptis suaveolens_)?", venue: "Environmental Monitoring and Assessment, 187(4), 210", topic: "invasion" },
-    { year: 2014, authors: "Padalia, H., Srivastava, V., & Kushwaha, S. P. S.", title: "Modeling potential invasion range of the alien invasive species _Hyptis suaveolens_ (L.) Poit. in India: comparison of MaxEnt and GARP", venue: "Ecological Informatics, 22, 36–43", topic: "methods" },
+    { year: 2014, authors: "Padalia, H., Srivastava, V., & Kushwaha, S. P. S.", title: "Modeling potential invasion range of the alien invasive species _Hyptis suaveolens_ (L.) Poit. in India: comparison of MaxEnt and GARP", venue: "Ecological Informatics, 22, 36-43", topic: "methods" },
     { year: "In review", authors: "Hartl, T., Srivastava, V.*, Prager, S., & Wist, T.", title: "Integrating thermal tolerance constraints into species distribution models: predicting climate change impacts on pea aphid habitat suitability in North America", venue: "Manuscript in review", topic: "agriculture", note: "* shared first authorship" }
   ],
 
   /* ------------------------------------------------------------------ GRANTS
-     Amounts in CAD. Secured as principal or co-principal investigator.       */
+     Amounts in CAD. Secured as principal or co-investigator.       */
   grants: [
-    { years: "2025–28", funder: "Agriculture Development Fund (Saskatchewan)", title: "Forecasting prairie crop pest impacts; IRIS", amount: 320000 },
-    { years: "2022–25", funder: "Western Grains Research Foundation", title: "High-priority invasive species range expansion", amount: 253000 },
-    { years: "2021–23", funder: "Federal–Provincial MPB Research Program (fRI Research)", title: "Mountain pine beetle boreal invasion potential", amount: 180000 },
-    { years: "2023–25", funder: "BC Ministry of Forests", title: "Bark beetle, fire, drought and defoliator synergies", amount: 60000 },
-    { years: "2023–25", funder: "BC Ministry of Forests", title: "Western balsam bark beetle dynamics", amount: 50000 },
+    { years: "2025-28", funder: "Agriculture Development Fund (Saskatchewan)", title: "Forecasting prairie crop pest impacts; IRIS", amount: 320000 },
+    { years: "2022-25", funder: "Western Grains Research Foundation", title: "High-priority invasive species range expansion", amount: 253000 },
+    { years: "2021-23", funder: "Federal-Provincial MPB Research Program (fRI Research)", title: "Mountain pine beetle boreal invasion potential", amount: 180000 },
+    { years: "2023-25", funder: "BC Ministry of Forests", title: "Bark beetle, fire, drought and defoliator synergies", amount: 60000 },
+    { years: "2023-25", funder: "BC Ministry of Forests", title: "Western balsam bark beetle dynamics", amount: 50000 },
     { years: "2018", funder: "Mitacs Globalink", title: "Computer-assisted risk models for forest invaders", amount: 7595 }
   ],
 
   /* ---------------------------------------------------------------- TIMELINE */
   timeline: [
     { years: "2026", title: "FutureSkill Lab Ltd. incorporated", org: "British Columbia, Canada", text: "The consulting practice (since 2025) becomes a B.C. corporation.", kind: "lab" },
-    { years: "2025 – now", title: "Principal Consultant", org: "FutureSkill Lab", text: "Spatial ecology and geospatial analytics for provincial and research clients.", kind: "lab" },
-    { years: "2024 – now", title: "Adjunct Professor, Faculty of Forestry", org: "University of British Columbia", text: "Teaching Biotic Disturbances and Advanced Insect Ecology; supervising a PhD candidate.", kind: "academic" },
-    { years: "2023 – 2025", title: "Postdoctoral Research Scientist (part-time)", org: "Agriculture and Agri-Food Canada", text: "Prairie pest risk models, the national pest-cost estimate and the start of IRIS.", kind: "gov" },
-    { years: "2022 – 2025", title: "Research Climatologist & Data Analyst", org: "BC Ministry of Forests, Office of the Chief Forester", text: "BC Bark Beetle Data Hub and the 99%-accurate early-warning model.", kind: "gov" },
-    { years: "2020 – now", title: "Postdoctoral Researcher", org: "University of British Columbia", text: "Dynamic outbreak models for mountain pine beetle and western spruce budworm.", kind: "academic" },
-    { years: "2017 – 2020", title: "PhD, Forest Ecology & Applied Machine Learning", org: "University of British Columbia · bioSAFE", text: "Invasive forest pest risk models; visiting researcher at INRIA, France (2018).", kind: "academic" },
-    { years: "2013 – 2016", title: "Instructor, School of Agriculture", org: "Lovely Professional University, India", text: "Forest inventory, silviculture, ecology, remote sensing and GIS.", kind: "academic" },
-    { years: "2011 – 2013", title: "MTech, Remote Sensing & GIS", org: "Indian Institute of Remote Sensing (ISRO)", text: "Graduated with distinction; ensemble invasion models in the eastern Himalayas.", kind: "academic" },
-    { years: "2007 – 2011", title: "BSc, Forestry", org: "H.N.B. Garhwal Central University, India", text: "First class.", kind: "academic" }
+    { years: "2025-present", title: "Principal Consultant", org: "FutureSkill Lab", text: "Spatial ecology and geospatial analytics for provincial and research clients.", kind: "lab" },
+    { years: "2024-present", title: "Adjunct Professor, Faculty of Forestry", org: "University of British Columbia", text: "Teaching Biotic Disturbances and Advanced Insect Ecology; supervising a PhD candidate.", kind: "academic" },
+    { years: "2023-2025", title: "Postdoctoral Research Scientist (part-time)", org: "Agriculture and Agri-Food Canada", text: "Prairie pest risk models, the national pest-cost estimate and the start of IRIS.", kind: "gov" },
+    { years: "2022-2025", title: "Research Climatologist & Data Analyst", org: "BC Ministry of Forests, Office of the Chief Forester", text: "BC Bark Beetle Data Hub and the 99%-accurate early-warning model.", kind: "gov" },
+    { years: "2020-present", title: "Postdoctoral Researcher", org: "University of British Columbia", text: "Dynamic outbreak models for mountain pine beetle and western spruce budworm.", kind: "academic" },
+    { years: "2017-2020", title: "PhD, Forest Ecology & Applied Machine Learning", org: "University of British Columbia · bioSAFE", text: "Invasive forest pest risk models; visiting researcher at INRIA, France (2018).", kind: "academic" },
+    { years: "2013-2016", title: "Instructor, School of Agriculture", org: "Lovely Professional University, India", text: "Forest inventory, silviculture, ecology, remote sensing and GIS.", kind: "academic" },
+    { years: "2011-2013", title: "MTech, Remote Sensing & GIS", org: "Indian Institute of Remote Sensing (ISRO)", text: "Graduated with distinction; ensemble invasion models in the eastern Himalayas.", kind: "academic" },
+    { years: "2007-2011", title: "BSc, Forestry", org: "H.N.B. Garhwal Central University, India", text: "First class.", kind: "academic" }
   ]
 };

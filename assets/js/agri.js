@@ -168,7 +168,7 @@
         state.ok = false;
         verdict.className = "verdict";
         verdict.innerHTML = "Enter a price, cost, yield loss and efficacy above zero (efficacy up to 100%).";
-        ["#oEIL", "#oET", "#oNet"].forEach(function (id) { $(id).textContent = "–"; });
+        ["#oEIL", "#oET", "#oNet"].forEach(function (id) { $(id).textContent = "-"; });
         $("#oNetField").textContent = " ";
         drawChart();
         return;
@@ -423,7 +423,7 @@
     function dateOf(d) { return new Date(START + d * 864e5); }
     function fmt(d) { return dateOf(d).toLocaleDateString("en-CA", { month: "short", day: "numeric", timeZone: "UTC" }); }
     // Example daily mean temperature: an average Prairie-like season, plus day-to-day weather
-    function normalT(d) { return 2 + 16.5 * Math.sin(Math.PI * (d + 12) / 215); }
+    function normalT(d) { return 4.5 + 15 * Math.cos(2 * Math.PI * (d - 110) / 365); }   // d = days after Apr 1; peaks ~Jul 20, close to Saskatoon-area monthly normals
     function weather(d) { return 2.2 * Math.sin(d * 0.61 + 1.3) + 1.4 * Math.sin(d * 0.23 + 0.4) + 0.9 * Math.sin(d * 1.7); }
     var OFFSET = { cool: -1.6, normal: 0, warm: 1.6 };
     var season = "normal";
@@ -513,7 +513,7 @@
       data = { s: sArr, n: nArr, thr: thr, cs: cs, cn: cn };
 
       $("#ddDate").textContent = cs >= 0 ? fmt(cs) : "Not reached";
-      $("#ddScout").textContent = cs >= 0 ? fmt(Math.max(0, cs - 7)) : "–";
+      $("#ddScout").textContent = cs >= 0 ? fmt(Math.max(0, cs - 7)) : "-";
       $("#ddNormal").textContent = cn >= 0 ? fmt(cn) : "Not reached";
       var diff = $("#ddDiff");
       if (cs >= 0 && cn >= 0) {
