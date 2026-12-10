@@ -1,13 +1,16 @@
 # FutureSkill Lab website
 
-A fast, static website for FutureSkill Lab Ltd. with no build step, no framework and no server. It is set up for free hosting on GitHub Pages at:
+A fast, static website for FutureSkill Lab Ltd. with no build step, no framework and no server. It is hosted free on GitHub Pages, on your own domain:
 
-**https://viveksrivastava09.github.io/futureskill-lab/**
+**https://www.futureskilllab.ca/**
+
+The domain stays registered with Wix. Wix only holds the DNS records that send visitors to GitHub. No Wix site or Wix premium plan is needed.
 
 ```
 website/
 ├── index.html              the page
 ├── 404.html                friendly "page not found" page
+├── CNAME                   tells GitHub Pages the site's domain (www.futureskilllab.ca)
 ├── robots.txt, sitemap.xml help search engines find the site
 ├── .nojekyll               tells GitHub Pages to serve files as they are
 ├── assets/
@@ -24,28 +27,36 @@ website/
 
 Double-click `index.html`. Everything works offline, except the web fonts, which fall back to system fonts.
 
-## Publish on GitHub Pages with GitHub Desktop (about 5 minutes)
+## Step 1. Put the site on GitHub (GitHub Desktop, about 5 minutes)
 
 This folder is already a Git repository with everything committed, so there is nothing to copy.
 
 1. Open **GitHub Desktop** and sign in as **viveksrivastava09** if you aren't already.
-2. **File → Add local repository…**, choose this `website` folder, then **Add repository**.
-3. Click **Publish repository** (top bar).
-   - Name: **futureskill-lab** (keep this name: the link-preview tags in `index.html` point to it).
-   - **Untick "Keep this code private".** Pages on a free account needs a public repository.
-   - Click **Publish repository**.
-4. On github.com, open the repository: **Settings → Pages**. Under *Build and deployment* choose **Source: Deploy from a branch**, **Branch: main**, folder **/ (root)**, then **Save**.
-5. Wait 1-2 minutes and refresh that page. It shows **"Your site is live at https://viveksrivastava09.github.io/futureskill-lab/"**.
+2. **File > Add local repository...**, choose this `website` folder, then **Add repository**.
+3. Click **Publish repository** (top bar). Name it **futureskill-lab**, **untick "Keep this code private"** (free Pages needs a public repository), then click **Publish repository**.
+4. On github.com, open the repository: **Settings > Pages**. Under *Build and deployment* choose **Source: Deploy from a branch**, **Branch: main**, folder **/ (root)**, then **Save**.
+5. On the same page, **Custom domain** should already show `www.futureskilllab.ca` (read from the `CNAME` file). If it is empty, type it and click **Save**. A DNS warning is normal until step 2 is done.
 
-**Updating later:** edit the files, then in GitHub Desktop write a short summary, click **Commit to main**, then **Push origin**. The site updates in a minute or two.
+## Step 2. Point futureskilllab.ca at GitHub (Wix, about 10 minutes)
 
-**If you choose a different repository name or a custom domain**, search the folder for `futureskill-lab` and update the addresses in `index.html` (four), `robots.txt`, `sitemap.xml` and `404.html` to match.
+In Wix: **Domains > Domain Actions (the ... icon next to futureskilllab.ca) > Manage DNS Records.**
 
-## A nicer address (optional)
+1. **A (Host)** section: click **+ Add Record** four times, leaving **Host Name** blank (that means the root, "@") each time, with these values:
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+   Then **delete the old A record(s)** for the blank/root host name that point to Wix. Only these four should remain.
+2. **CNAME (Aliases)** section: edit the existing **www** record (or delete it and add a new one) so that **Host Name** `www` points to **Value** `viveksrivastava09.github.io` (no repository name, no `https://`).
+3. **Leave MX, TXT and any other records alone**, so any email on the domain keeps working.
+4. Click **Save** / **Save Changes**.
 
-- **Free:** create a free GitHub organization named, for example, `futureskill-lab`, and publish the repository there as `futureskill-lab.github.io`. The site is then at `https://futureskill-lab.github.io`.
-- **Own domain (about $15-25 a year):** buy e.g. `futureskilllab.ca` (`.ca` needs a Canadian presence, which you have). In **Settings → Pages → Custom domain** enter it and save, add the DNS records GitHub lists at your registrar, and tick **Enforce HTTPS** once it is offered.
-- Either way, update the four addresses in `index.html` (see above) so LinkedIn previews keep working.
+## Step 3. Turn on HTTPS
+
+DNS changes usually show up within an hour, though Wix says to allow up to 48 hours. Then go back to **Settings > Pages** on GitHub. When the domain check is green, tick **Enforce HTTPS** (the certificate can take up to an hour to issue). `futureskilllab.ca` without www redirects to `www.futureskilllab.ca` automatically.
+
+**Recommended:** verify the domain on GitHub so no one else can ever attach it to their site. Click your profile picture > **Settings > Pages > Add a domain**, enter `futureskilllab.ca`, and add the TXT record it shows in Wix (**TXT** section of Manage DNS Records), then click **Verify**.
+
+**Updating the site later:** edit the files, then in GitHub Desktop write a short summary, click **Commit to main**, then **Push origin**. The site updates in a minute or two.
+
+**If the address ever changes**, update it in `CNAME`, `index.html` (four places), `robots.txt` and `sitemap.xml`.
 
 ## After it's live
 
