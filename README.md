@@ -19,7 +19,7 @@ website/
 │   ├── js/main.js          site interactions (hero map, climate model, filters, pop-ups, funding chart)
 │   ├── js/agri.js          farm tools: spray calculator, field-report hex map, degree-day forecast
 │   ├── js/tools.js         sector tabs, forest disturbance classifier, watershed canopy explorer
-│   └── img/                logo.svg, favicon.svg, logo-mark.png (square), og-image.png (link preview)
+│   └── img/                logo.svg, favicon.svg, logo-mark.png (square), og-image.png (link preview), vivek.jpg (About photo)
 └── README.md
 ```
 

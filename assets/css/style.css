@@ -312,6 +312,7 @@ a.pub-title:hover { color: var(--accent); }
 .about-card { position: sticky; top: calc(var(--header-h) + 24px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; text-align: left; }
 .monogram { width: 150px; margin-bottom: 18px; }
 .monogram svg { width: 100%; height: auto; animation: float 7s ease-in-out infinite; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid rgba(110, 231, 168, .55); box-shadow: 0 0 0 6px rgba(110, 231, 168, .08), 0 18px 40px rgba(0, 0, 0, .35); }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .about-card h3 { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 2px; }
 .about-card > .mono { color: var(--accent); margin-bottom: 18px; }
