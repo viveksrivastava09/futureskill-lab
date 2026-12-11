@@ -55,6 +55,19 @@
       }
       return '<defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6z" fill="' + C.mint + '"/></marker></defs>' + s;
     },
+    mpbecon: function (R) { // pine stands, some attacked and some treated, beside a cost and benefit pair of bars
+      var s = contours(R, 3);
+      for (var row = 0; row < 5; row++) for (var col = 0; col < 9; col++) {
+        var x = 26 + col * 20 + (row % 2 ? 10 : 0), y = 24 + row * 20, v = R();
+        var hit = v < .2, treated = !hit && v < .3;
+        s += '<circle cx="' + x + '" cy="' + y + '" r="7" fill="' + (hit ? C.amber : C.mint) + '" fill-opacity="' + f1(hit ? .75 : .18 + R() * .22) + '"/>';
+        if (treated) s += '<circle cx="' + x + '" cy="' + y + '" r="9.5" fill="none" stroke="' + C.sky + '" stroke-width="1.5" stroke-opacity=".8"/>';
+      }
+      s += '<path d="M226 110h84" stroke="' + C.line + '"/>';
+      s += '<rect x="238" y="58" width="24" height="52" rx="4" fill="' + C.amber + '" fill-opacity=".75"/>';
+      s += '<rect x="272" y="30" width="24" height="80" rx="4" fill="' + C.mint + '" fill-opacity=".55"/>';
+      return s;
+    },
     watershed: function (R) { // canopy change grid with a river and reservoir
       var s = "";
       for (var y = 0; y < 128; y += 12) for (var x = 0; x < 320; x += 12) {
@@ -139,9 +152,10 @@
     if (!draw) return "";
     return '<svg viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + draw(rng(id)) + "</svg>";
   }
-  // A card cover. A project with an `image` field in data.js shows that picture instead.
+  // A card cover. A project with an `image` field in data.js shows that picture
+  // (a crop of a real study figure) instead of the illustration.
   function cover(p) {
-    if (p.image) return '<span class="pcover"><img src="' + esc(p.image) + '" alt="" loading="lazy"></span>';
+    if (p.image) return '<span class="pcover" aria-hidden="true"><img src="' + esc(p.image) + '" alt="" loading="lazy"><span class="pcover-tag">Study figure</span></span>';
     var s = svg(p.id);
     if (!s) return "";
     return '<span class="pcover" aria-hidden="true">' + s + '<span class="pcover-tag">Illustration</span></span>';

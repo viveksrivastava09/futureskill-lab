@@ -59,6 +59,7 @@ window.SITE = {
       sectors: ["forests"],
       role: "Consultant, FutureSkill Lab · data architecture, analytics and portal prototype",
       with: "A provincial government client (name withheld)",
+      contract: "CAD $100,000",
       summary: "Data architecture, feasibility analysis and an interactive portal prototype for a province-wide forest reporting platform.",
       metric: { value: "5-step", label: "target architecture" },
       challenge: "The province reports on its forests using inventory, LiDAR, wildfire, old-growth and economic data held by different teams in different systems. The province needs a platform that brings these together, publishes them openly and keeps them current.",
@@ -74,6 +75,28 @@ window.SITE = {
         "Decision documents and briefings for executives, written in plain language."
       ],
       tools: ["Python", "GDAL", "ArcGIS Pro", "ArcGIS Online", "ArcGIS Hub", "Data architecture", "Web development"]
+    },
+    {
+      id: "mpbecon",
+      slug: "mountain-pine-beetle-treatment-economics",
+      title: "Economics of mountain pine beetle treatments in northern BC",
+      status: "current",
+      years: "2026",
+      sectors: ["forests"],
+      role: "Consultant, FutureSkill Lab · economic impact analysis",
+      with: "BC Ministry of Forests",
+      contract: "CAD $60,000 to $80,000",
+      summary: "An estimate of the economic impacts of mountain pine beetle treatments in northern British Columbia, for the BC Ministry of Forests.",
+      metric: { value: "Northern BC", label: "beetle treatment economics" },
+      challenge: "The province treats mountain pine beetle infestations in northern British Columbia. Treatment has a cost, and deciding where and how much to treat needs an estimate of what the treatments cost and what they protect.",
+      did: [
+        "An estimate of the economic impacts of mountain pine beetle treatments in northern British Columbia.",
+        "Builds on earlier work: the national estimate of what crop insect pests cost Canada, mountain pine beetle outbreak models and the BC Bark Beetle Data Hub."
+      ],
+      outcome: [
+        "Project under way. Results will be added here when they can be shared."
+      ],
+      tools: ["Economic analysis", "R", "ArcGIS Pro"]
     },
     {
       id: "watershed",
@@ -106,19 +129,25 @@ window.SITE = {
       status: "current",
       years: "Ongoing",
       sectors: ["research", "forests"],
-      role: "Co-author · climatic suitability modelling",
-      with: "University of British Columbia and collaborators",
-      summary: "How climate change could shift the range of the mountain pine beetle together with the fungal symbionts it depends on.",
-      metric: { value: "Beetle + fungi", label: "modelled together" },
-      challenge: "Mountain pine beetle outbreaks depend on the beetle's fungal partners. A model that maps the beetle alone can mislead managers about where outbreaks are possible.",
+      role: "Lead author · species distribution models and fungal thermal limits",
+      with: "Allan Carroll (University of British Columbia) and the Canadian Forest Service",
+      summary: "Where the mountain pine beetle could spread as the climate warms, once the heat and cold limits of its two fungal partners are taken into account.",
+      image: "assets/media/figs/mpb-holobiont-cover.jpg",
+      metric: { value: "Beetle + 2 fungi", label: "thermal limits combined" },
+      challenge: "Mountain pine beetle outbreaks depend on two fungi that the beetle carries from tree to tree and that feed its developing brood. The fungi tolerate heat and cold differently from the beetle and from each other, so a model that maps the beetle alone can overstate where outbreaks will be possible as the climate warms.",
       did: [
-        "Climatic suitability models for the beetle and its fungal symbionts.",
-        "Compared where the beetle and its partners overlap under current and future climates."
+        "Ensemble species distribution models (GLM, GAM, MARS, GBM and random forest) for the beetle across the range of its North American pine hosts.",
+        "Projected beetle habitat for 2011-2040, 2041-2070 and 2071-2100 under a middle (SSP2-4.5) and a high (SSP5-8.5) emissions scenario.",
+        "Mapped the fungal limits from daily weather simulated in BioSIM: at least 5 growing-season days above 32°C, beyond the heat tolerance of _Grosmannia clavigera_, and at least 7 winter days below -20°C, beyond the cold tolerance of _Ophiostoma montium_.",
+        "Overlaid those limits on the beetle's projected range to find where the beetle and its fungi match and where they part ways."
       ],
       outcome: [
-        "Manuscript in preparation. Related work was presented at IUFRO 2022 in Lisbon."
+        "The models reproduce the beetle's current range well (mean true skill statistic 0.72-0.79 on validation data).",
+        "For the beetle alone, suitable habitat grows by about 180,000 km² by 2100 under SSP2-4.5 and by about 310,000 km² under SSP5-8.5, mostly to the north.",
+        "With the fungal limits added, outbreak range may contract in the US Rocky Mountains (Wyoming, Colorado and Utah) and in western boreal Alberta, and spread east into boreal jack pine may be more limited than expected.",
+        "Manuscript in preparation with Allan Carroll (UBC) and the Canadian Forest Service. Related work was presented at IUFRO 2022 in Lisbon."
       ],
-      tools: ["R", "Species distribution models", "Climate scenarios"]
+      tools: ["R", "biomod2", "Ensemble SDMs", "BioSIM", "ClimateNA", "ArcGIS Pro"]
     },
     {
       id: "bbhub",

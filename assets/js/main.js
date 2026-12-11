@@ -124,7 +124,7 @@
   }
   // Strongest work first: consulting projects, then the best-known results.
   // Under "All", only the first PROJECT_LIMIT show until "Show all" is pressed.
-  var PROJECT_FIRST = ["sof", "watershed", "iris", "bbhub", "forecast", "cost"];
+  var PROJECT_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"];
   var PROJECT_LIMIT = 6;
   var expanded = false;
   var moreBtn = $("#projectsMore");

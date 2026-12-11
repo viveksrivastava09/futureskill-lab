@@ -21,10 +21,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "10"  # keep in step with the ?v= number in index.html
+ASSET_V = "11"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
-ORDER_FIRST = ["sof", "watershed", "iris", "bbhub", "forecast", "cost"]
+ORDER_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"]
 
 # Papers in data.js that belong to a project. Only pairings stated in the
 # project record itself are listed here. Keys are DOIs, or a title start for
@@ -118,12 +118,12 @@ FIG_NICHE = {
     "note": "Srivastava, Liang, Keena, Roe, Hamelin &amp; Griess (2020), <i>Insects</i> · " + doi_link("10.3390/insects11080479") + " · Figure 1, " + CCBY,
 }
 FIG_MPB = {
-    "src": "assets/media/figs/mpb-range-shift-2071-2100.jpg", "w": 1400, "h": 745,
-    "href": "assets/media/figs/mpb-range-shift-2071-2100.jpg", "kind": "Work in progress",
-    "alt": "Three maps of western North America. Top: where the mountain pine beetle is modelled as present today. Below: range change by 2071-2100 under SSP2-4.5 and SSP5-8.5, with new range in the north and range lost at the south-eastern edge",
-    "title": "Where the mountain pine beetle could go by 2100",
-    "text": "Top: where the beetle is modelled as present under today's climate (red). Below: how that range changes by 2071-2100 under a middle (SSP2-4.5) and a high (SSP5-8.5) emissions scenario. Red is new range, mostly in the north. Pink is range lost at the south-eastern edge, and blue is unchanged. Green is modelled area where the beetle is absent in both periods.",
-    "note": "Not yet peer reviewed. This panel shows the beetle alone; the manuscript models it together with three of its fungal partners. Inset basemap: Esri and its data partners.",
+    "src": "assets/media/figs/mpb-holobiont-range-change-2071-2100.jpg", "w": 1400, "h": 950,
+    "href": "assets/media/figs/mpb-holobiont-range-change-2071-2100.jpg", "kind": "Work in progress",
+    "alt": "Two maps of North America comparing today with 2071-2100 under SSP2-4.5 and SSP5-8.5: mountain pine beetle habitat expands in the Yukon and Northwest Territories and contracts in the US Rockies and western Alberta, with blue lines marking the fungal cold limit and yellow lines the heat limit",
+    "title": "Where mountain pine beetle outbreaks may go by 2100",
+    "text": "Colours show the change in habitat suitable for outbreak populations of the beetle between today (1991-2020) and 2071-2100, under a middle (SSP2-4.5, left) and a high (SSP5-8.5, right) emissions scenario. Red is expansion, mostly in the Yukon and Northwest Territories; green is contraction, mainly in the US Rockies and western Alberta; dark grey is no change. Blue lines enclose areas with at least 7 winter days below -20°C, beyond the cold tolerance of _Ophiostoma montium_; yellow lines enclose areas with at least 5 growing-season days above 32°C, beyond the heat tolerance of _Grosmannia clavigera_. Where the beetle's habitat persists inside a fungal limit, outbreaks may be held back by the missing partner.",
+    "note": "Not yet peer reviewed. Figure 3 of Srivastava, Sambaraju &amp; Carroll, manuscript in preparation (University of British Columbia and the Canadian Forest Service).",
 }
 FIG_WATERSHED = {
     "src": "assets/media/figs/watershed-edge-cut-2026.jpg", "w": 1440, "h": 552,
@@ -351,11 +351,21 @@ def badge(p):
     return '<span class="badge completed">Completed</span>'
 
 
-def card(p, href):
+def cover_html(p, base, cls, tag):
+    """A project's cover: its `image` (a crop of a real study figure) if it has
+    one, otherwise a slot that covers.js fills with the illustration."""
+    if p.get("image"):
+        return ('<%s class="%s" aria-hidden="true"><img src="%s%s" alt="" loading="lazy">'
+                '<span class="pcover-tag">Study figure</span></%s>' % (tag, cls, base, esc(p["image"]), tag))
+    return ('<%s class="%s" aria-hidden="true" data-cover="%s"><span class="pcover-tag">Illustration</span></%s>'
+            % (tag, cls, esc(p["id"]), tag))
+
+
+def card(p, href, base="../../"):
     """Same markup as the homepage cards (main.js projectCard), as a link."""
     return (
         '<a class="project" href="%s" data-id="%s">' % (esc(href), esc(p["id"])) +
-        '<span class="pcover" aria-hidden="true" data-cover="%s"><span class="pcover-tag">Illustration</span></span>' % esc(p["id"]) +
+        cover_html(p, base, "pcover", "span") +
         '<span class="project-top">%s<span class="years">%s</span></span>' % (badge(p), esc(p["years"])) +
         '<span class="ptitle">%s</span>' % esc(p["title"]) +
         '<span class="summary">%s</span>' % rich(p["summary"]) +
@@ -455,6 +465,9 @@ def page(site, p, prev_p, next_p, related):
 
     facts = [("Role", esc(p["role"])), ("Working with", esc(p["with"])), ("When", esc(p["years"])),
              ("Status", "Under way" if current else "Completed")]
+    if p.get("contract"):
+        facts.append(("Contract value",
+                      '<span class="pp-grant"><b>%s</b></span><small>Consulting contract with FutureSkill Lab.</small>' % esc(p["contract"])))
     if grants:
         facts.append(("Research funding",
                       "".join('<span class="pp-grant"><b>%s</b> %s, %s</span>' % (money(g["amount"]), esc(g["funder"]), esc(g["years"])) for g in grants) +
@@ -514,7 +527,7 @@ def page(site, p, prev_p, next_p, related):
                 '<figure class="pp-fig">'
                 '<a class="pp-fig-img" href="%s" target="_blank" rel="noopener">%s</a>'
                 '<figcaption><span class="pp-fig-kind">%s</span><b>%s</b><p>%s</p><p class="pp-fig-note">%s</p></figcaption>'
-                '</figure>' % (esc(href), img, esc(f["kind"]), esc(f["title"]), esc(f["text"]), f["note"]))
+                '</figure>' % (esc(href), img, esc(f["kind"]), esc(f["title"]), rich(f["text"]), f["note"]))
         lead = ("Figures from the published papers, reproduced under their CC BY 4.0 licence. Each image opens the paper."
                 if all(f["kind"] == "Published" for f in figs) else
                 "From work still under way. Select the image to open it at full size.")
@@ -593,7 +606,7 @@ def page(site, p, prev_p, next_p, related):
             </div>
           </div>
           <aside class="pp-card" aria-label="Project at a glance">
-            <div class="pp-cover" data-cover="{pid}" aria-hidden="true"><span class="pcover-tag">Illustration</span></div>
+            {cover}
             <div class="pp-metric"><b>{mval}</b><span>{mlabel}</span></div>
             <dl class="pp-facts">{facts}</dl>
           </aside>
@@ -624,7 +637,7 @@ def page(site, p, prev_p, next_p, related):
           <h2 id="methods-h">Tools and methods</h2>
           <div class="tools">{tools}</div>
         </section>{sec_papers}{sec_demo}
-        <p class="pp-note">This page describes Dr. Vivek Srivastava's role in the project. Work done in university or government positions was delivered by those organizations and is listed here as experience. Some client names are withheld. The cover image is an illustration, not project data.</p>
+        <p class="pp-note">This page describes Dr. Vivek Srivastava's role in the project. Work done in university or government positions was delivered by those organizations and is listed here as experience. Some client names are withheld. {cover_note}</p>
       </article>
     </div>
 
@@ -663,7 +676,10 @@ def page(site, p, prev_p, next_p, related):
         title=esc(title), title_h=rich(p["title"]), desc=esc(desc), url=esc(url), site=SITE_URL,
         icons=ICONS.format(base=base, v=ASSET_V), ld=ld_json, header=header(base, booking), base=base,
         badge=badge(p), years=esc(p["years"]), sectors=sectors, summary=rich(p["summary"]),
-        book_btn=book_btn, pid=esc(pid), mval=esc(p["metric"]["value"]), mlabel=esc(p["metric"]["label"]),
+        book_btn=book_btn, pid=esc(pid), cover=cover_html(p, base, "pp-cover", "div"),
+        cover_note=("The cover image is a crop of a figure from this project's work." if p.get("image")
+                    else "The cover image is an illustration, not project data."),
+        mval=esc(p["metric"]["value"]), mlabel=esc(p["metric"]["label"]),
         facts=facts_html, toc=toc_html, challenge=rich(p["challenge"]),
         work_h=esc(dict(toc)["work"]), steps=steps, outcome_h=esc(dict(toc)["outcome"]), outcomes=outcomes,
         tools=tools, sec_papers=sec_papers, sec_demo=sec_demo, sec_figs=sec_figs,

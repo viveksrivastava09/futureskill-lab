@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Climate and the bark beetle holobiont | FutureSkill Lab</title>
-  <meta name="description" content="How climate change could shift the range of the mountain pine beetle together with the fungal symbionts it depends on.">
+  <meta name="description" content="Where the mountain pine beetle could spread as the climate warms, once the heat and cold limits of its two fungal partners are taken into account.">
   <meta name="author" content="Dr. Vivek Srivastava">
   <meta name="theme-color" content="#f6f4ee">
   <link rel="canonical" href="https://www.futureskilllab.ca/projects/bark-beetle-holobiont-climate/">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="FutureSkill Lab">
   <meta property="og:url" content="https://www.futureskilllab.ca/projects/bark-beetle-holobiont-climate/">
   <meta property="og:title" content="Climate and the bark beetle holobiont">
-  <meta property="og:description" content="How climate change could shift the range of the mountain pine beetle together with the fungal symbionts it depends on.">
+  <meta property="og:description" content="Where the mountain pine beetle could spread as the climate warms, once the heat and cold limits of its two fungal partners are taken into account.">
   <meta property="og:image" content="https://www.futureskilllab.ca/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=10">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=11">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,7 +50,7 @@
       "@id": "https://www.futureskilllab.ca/projects/bark-beetle-holobiont-climate/",
       "url": "https://www.futureskilllab.ca/projects/bark-beetle-holobiont-climate/",
       "name": "Climate and the bark beetle holobiont",
-      "description": "How climate change could shift the range of the mountain pine beetle together with the fungal symbionts it depends on.",
+      "description": "Where the mountain pine beetle could spread as the climate warms, once the heat and cold limits of its two fungal partners are taken into account.",
       "inLanguage": "en-CA",
       "isPartOf": {
         "@type": "WebSite",
@@ -63,7 +63,7 @@
         "honorificSuffix": "PhD",
         "url": "https://www.futureskilllab.ca/"
       },
-      "keywords": "R, Species distribution models, Climate scenarios"
+      "keywords": "R, biomod2, Ensemble SDMs, BioSIM, ClimateNA, ArcGIS Pro"
     }
   ]
 }
@@ -102,16 +102,16 @@
           <div class="pp-intro">
             <div class="pp-tags"><span class="badge current"><span class="live-dot"></span>Current</span><span class="years">Ongoing</span><span class="pp-sector">Research</span><span class="pp-sector">Forests</span></div>
             <h1>Climate and the bark beetle holobiont</h1>
-            <p class="lead">How climate change could shift the range of the mountain pine beetle together with the fungal symbionts it depends on.</p>
+            <p class="lead">Where the mountain pine beetle could spread as the climate warms, once the heat and cold limits of its two fungal partners are taken into account.</p>
             <div class="pp-cta">
               <a class="btn" href="https://calendar.app.google/RbZHhzP3Rj82xAmN9" target="_blank" rel="noopener">Book a free 30-min call</a>
               <button type="button" class="btn btn-ghost" id="shareBtn">Share this project</button>
             </div>
           </div>
           <aside class="pp-card" aria-label="Project at a glance">
-            <div class="pp-cover" data-cover="holobiont" aria-hidden="true"><span class="pcover-tag">Illustration</span></div>
-            <div class="pp-metric"><b>Beetle + fungi</b><span>modelled together</span></div>
-            <dl class="pp-facts"><dt>Role</dt><dd>Co-author · climatic suitability modelling</dd><dt>Working with</dt><dd>University of British Columbia and collaborators</dd><dt>When</dt><dd>Ongoing</dd><dt>Status</dt><dd>Under way</dd></dl>
+            <div class="pp-cover" aria-hidden="true"><img src="../../assets/media/figs/mpb-holobiont-cover.jpg" alt="" loading="lazy"><span class="pcover-tag">Study figure</span></div>
+            <div class="pp-metric"><b>Beetle + 2 fungi</b><span>thermal limits combined</span></div>
+            <dl class="pp-facts"><dt>Role</dt><dd>Lead author · species distribution models and fungal thermal limits</dd><dt>Working with</dt><dd>Allan Carroll (University of British Columbia) and the Canadian Forest Service</dd><dt>When</dt><dd>Ongoing</dd><dt>Status</dt><dd>Under way</dd></dl>
           </aside>
         </div>
       </div>
@@ -126,24 +126,24 @@
       <article class="pp-article">
         <section class="pp-sec" id="challenge" aria-labelledby="challenge-h">
           <h2 id="challenge-h">The challenge</h2>
-          <p class="pp-challenge">Mountain pine beetle outbreaks depend on the beetle&#x27;s fungal partners. A model that maps the beetle alone can mislead managers about where outbreaks are possible.</p>
+          <p class="pp-challenge">Mountain pine beetle outbreaks depend on two fungi that the beetle carries from tree to tree and that feed its developing brood. The fungi tolerate heat and cold differently from the beetle and from each other, so a model that maps the beetle alone can overstate where outbreaks will be possible as the climate warms.</p>
         </section>
         <section class="pp-sec" id="work" aria-labelledby="work-h">
           <h2 id="work-h">What I&#x27;m delivering</h2>
-          <ol class="pp-steps"><li>Climatic suitability models for the beetle and its fungal symbionts.</li><li>Compared where the beetle and its partners overlap under current and future climates.</li></ol>
+          <ol class="pp-steps"><li>Ensemble species distribution models (GLM, GAM, MARS, GBM and random forest) for the beetle across the range of its North American pine hosts.</li><li>Projected beetle habitat for 2011-2040, 2041-2070 and 2071-2100 under a middle (SSP2-4.5) and a high (SSP5-8.5) emissions scenario.</li><li>Mapped the fungal limits from daily weather simulated in BioSIM: at least 5 growing-season days above 32°C, beyond the heat tolerance of <i>Grosmannia clavigera</i>, and at least 7 winter days below -20°C, beyond the cold tolerance of <i>Ophiostoma montium</i>.</li><li>Overlaid those limits on the beetle&#x27;s projected range to find where the beetle and its fungi match and where they part ways.</li></ol>
         </section>
         <section class="pp-sec" id="outcome" aria-labelledby="outcome-h">
           <h2 id="outcome-h">Outcome so far</h2>
-          <ul class="pp-outcomes"><li>Manuscript in preparation. Related work was presented at IUFRO 2022 in Lisbon.</li></ul>
+          <ul class="pp-outcomes"><li>The models reproduce the beetle&#x27;s current range well (mean true skill statistic 0.72-0.79 on validation data).</li><li>For the beetle alone, suitable habitat grows by about 180,000 km² by 2100 under SSP2-4.5 and by about 310,000 km² under SSP5-8.5, mostly to the north.</li><li>With the fungal limits added, outbreak range may contract in the US Rocky Mountains (Wyoming, Colorado and Utah) and in western boreal Alberta, and spread east into boreal jack pine may be more limited than expected.</li><li>Manuscript in preparation with Allan Carroll (UBC) and the Canadian Forest Service. Related work was presented at IUFRO 2022 in Lisbon.</li></ul>
         </section>
         <section class="pp-sec" id="figures" aria-labelledby="figures-h">
           <h2 id="figures-h">Figures</h2>
           <p class="pp-figs-lead">From work still under way. Select the image to open it at full size.</p>
-          <figure class="pp-fig"><a class="pp-fig-img" href="../../assets/media/figs/mpb-range-shift-2071-2100.jpg" target="_blank" rel="noopener"><img src="../../assets/media/figs/mpb-range-shift-2071-2100.jpg" alt="Three maps of western North America. Top: where the mountain pine beetle is modelled as present today. Below: range change by 2071-2100 under SSP2-4.5 and SSP5-8.5, with new range in the north and range lost at the south-eastern edge" width="1400" height="745" loading="lazy"></a><figcaption><span class="pp-fig-kind">Work in progress</span><b>Where the mountain pine beetle could go by 2100</b><p>Top: where the beetle is modelled as present under today&#x27;s climate (red). Below: how that range changes by 2071-2100 under a middle (SSP2-4.5) and a high (SSP5-8.5) emissions scenario. Red is new range, mostly in the north. Pink is range lost at the south-eastern edge, and blue is unchanged. Green is modelled area where the beetle is absent in both periods.</p><p class="pp-fig-note">Not yet peer reviewed. This panel shows the beetle alone; the manuscript models it together with three of its fungal partners. Inset basemap: Esri and its data partners.</p></figcaption></figure>
+          <figure class="pp-fig"><a class="pp-fig-img" href="../../assets/media/figs/mpb-holobiont-range-change-2071-2100.jpg" target="_blank" rel="noopener"><img src="../../assets/media/figs/mpb-holobiont-range-change-2071-2100.jpg" alt="Two maps of North America comparing today with 2071-2100 under SSP2-4.5 and SSP5-8.5: mountain pine beetle habitat expands in the Yukon and Northwest Territories and contracts in the US Rockies and western Alberta, with blue lines marking the fungal cold limit and yellow lines the heat limit" width="1400" height="950" loading="lazy"></a><figcaption><span class="pp-fig-kind">Work in progress</span><b>Where mountain pine beetle outbreaks may go by 2100</b><p>Colours show the change in habitat suitable for outbreak populations of the beetle between today (1991-2020) and 2071-2100, under a middle (SSP2-4.5, left) and a high (SSP5-8.5, right) emissions scenario. Red is expansion, mostly in the Yukon and Northwest Territories; green is contraction, mainly in the US Rockies and western Alberta; dark grey is no change. Blue lines enclose areas with at least 7 winter days below -20°C, beyond the cold tolerance of <i>Ophiostoma montium</i>; yellow lines enclose areas with at least 5 growing-season days above 32°C, beyond the heat tolerance of <i>Grosmannia clavigera</i>. Where the beetle&#x27;s habitat persists inside a fungal limit, outbreaks may be held back by the missing partner.</p><p class="pp-fig-note">Not yet peer reviewed. Figure 3 of Srivastava, Sambaraju &amp; Carroll, manuscript in preparation (University of British Columbia and the Canadian Forest Service).</p></figcaption></figure>
         </section>
         <section class="pp-sec" id="methods" aria-labelledby="methods-h">
           <h2 id="methods-h">Tools and methods</h2>
-          <div class="tools"><span>R</span><span>Species distribution models</span><span>Climate scenarios</span></div>
+          <div class="tools"><span>R</span><span>biomod2</span><span>Ensemble SDMs</span><span>BioSIM</span><span>ClimateNA</span><span>ArcGIS Pro</span></div>
         </section>
         <section class="pp-sec" id="demo" aria-labelledby="demo-h">
           <h2 id="demo-h">Try the method</h2>
@@ -154,12 +154,12 @@
             <small>Runs on synthetic data in your browser. It shows the method, not results from this project.</small>
           </a>
         </section>
-        <p class="pp-note">This page describes Dr. Vivek Srivastava's role in the project. Work done in university or government positions was delivered by those organizations and is listed here as experience. Some client names are withheld. The cover image is an illustration, not project data.</p>
+        <p class="pp-note">This page describes Dr. Vivek Srivastava's role in the project. Work done in university or government positions was delivered by those organizations and is listed here as experience. Some client names are withheld. The cover image is a crop of a figure from this project's work.</p>
       </article>
     </div>
 
     <nav class="container pp-prevnext" aria-label="More projects">
-      <a class="pp-pn prev" href="../crop-insect-pest-cost-canada/"><small>← Previous project</small><b>What crop insect pests cost Canada</b></a><a class="pp-pn next" href="../invasive-crop-pest-risk-north-america/"><small>Next project →</small><b>Invasive crop pest risk across North America</b></a>
+      <a class="pp-pn prev" href="../crop-insect-pest-cost-canada/"><small>← Previous project</small><b>What crop insect pests cost Canada</b></a><a class="pp-pn next" href="../forest-health-risk-forecasting/"><small>Next project →</small><b>Forest health risk forecasting for British Columbia</b></a>
     </nav>
 
     <section class="section section-alt pp-related" aria-labelledby="related-h">
@@ -185,7 +185,7 @@
   </main>
 
   <footer class="site-footer">
-    <nav class="container foot-projects" aria-label="All projects"><h2>Projects</h2><ul><li><a href="../../projects/provincial-forest-reporting-platform/">Provincial forest reporting platform</a></li><li><a href="../../projects/drinking-water-watershed-forest-health-hub/">Forest health data hub for a drinking-water watershed</a></li><li><a href="../../projects/insect-risk-intelligence-system/">IRIS: Insect Risk Intelligence System</a></li><li><a href="../../projects/bc-bark-beetle-data-hub/">BC Bark Beetle Data Hub, portal and field apps</a></li><li><a href="../../projects/forest-health-risk-forecasting/">Forest health risk forecasting for British Columbia</a></li><li><a href="../../projects/crop-insect-pest-cost-canada/">What crop insect pests cost Canada</a></li><li><a href="../../projects/bark-beetle-holobiont-climate/">Climate and the bark beetle holobiont</a></li><li><a href="../../projects/invasive-crop-pest-risk-north-america/">Invasive crop pest risk across North America</a></li><li><a href="../../projects/dynamic-outbreak-distribution-models/">Dynamic outbreak distribution models</a></li><li><a href="../../projects/old-growth-deferral-analysis/">Ancient rainforest and old-growth deferral analysis</a></li><li><a href="../../projects/biosafe-forest-invader-risk-mapping/">bioSAFE: risk mapping for forest invaders</a></li></ul></nav>
+    <nav class="container foot-projects" aria-label="All projects"><h2>Projects</h2><ul><li><a href="../../projects/provincial-forest-reporting-platform/">Provincial forest reporting platform</a></li><li><a href="../../projects/mountain-pine-beetle-treatment-economics/">Economics of mountain pine beetle treatments in northern BC</a></li><li><a href="../../projects/drinking-water-watershed-forest-health-hub/">Forest health data hub for a drinking-water watershed</a></li><li><a href="../../projects/insect-risk-intelligence-system/">IRIS: Insect Risk Intelligence System</a></li><li><a href="../../projects/bc-bark-beetle-data-hub/">BC Bark Beetle Data Hub, portal and field apps</a></li><li><a href="../../projects/crop-insect-pest-cost-canada/">What crop insect pests cost Canada</a></li><li><a href="../../projects/bark-beetle-holobiont-climate/">Climate and the bark beetle holobiont</a></li><li><a href="../../projects/forest-health-risk-forecasting/">Forest health risk forecasting for British Columbia</a></li><li><a href="../../projects/invasive-crop-pest-risk-north-america/">Invasive crop pest risk across North America</a></li><li><a href="../../projects/dynamic-outbreak-distribution-models/">Dynamic outbreak distribution models</a></li><li><a href="../../projects/old-growth-deferral-analysis/">Ancient rainforest and old-growth deferral analysis</a></li><li><a href="../../projects/biosafe-forest-invader-risk-mapping/">bioSAFE: risk mapping for forest invaders</a></li></ul></nav>
     <div class="container footer-inner">
       <a class="brand" href="../../"><img src="../../assets/img/logo.svg" alt="" width="28" height="28"><span>FutureSkill<b>Lab</b></span></a>
       <p>Spatial intelligence for forests, watersheds and agriculture.</p>
@@ -193,7 +193,7 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/covers.js?v=10"></script>
-  <script src="../../assets/js/project.js?v=10"></script>
+  <script src="../../assets/js/covers.js?v=11"></script>
+  <script src="../../assets/js/project.js?v=11"></script>
 </body>
 </html>

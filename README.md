@@ -82,7 +82,7 @@ DNS changes usually show up within 30 minutes, though Namecheap says to allow up
 ## Editing content
 
 Everything you'd want to change is in **`assets/js/data.js`**, written as plain lists:
-- **Add a project:** copy an existing `{ ... }` block in `projects`, change the text, give it its own `id` and `slug` (the page address, lowercase words joined by hyphens), and set `status` to `"current"` or `"completed"`. `sectors` controls which filter buttons show it.
+- **Add a project:** copy an existing `{ ... }` block in `projects`, change the text, give it its own `id` and `slug` (the page address, lowercase words joined by hyphens), and set `status` to `"current"` or `"completed"`. `sectors` controls which filter buttons show it. Optional fields: `contract` (a consulting contract value, shown on the project page as "Contract value" and kept out of the research funding totals) and `image` (a crop of a real study figure used as the cover instead of the illustration, labelled "Study figure"). The six cards shown before "Show all" are set by `PROJECT_FIRST` in `assets/js/main.js` and `ORDER_FIRST` in `tools/build_pages.py`; keep the two lists the same.
 - **After any project change, rebuild the pages:** open a terminal in this folder and run `python tools/build_pages.py`. It rewrites `projects/`, `sitemap.xml`, `404.html` and the project links in the footer of `index.html`. Papers, grants and demo links shown on a project page are paired in the lists at the top of that script.
 - **Add a paper:** add a line to `publications`. Wrap species names in underscores to italicise them: `_Pinus contorta_`.
 - **Grants and timeline:** the same pattern.
@@ -98,7 +98,7 @@ Keep the commas between blocks. If the page goes blank after an edit, a comma or
   - Forests: a satellite time-series classifier (k-nearest neighbours with dynamic time warping) that tells bark beetle, wildfire and harvest apart. You can change k and the image quality and see the mistakes.
   - Watersheds: canopy change since 1986 with a year slider, play button, sub-basin bars and a ranked field watch list.
   - Agriculture: a spray-decision calculator (economic injury level), a field-report app feeding a hexagon risk map, and a degree-day pest timing forecast.
-- 11 projects (4 current, 7 completed) with filters. Each has its own page: the challenge, the work as numbered steps, outcomes, tools, key facts and funding, published papers with DOI links and copy-citation buttons, a link to the matching demo, related projects and next/previous links. Each page has its own title, description, canonical address and structured data for search engines.
+- 12 projects (5 current, 7 completed) with filters. Each has its own page: the challenge, the work as numbered steps, outcomes, tools, key facts, contract value or research funding, published papers with DOI links and copy-citation buttons, a link to the matching demo, related projects and next/previous links. Each page has its own title, description, canonical address and structured data for search engines.
 - An interactive species distribution model, all 22 publications (searchable), a funding chart with a table view, and four figures from published open-access papers with plain-language captions.
 - Funders, partners and employers named with one line each on the work, without logos.
 - About, career timeline, ways to work together, a free-call strip and a contact form that opens a pre-filled email, with copy buttons for visitors who have no email app. No data is stored.
