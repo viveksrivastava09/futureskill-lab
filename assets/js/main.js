@@ -924,6 +924,8 @@
       $$('a[data-topic="A free 30-minute discovery call"]').forEach(function (a) {
         a.href = c.bookingUrl; a.target = "_blank"; a.rel = "noopener";
       });
+      var bookRow = $("#bookRow"), bookLink = $("#bookLink");
+      if (bookRow && bookLink) { bookLink.href = c.bookingUrl; bookRow.hidden = false; }
     }
 
     var form = $("#contactForm");

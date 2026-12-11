@@ -15,7 +15,7 @@ window.SITE = {
     // Optional: paste a booking page link (for example a Google Calendar
     // appointment schedule) between the quotes. Every "Book a free call"
     // button then opens it. Leave empty to send visitors to the contact form.
-    bookingUrl: ""
+    bookingUrl: "https://calendar.app.google/RbZHhzP3Rj82xAmN9"
   },
 
   /* ---------------------------------------------------------------- PROJECTS
