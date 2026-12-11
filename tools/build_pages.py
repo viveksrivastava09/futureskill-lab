@@ -21,7 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "11"  # keep in step with the ?v= number in index.html
+ASSET_V = "12"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"]
@@ -637,7 +637,7 @@ def page(site, p, prev_p, next_p, related):
           <h2 id="methods-h">Tools and methods</h2>
           <div class="tools">{tools}</div>
         </section>{sec_papers}{sec_demo}
-        <p class="pp-note">This page describes Dr. Vivek Srivastava's role in the project. Work done in university or government positions was delivered by those organizations and is listed here as experience. Some client names are withheld. {cover_note}</p>
+        <p class="pp-note">This page describes Dr. Vivek Srivastava's role in the project. Work done in university or government positions was delivered by those organizations and is listed here as experience. {cover_note}</p>
       </article>
     </div>
 
