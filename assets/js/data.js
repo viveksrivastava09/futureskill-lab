@@ -8,8 +8,8 @@ window.SITE = {
   /* Contact details used by the Contact section. Change in one place. */
   contact: {
     // Split in two so simple spam bots can't harvest the address from the page source.
-    emailUser: "viveksrivastava09",
-    emailDomain: "gmail.com",
+    emailUser: "vivek",
+    emailDomain: "futureskilllab.ca",
     linkedin: "https://www.linkedin.com/in/vivek-srivastava-phd/",
     location: "Vancouver, British Columbia, Canada",
     // Optional: paste a booking page link (for example a Google Calendar

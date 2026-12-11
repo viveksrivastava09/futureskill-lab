@@ -68,7 +68,7 @@ DNS changes usually show up within 30 minutes, though Namecheap says to allow up
 
 1. **Check the link preview:** paste the site address into LinkedIn's Post Inspector (linkedin.com/post-inspector). It should show the light "Spatial intelligence for forests, watersheds and agriculture" image.
 2. **LinkedIn:** add the address to your profile (Contact info, Featured) and the Company Page.
-3. **Contact email** (`assets/js/data.js`, top) is your Gmail. If you later get an address on your own domain, change `emailUser` and `emailDomain`. It is split in two to slow down spam harvesters.
+3. **Contact email** (`assets/js/data.js`, top) is vivek@futureskilllab.ca (Namecheap email forwarding to Gmail; replies go out through Gmail's "Send mail as"). To change it, edit `emailUser` and `emailDomain`. It is split in two to slow down spam harvesters.
 4. **Booking link (optional):** paste a booking page address (for example a Google Calendar appointment schedule) into `bookingUrl` in `assets/js/data.js`. Every "Book a free call" button then opens it.
 
 ## Editing content
