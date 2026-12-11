@@ -698,8 +698,42 @@
     if (link && email) { link.href = "mailto:" + email; link.textContent = email; }
     var loc = $("#locationText");
     if (loc && c.location) loc.textContent = c.location;
+
+    // Many visitors use webmail or a work PC with no email app, so a mailto
+    // link alone can silently do nothing. Offer copy buttons as a fallback.
+    function copyText(text, btn) {
+      var label = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", label);
+      function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = label; }, 1600); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { if (document.execCommand("copy")) done(); } catch (err) { /* leave the label as is */ }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    }
+    var copyEmail = $("#copyEmail");
+    if (copyEmail && email) {
+      copyEmail.hidden = false;
+      copyEmail.addEventListener("click", function () { copyText(email, copyEmail); });
+    }
+
+    // Optional booking page: every "free call" button opens it instead of the form
+    if (c.bookingUrl && /^https:\/\//.test(c.bookingUrl)) {
+      $$('a[data-topic="A free 30-minute discovery call"]').forEach(function (a) {
+        a.href = c.bookingUrl; a.target = "_blank"; a.rel = "noopener";
+      });
+    }
+
     var form = $("#contactForm");
     if (!form) return;
+    var lastMessage = "";
+    var copyMsg = $("#copyMsg");
+    if (copyMsg) copyMsg.addEventListener("click", function () { copyText(lastMessage, copyMsg); });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = $("#fName"), msg = $("#fMsg"), org = $("#fOrg"), topic = $("#fTopic");
@@ -713,6 +747,10 @@
       if (!ok) { (name.value.trim() ? msg : name).focus(); return; }
       var subject = "Enquiry: " + topic.value;
       var body = "Hello Vivek,\n\n" + msg.value.trim() + "\n\n" + name.value.trim() + (org.value.trim() ? "\n" + org.value.trim() : "");
+      lastMessage = "To: " + email + "\nSubject: " + subject + "\n\n" + body;
+      var sent = $("#formSent"), sentEmail = $("#sentEmail");
+      if (sentEmail) sentEmail.textContent = email;
+      if (sent) sent.hidden = false;
       window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   })();

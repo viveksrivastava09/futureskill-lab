@@ -11,7 +11,11 @@ window.SITE = {
     emailUser: "viveksrivastava09",
     emailDomain: "gmail.com",
     linkedin: "https://www.linkedin.com/in/vivek-srivastava-phd/",
-    location: "Vancouver, British Columbia, Canada"
+    location: "Vancouver, British Columbia, Canada",
+    // Optional: paste a booking page link (for example a Google Calendar
+    // appointment schedule) between the quotes. Every "Book a free call"
+    // button then opens it. Leave empty to send visitors to the contact form.
+    bookingUrl: ""
   },
 
   /* ---------------------------------------------------------------- PROJECTS
@@ -249,7 +253,7 @@ window.SITE = {
       role: "Doctoral researcher",
       with: "University of British Columbia · INRIA (France) · Mitacs",
       summary: "Invasion risk maps for major forest invasive insects at regional, national and global scales: doctoral research in a national biosurveillance programme.",
-      metric: { value: "Gold Medal", label: "nominee, Governor General's" },
+      metric: { value: "Global", label: "to regional invasion risk maps" },
       challenge: "Canada's forests face invaders like the Asian gypsy moth (now spongy moth). Biosurveillance needs to know where they could arrive, establish and spread.",
       did: [
         "Species distribution models for invasive insects and pathogens, with environmental, human and dispersal predictors.",

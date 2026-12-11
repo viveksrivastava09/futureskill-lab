@@ -224,7 +224,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 body.modal-open { overflow: hidden; }
 
 /* -------------------------------------------------------------------- lab */
-.lab-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: stretch; }
+.lab-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: start; }
 .lab-map { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #06100e; }
 #sdmCanvas { width: 100%; height: auto; aspect-ratio: 3 / 2; image-rendering: auto; }
 .lab-axis { position: absolute; top: 14px; left: 14px; font-family: var(--font-mono); font-size: .78rem; color: var(--text); background: rgba(7, 17, 15, .7); padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line-2); }
@@ -372,6 +372,12 @@ a.pub-title:hover { color: var(--accent); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(110, 231, 168, .15); }
 .field [aria-invalid="true"] { border-color: #ff8a7a; }
 .form-error { color: #ff9d8f; font-size: .88rem; }
+.email-row { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.copy-btn { font: 600 .74rem/1 var(--font-mono); color: var(--accent); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 11px; cursor: pointer; }
+.copy-btn:hover, .copy-btn:focus-visible { border-color: var(--accent); }
+.form-sent { border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px; font-size: .88rem; color: var(--muted); display: grid; gap: 10px; justify-items: start; }
+.form-sent[hidden] { display: none; }
+.form-sent b { color: var(--text); overflow-wrap: anywhere; }
 .form .btn { width: 100%; justify-content: center; margin-top: 4px; }
 .form .mono.small { color: var(--faint); margin: 12px 0 0; text-align: center; font-size: .7rem; }
 

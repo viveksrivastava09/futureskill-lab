@@ -4,7 +4,7 @@ A fast, static website for FutureSkill Lab Ltd. with no build step, no framework
 
 **https://www.futureskilllab.ca/**
 
-The domain stays registered with Wix. Wix only holds the DNS records that send visitors to GitHub. No Wix site or Wix premium plan is needed.
+The domain is registered at Namecheap, and its DNS (Namecheap BasicDNS) sends visitors to GitHub. No Wix site or hosting plan is needed.
 
 ```
 website/
@@ -37,22 +37,28 @@ This folder is already a Git repository with everything committed, so there is n
 4. On github.com, open the repository: **Settings > Pages**. Under *Build and deployment* choose **Source: Deploy from a branch**, **Branch: main**, folder **/ (root)**, then **Save**.
 5. On the same page, **Custom domain** should already show `www.futureskilllab.ca` (read from the `CNAME` file). If it is empty, type it and click **Save**. A DNS warning is normal until step 2 is done.
 
-## Step 2. Point futureskilllab.ca at GitHub (Wix, about 10 minutes)
+## Step 2. Point futureskilllab.ca at GitHub (Namecheap, about 10 minutes)
 
-In Wix: **Domains > Domain Actions (the ... icon next to futureskilllab.ca) > Manage DNS Records.**
+In Namecheap: **Domain List > Manage** (next to futureskilllab.ca) **> Advanced DNS**. Under **Host Records** you need exactly these five records, and nothing else for `@` or `www`:
 
-1. **A (Host)** section: click **+ Add Record** four times, leaving **Host Name** blank (that means the root, "@") each time, with these values:
-   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-   Then **delete the old A record(s)** for the blank/root host name that point to Wix. Only these four should remain.
-2. **CNAME (Aliases)** section: edit the existing **www** record (or delete it and add a new one) so that **Host Name** `www` points to **Value** `viveksrivastava09.github.io` (no repository name, no `https://`).
-3. **Leave MX, TXT and any other records alone**, so any email on the domain keeps working.
-4. Click **Save** / **Save Changes**.
+| Type | Host | Value |
+|---|---|---|
+| A Record | `@` | `185.199.108.153` |
+| A Record | `@` | `185.199.109.153` |
+| A Record | `@` | `185.199.110.153` |
+| A Record | `@` | `185.199.111.153` |
+| CNAME Record | `www` | `viveksrivastava09.github.io.` |
+
+1. Delete Namecheap's parking records (an A record to `192.64.119.137` and a URL Redirect for `@`) if they are still there.
+2. The CNAME **Host must be `www`**, not `@`. A CNAME on `@` breaks the domain check.
+3. Save each record with the green tick.
+4. **Leave the Mail Settings section alone** (Email Forwarding), so email on the domain keeps working.
 
 ## Step 3. Turn on HTTPS
 
-DNS changes usually show up within an hour, though Wix says to allow up to 48 hours. Then go back to **Settings > Pages** on GitHub. When the domain check is green, tick **Enforce HTTPS** (the certificate can take up to an hour to issue). `futureskilllab.ca` without www redirects to `www.futureskilllab.ca` automatically.
+DNS changes usually show up within 30 minutes, though Namecheap says to allow up to 48 hours. Then go back to **Settings > Pages** on GitHub. When the domain check is green, tick **Enforce HTTPS** (the certificate can take up to an hour to issue). `futureskilllab.ca` without www redirects to `www.futureskilllab.ca` automatically.
 
-**Recommended:** verify the domain on GitHub so no one else can ever attach it to their site. Click your profile picture > **Settings > Pages > Add a domain**, enter `futureskilllab.ca`, and add the TXT record it shows in Wix (**TXT** section of Manage DNS Records), then click **Verify**.
+**Recommended:** verify the domain on GitHub so no one else can ever attach it to their site. Click your profile picture > **Settings > Pages > Add a domain**, enter `futureskilllab.ca`, and add the TXT record it shows in Namecheap (**Advanced DNS > Add New Record > TXT Record**; for Host, enter only the part before `.futureskilllab.ca`), then click **Verify**.
 
 **Updating the site later:** edit the files, then in GitHub Desktop write a short summary, click **Commit to main**, then **Push origin**. The site updates in a minute or two.
 
@@ -63,6 +69,7 @@ DNS changes usually show up within an hour, though Wix says to allow up to 48 ho
 1. **Check the link preview:** paste the site address into LinkedIn's Post Inspector (linkedin.com/post-inspector). It should show the dark "Spatial intelligence for forests, watersheds and agriculture" image.
 2. **LinkedIn:** add the address to your profile (Contact info, Featured) and the Company Page.
 3. **Contact email** (`assets/js/data.js`, top) is your Gmail. If you later get an address on your own domain, change `emailUser` and `emailDomain`. It is split in two to slow down spam harvesters.
+4. **Booking link (optional):** paste a booking page address (for example a Google Calendar appointment schedule) into `bookingUrl` in `assets/js/data.js`. Every "Book a free call" button then opens it.
 
 ## Editing content
 
@@ -83,7 +90,7 @@ Keep the commas between blocks. If the page goes blank after an edit, a comma or
   - Agriculture: a spray-decision calculator (economic injury level), a field-report app feeding a hexagon risk map, and a degree-day pest timing forecast.
 - 11 projects (4 current, 7 completed), each with a filter and a detailed pop-up.
 - An interactive species distribution model, all 22 publications (searchable) and a funding chart with a table view.
-- About, career timeline, ways to work together and a contact form that opens a pre-filled email. No data is stored.
+- About, career timeline, ways to work together, a free-call strip and a contact form that opens a pre-filled email, with copy buttons for visitors who have no email app. No data is stored.
 - Accessibility: keyboard navigation (including the maps), screen-reader labels, reduced-motion support and a mobile layout. Tested in headless Edge at 1440 px and 390 px with no console errors.
 
 The demos state that they are illustrations on synthetic data, not outputs of any funded project, and that funders are named for transparency only.

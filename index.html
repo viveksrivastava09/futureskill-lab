@@ -64,7 +64,7 @@
         <li><a href="#lab">Try a model</a></li>
         <li><a href="#research">Research</a></li>
         <li><a href="#about">About</a></li>
-        <li><a class="btn btn-small" href="#contact">Start a project</a></li>
+        <li><a class="btn btn-small" href="#contact" data-topic="A free 30-minute discovery call">Book a free call</a></li>
       </ul>
     </nav>
   </header>
@@ -845,7 +845,7 @@
           <h2 id="contact-title">Have a forest, watershed or farm problem that needs better data?</h2>
           <p>Tell me what decision you're trying to make. I'll reply with how I'd approach it, what it would take and whether I'm the right fit. Available for consulting engagements, contracts and research partnerships across Canada. The first 30-minute call is free.</p>
           <ul class="contact-list">
-            <li><span class="mono">Email</span><a id="emailLink" href="#contact">Enable JavaScript to see the address</a></li>
+            <li><span class="mono">Email</span><span class="email-row"><a id="emailLink" href="#contact">Enable JavaScript to see the address</a><button type="button" class="copy-btn" id="copyEmail" hidden>Copy</button></span></li>
             <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/vivek-srivastava-phd/" target="_blank" rel="noopener">vivek-srivastava-phd</a></li>
             <li><span class="mono">Based in</span><span id="locationText">British Columbia, Canada</span></li>
           </ul>
@@ -875,6 +875,10 @@
           </div>
           <div class="field"><label for="fMsg">What are you trying to decide or build?</label><textarea id="fMsg" name="message" rows="5" required></textarea></div>
           <p class="form-error" id="formError" role="alert" hidden>Please add your name and a short message.</p>
+          <div class="form-sent" id="formSent" hidden>
+            <p>Your email app should open with the message ready to send. If nothing opened, copy the message and send it to <b id="sentEmail"></b>.</p>
+            <button type="button" class="copy-btn" id="copyMsg">Copy message</button>
+          </div>
           <button class="btn" type="submit">Open in my email app <span aria-hidden="true">→</span></button>
           <p class="mono small">Nothing is stored on this site. The button opens a pre-filled email for you to send.</p>
         </form>
