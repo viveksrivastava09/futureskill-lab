@@ -21,7 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "9"  # keep in step with the ?v= number in index.html
+ASSET_V = "10"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "watershed", "iris", "bbhub", "forecast", "cost"]
@@ -64,6 +64,91 @@ DEMOS = {
                   "Warm a synthetic landscape and watch a cold-adapted forest beetle's suitable range move north and uphill."),
     "biosafe": ("#lab", "Climate range-shift model",
                 "Warm a synthetic landscape and watch a species' suitable range move north and uphill: the logic behind invasion risk maps."),
+}
+
+# Figures shown on a project page. Published ones are CC BY 4.0 figures from
+# open-access papers (resized only) and link to the paper; work-in-progress
+# ones are the author's own and link to the full-size image. "note" is trusted
+# HTML written here, not data from data.js.
+CCBY = '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'
+
+
+def doi_link(doi):
+    return '<a href="https://doi.org/%s" target="_blank" rel="noopener">doi.org/%s</a>' % (doi, doi)
+
+
+FIG_PESTCOST = {
+    "src": "assets/media/figs/srivastava2025-prairie-pest-impact.jpg", "w": 780, "h": 818,
+    "href": "https://doi.org/10.1139/cjps-2025-0020", "kind": "Published",
+    "alt": "Bar charts of impact scores for 20 Prairie insect pests from 2015 to 2024, for Alberta, Manitoba, Saskatchewan and all three provinces; flea beetles, grasshoppers, cutworms and lygus bugs score highest overall",
+    "title": "Which insect pests cost Prairie farmers most",
+    "text": "Each pest's impact score in an average year, from the Western Committee on Crop Pests reports for 2015 to 2024, for Alberta, Manitoba and Saskatchewan and for all three together. Flea beetles, grasshoppers, cutworms and lygus bugs lead.",
+    "note": "Srivastava, Wist &amp; Cárcamo (2025), <i>Canadian Journal of Plant Science</i> · " + doi_link("10.1139/cjps-2025-0020") + " · Figure 1, " + CCBY,
+}
+FIG_CANOLA = {
+    "src": "assets/media/figs/wertman2025-canola-pests.jpg", "w": 736, "h": 537,
+    "href": "https://doi.org/10.1093/jee/toaf071", "kind": "Published",
+    "alt": "Maps of North America showing current and 2041-2070 habitat suitability for the cabbage stem flea beetle and the pollen beetle, with close-ups of the Prairies and northern Plains",
+    "title": "Risk maps for two canola pests",
+    "text": "Ensemble species distribution models map where the cabbage stem flea beetle and the pollen beetle could establish under today's climate (1981-2010) and in 2041-2070 under a high-emissions scenario (SSP3-7.0). For both, habitat in northern North America becomes more suitable over time.",
+    "note": "Wertman, Srivastava &amp; Wist (2025), <i>Journal of Economic Entomology</i> · " + doi_link("10.1093/jee/toaf071") + " · Graphical abstract, " + CCBY,
+}
+FIG_PEAAPHID = {
+    "src": "assets/media/figs/hartl2024-pea-aphid-global.jpg", "w": 1100, "h": 707,
+    "href": "https://doi.org/10.1016/j.ecochg.2024.100084", "kind": "Published",
+    "alt": "World map of modelled habitat suitability for the pea aphid under current climate, with close-ups of North America and the Eastern Hemisphere; red marks the most suitable areas",
+    "title": "Pea aphid habitat, worldwide",
+    "text": "Modelled habitat suitability for the pea aphid under current climate. Red marks the areas most suitable for establishment, blue the least. The study then projects how suitability changes under three climate scenarios.",
+    "note": "Hartl, Srivastava, Prager &amp; Wist (2024), <i>Climate Change Ecology</i> · " + doi_link("10.1016/j.ecochg.2024.100084") + " · Figure 2, " + CCBY,
+}
+FIG_AGM = {
+    "src": "assets/media/figs/srivastava2020-asian-gypsy-moth-canada.jpg", "w": 758, "h": 486,
+    "href": "https://doi.org/10.1038/s41598-019-57020-7", "kind": "Published",
+    "alt": "Four maps comparing GARP and MaxEnt suitability for the Asian gypsy moth in British Columbia and in the Maritime provinces, classed from very low to high",
+    "title": "Asian gypsy moth risk in Canada, two ways",
+    "text": "Two modelling methods, GARP and MaxEnt, map where the Asian gypsy moth could establish in British Columbia (top) and the Maritime provinces (bottom). Showing both side by side makes clear where the methods agree and where the risk call depends on the model.",
+    "note": "Srivastava, Griess &amp; Keena (2020), <i>Scientific Reports</i> · " + doi_link("10.1038/s41598-019-57020-7") + " · Figure 2, " + CCBY,
+}
+FIG_NICHE = {
+    "src": "assets/media/figs/srivastava2020-forest-invaders-niche.jpg", "w": 771, "h": 578,
+    "href": "https://doi.org/10.3390/insects11080479", "kind": "Published",
+    "alt": "Four world maps of occurrence records for Sirex woodwasp, sudden oak death, Asian longhorned beetle and Dutch elm disease, with native ranges circled in green",
+    "title": "Four forest invaders, at home and abroad",
+    "text": "Records of Sirex woodwasp, Asian longhorned beetle, sudden oak death and Dutch elm disease, with native ranges circled in green. The study compared the climate each species occupies at home with the climate where it has invaded.",
+    "note": "Srivastava, Liang, Keena, Roe, Hamelin &amp; Griess (2020), <i>Insects</i> · " + doi_link("10.3390/insects11080479") + " · Figure 1, " + CCBY,
+}
+FIG_MPB = {
+    "src": "assets/media/figs/mpb-range-shift-2071-2100.jpg", "w": 1400, "h": 745,
+    "href": "assets/media/figs/mpb-range-shift-2071-2100.jpg", "kind": "Work in progress",
+    "alt": "Three maps of western North America. Top: where the mountain pine beetle is modelled as present today. Below: range change by 2071-2100 under SSP2-4.5 and SSP5-8.5, with new range in the north and range lost at the south-eastern edge",
+    "title": "Where the mountain pine beetle could go by 2100",
+    "text": "Top: where the beetle is modelled as present under today's climate (red). Below: how that range changes by 2071-2100 under a middle (SSP2-4.5) and a high (SSP5-8.5) emissions scenario. Red is new range, mostly in the north. Pink is range lost at the south-eastern edge, and blue is unchanged. Green is modelled area where the beetle is absent in both periods.",
+    "note": "Not yet peer reviewed. This panel shows the beetle alone; the manuscript models it together with three of its fungal partners. Inset basemap: Esri and its data partners.",
+}
+FIG_WATERSHED = {
+    "src": "assets/media/figs/watershed-edge-cut-2026.jpg", "w": 1440, "h": 552,
+    "narrow": ("assets/media/figs/watershed-edge-cut-2026-tall.jpg", 768, 912),
+    "href": "assets/media/figs/watershed-edge-cut-2026.jpg", "kind": "Work in progress",
+    "alt": "Line chart of one forest stand's Landsat NDVI and NBR from 1984 to 2026: values rise and hold steady, then fall sharply in 2026. Beside it, two Sentinel-2 images from 16 October 2026 show cleared ground inside the stand outline",
+    "title": "A 2026 cut, caught by satellite",
+    "text": "One forest stand on land next to the watershed. Its Landsat record shows four decades of regrowth and stable canopy. Then, in 2026, the normalized burn ratio (NBR) falls from 0.78 to 0.31 and NDVI from 0.87 to 0.51. Sentinel-2 images from October show the cleared ground. The portal keeps this record for every stand in and around the watershed.",
+    "note": "Landsat data courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2026.",
+}
+FIG_IRIS = {
+    "src": "assets/media/figs/iris-prairie-suitability-2050s.jpg", "w": 1200, "h": 900,
+    "href": "assets/media/figs/iris-prairie-suitability-2050s.jpg", "kind": "Preliminary",
+    "alt": "Dot chart of the percentage of the Prairie agricultural zone climatically suitable for 13 crop pests and 9 groups of beneficial insects, for 1970-2000 and for the 2050s under SSP2-4.5",
+    "title": "Prairie insects in the 2050s: preliminary models",
+    "text": "The share of the Prairie agricultural zone with a suitable climate for 13 crop pests and 9 groups of beneficial insects: today (1970-2000, grey dots) and in the 2050s under a middle emissions scenario (SSP2-4.5). Two cereal aphids and the tarnished plant bug gain ground, and the striped flea beetle loses some. Starred taxa are low confidence.",
+    "note": "Preliminary results, December 2026. Each model is reviewed species by species in 2027. Not an official Government of Canada product.",
+}
+FIGURES = {
+    "cost": [FIG_PESTCOST],
+    "cropsdm": [FIG_CANOLA, FIG_PEAAPHID],
+    "biosafe": [FIG_AGM, FIG_NICHE],
+    "holobiont": [FIG_MPB],
+    "watershed": [FIG_WATERSHED],
+    "iris": [FIG_IRIS],
 }
 
 SECTOR_NAMES = {"forests": "Forests", "agriculture": "Agriculture", "watersheds": "Watersheds", "research": "Research"}
@@ -380,6 +465,9 @@ def page(site, p, prev_p, next_p, related):
            ("work", "What I'm delivering" if current else "What I did"),
            ("outcome", "Outcome so far" if current else "Outcome"),
            ("methods", "Tools and methods")]
+    figs = FIGURES.get(pid, [])
+    if figs:
+        toc.insert(3, ("figures", "Figures"))
     if papers:
         toc.append(("papers", "Published papers" if all(isinstance(x["year"], int) for x in papers) else "Papers"))
     if demo:
@@ -409,6 +497,33 @@ def page(site, p, prev_p, next_p, related):
           <h2 id="papers-h">%s</h2>
           <ol class="pp-papers">%s</ol>
         </section>""" % (esc(dict(toc)["papers"]), "".join(items))
+
+    sec_figs = ""
+    if figs:
+        items = []
+        for f in figs:
+            external = f["href"].startswith("https://")
+            href = f["href"] if external else base + f["href"]
+            img = '<img src="%s%s" alt="%s" width="%d" height="%d" loading="lazy">' % (
+                base, esc(f["src"]), esc(f["alt"]), f["w"], f["h"])
+            if f.get("narrow"):
+                src2, w2, h2 = f["narrow"]
+                img = ('<picture><source media="(max-width: 640px)" srcset="%s%s" width="%d" height="%d">%s</picture>'
+                       % (base, esc(src2), w2, h2, img))
+            items.append(
+                '<figure class="pp-fig">'
+                '<a class="pp-fig-img" href="%s" target="_blank" rel="noopener">%s</a>'
+                '<figcaption><span class="pp-fig-kind">%s</span><b>%s</b><p>%s</p><p class="pp-fig-note">%s</p></figcaption>'
+                '</figure>' % (esc(href), img, esc(f["kind"]), esc(f["title"]), esc(f["text"]), f["note"]))
+        lead = ("Figures from the published papers, reproduced under their CC BY 4.0 licence. Each image opens the paper."
+                if all(f["kind"] == "Published" for f in figs) else
+                "From work still under way. Select the image to open it at full size.")
+        sec_figs = """
+        <section class="pp-sec" id="figures" aria-labelledby="figures-h">
+          <h2 id="figures-h">Figures</h2>
+          <p class="pp-figs-lead">%s</p>
+          %s
+        </section>""" % (esc(lead), "".join(items))
 
     sec_demo = ""
     if demo:
@@ -504,7 +619,7 @@ def page(site, p, prev_p, next_p, related):
         <section class="pp-sec" id="outcome" aria-labelledby="outcome-h">
           <h2 id="outcome-h">{outcome_h}</h2>
           <ul class="pp-outcomes">{outcomes}</ul>
-        </section>
+        </section>{sec_figs}
         <section class="pp-sec" id="methods" aria-labelledby="methods-h">
           <h2 id="methods-h">Tools and methods</h2>
           <div class="tools">{tools}</div>
@@ -551,7 +666,7 @@ def page(site, p, prev_p, next_p, related):
         book_btn=book_btn, pid=esc(pid), mval=esc(p["metric"]["value"]), mlabel=esc(p["metric"]["label"]),
         facts=facts_html, toc=toc_html, challenge=rich(p["challenge"]),
         work_h=esc(dict(toc)["work"]), steps=steps, outcome_h=esc(dict(toc)["outcome"]), outcomes=outcomes,
-        tools=tools, sec_papers=sec_papers, sec_demo=sec_demo,
+        tools=tools, sec_papers=sec_papers, sec_demo=sec_demo, sec_figs=sec_figs,
         prev=pn(prev_p, "← Previous project", "prev"), next=pn(next_p, "Next project →", "next"),
         related=related_html, email_attrs=email_attrs, footer=footer(base, ORDERED), v=ASSET_V)
 

@@ -858,6 +858,15 @@ a.project, a.project:hover { text-decoration: none; color: var(--text); }
 .pp-demo:hover b span { transform: translateX(4px); }
 .pp-demo > span:not(.pp-demo-k) { color: var(--muted); }
 .pp-demo small { font-size: .8125rem; color: var(--faint); }
+.pp-figs-lead { color: var(--muted); font-size: .95rem; margin: 0 0 16px; }
+.pp-fig { margin: 0 0 20px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.pp-fig-img { display: block; padding: 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.pp-fig-img img { display: block; width: auto; max-width: 100%; height: auto; max-height: 560px; margin: 0 auto; }
+.pp-fig figcaption { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 18px; }
+.pp-fig-kind { font-size: .8125rem; font-weight: 600; color: var(--accent); }
+.pp-fig figcaption b { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.3; }
+.pp-fig figcaption p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.55; }
+.pp-fig .pp-fig-note { font-size: .8rem; color: var(--faint); }
 .pp-note { font-size: .875rem; color: var(--faint); border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; }
 
 .pp-prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 8px 0 56px; }
@@ -1081,6 +1090,26 @@ a.project, a.project:hover { text-decoration: none; color: var(--text); }
 .fig-card figcaption b { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.3; }
 .fig-card figcaption p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.55; }
 .fig-card .fig-cite { margin-top: auto; padding-top: 6px; font-size: .8rem; color: var(--faint); }
+/* A lone last card in the two-column grid spans both columns, image beside text */
+.fig-card.fig-wide { grid-column: 1 / -1; flex-direction: row; }
+.fig-wide .fig-img { flex: 0 0 40%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+.fig-wide .fig-img img { height: auto; }
+.fig-wide figcaption { justify-content: center; padding: 28px 32px; }
+
+/* From current projects: one full-width card per sector */
+.figs-wip { margin-top: 48px; }
+.wip-list { display: grid; gap: 20px; }
+.wip-card .fig-img { aspect-ratio: auto; padding: 20px 24px; }
+.wip-card .fig-img img { display: block; width: auto; max-width: 100%; height: auto; max-height: 600px; margin: 0 auto; }
+.wip-card figcaption { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 10px 40px; padding: 22px 26px 24px; }
+.wip-card figcaption > div { display: flex; flex-direction: column; gap: 8px; }
+.wip-sector { font-size: .8125rem; font-weight: 600; color: var(--accent); }
+.wip-meta { border-left: 1px solid var(--line); padding-left: 24px; }
+.wip-meta p { font-size: .85rem; line-height: 1.5; }
+.wip-card .wip-meta b { font-family: inherit; font-size: inherit; line-height: inherit; color: var(--text); }
+.wip-chart .fig-img img { max-height: 780px; }
+.wip-meta a { margin-top: 4px; font-size: .88rem; font-weight: 600; }
+.collab-title { font-size: 1rem; margin: 30px 0 12px; }
 
 /* Funders, partners and employers: names and one line each, no logos */
 .service-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1098,8 +1127,17 @@ a.project, a.project:hover { text-decoration: none; color: var(--text); }
   .method { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding: 22px 0; }
   .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-strip { grid-template-columns: minmax(0, 1fr); }
+  .wip-card figcaption { grid-template-columns: minmax(0, 1fr); }
+  .wip-meta { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 12px; }
+}
+@media (max-width: 760px) {
+  .fig-card.fig-wide { flex-direction: column; }
+  .fig-wide .fig-img { flex: none; border-right: 0; border-bottom: 1px solid var(--line); }
+  .fig-wide .fig-img img { display: block; max-height: 440px; width: auto; max-width: 100%; margin: 0 auto; }
+  .fig-wide figcaption { padding: 18px 22px 22px; }
 }
 @media (max-width: 640px) {
   .figs-grid, .partner-grid { grid-template-columns: minmax(0, 1fr); }
   .fig-img { padding: 10px; }
+  .wip-card .fig-img { padding: 10px; }
 }

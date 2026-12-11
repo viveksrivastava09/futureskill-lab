@@ -27,7 +27,7 @@ website/
 │   ├── js/tools.js         sector tabs, forest disturbance classifier, watershed canopy explorer
 │   ├── img/                logo.svg, favicon.svg, logo-mark.png (square), og-image.png (link preview), vivek.jpg (About photo)
 │   └── media/              satellite hero layers (fraser-*), sector close-ups (sector-*), watershed drone video, banner
-│                           photos, figs/ (figures from published CC BY papers); credits in the footer and captions
+│                           photos, figs/ (published CC BY figures and work-in-progress figures); credits in the footer and captions
 └── README.md
 ```
 
@@ -109,7 +109,8 @@ The demos state that they are illustrations on synthetic data, not outputs of an
 ## Photos, video, satellite images and figures
 
 - **Satellite images** are real Copernicus Sentinel-2 data, processed by `tools/sentinel_hero.py` (it reproduces the files exactly). The credit "Contains modified Copernicus Sentinel data 2023" must stay on the page.
-- **Figures from published studies** (`assets/media/figs/`) come only from papers published under CC BY 4.0, each credited in its caption with the DOI and licence. Papers under NC or ND licences, or behind a paywall, cannot be used on a business site. Do not add government logos (the Government of Canada signature cannot be used to suggest endorsement), and name individual collaborators only with their permission.
+- **Figures from published studies** (`assets/media/figs/`) come only from papers published under CC BY 4.0, each credited in its caption with the DOI and licence. Papers under NC or ND licences, or behind a paywall, cannot be used on a business site. Do not add government logos (the Government of Canada signature cannot be used to suggest endorsement), and name individual collaborators only with their permission (Tyler Wist, Allan Carroll and Debra Wertman are approved).
+- **Figures from current projects** (also in `assets/media/figs/`) are Vivek's own unpublished figures, used with his approval. Each is labelled work in progress or preliminary, keeps client names withheld, and IRIS figures carry the project's "not an official Government of Canada product" line. Do not use AI-generated images from the project folders. The watershed figure was redrawn from the stand's Landsat record and has a stacked version for phones (`-tall.jpg`). Project-page figures are listed in `FIGURES` in `tools/build_pages.py`.
 
 - Every photo and video is either public domain or Creative Commons and is credited in the footer ("Image credits"). CC BY images also carry a credit in their caption.
 - They are illustrative landscapes, not project photos. To use your own field photos, put them in `assets/media/` and swap the file names in `index.html`; then remove that image's line from the credits.
