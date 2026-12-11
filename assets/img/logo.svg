@@ -1,16 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FutureSkill Lab">
   <defs>
-    <linearGradient id="fsl-g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6ee7a8"/>
-      <stop offset="1" stop-color="#5cc8ff"/>
-    </linearGradient>
     <clipPath id="fsl-c"><path d="M32 4l24.25 14v28L32 60 7.75 46V18z"/></clipPath>
   </defs>
-  <path d="M32 4l24.25 14v28L32 60 7.75 46V18z" fill="#0f201c" stroke="url(#fsl-g)" stroke-width="3" stroke-linejoin="round"/>
-  <g clip-path="url(#fsl-c)" fill="none" stroke="url(#fsl-g)" stroke-linecap="round">
-    <path d="M2 44c10-4 16-14 28-14s18 8 32 4" stroke-width="2.4" opacity=".95"/>
-    <path d="M2 52c12-5 18-12 30-12s16 7 30 3" stroke-width="2" opacity=".55"/>
-    <path d="M10 33c6-6 12-13 22-13s14 5 22 2" stroke-width="2" opacity=".55"/>
+  <path d="M32 4l24.25 14v28L32 60 7.75 46V18z" fill="#2f6b4f" stroke="#2f6b4f" stroke-width="3" stroke-linejoin="round"/>
+  <g clip-path="url(#fsl-c)" fill="none" stroke="#ffffff" stroke-linecap="round">
+    <path d="M2 44c10-4 16-14 28-14s18 8 32 4" stroke-width="2.4"/>
+    <path d="M2 52c12-5 18-12 30-12s16 7 30 3" stroke-width="2" opacity=".6"/>
+    <path d="M10 33c6-6 12-13 22-13s14 5 22 2" stroke-width="2" opacity=".6"/>
   </g>
-  <circle cx="38" cy="24" r="4.5" fill="#f5b942"/>
+  <circle cx="38" cy="24" r="4.5" fill="#e9a23b"/>
 </svg>

@@ -259,8 +259,8 @@
     }
     for (var i = 0; i < 110; i++) { var rep = randomReport(); byId[rep.hex].reports.push(rep); }
 
-    var PEST = ["#4a2a12", "#7a3d14", "#b45417", "#e76624", "#f59a62"];   // one hue, dark → light = low → high
-    var BEN = ["#0e3d7e", "#1757ac", "#257de0", "#519ced", "#9dc8f7"];
+    var PEST = ["#f59a62", "#e76624", "#b45417", "#7a3d14", "#4a2a12"];   // one hue, light → dark = low → high (light page)
+    var BEN = ["#9dc8f7", "#519ced", "#257de0", "#1757ac", "#0e3d7e"];
     var ZONES = {
       integrated: { name: "Integrated management", col: "#338ced", act: "Pests and natural enemies are both high. Check beneficials before any spray." },
       intensive: { name: "Intensive management", col: "#e76624", act: "Pests are high and natural enemies low. Scout often and treat at threshold." },
@@ -289,7 +289,7 @@
     function pressure(md) { return md < 1.67 ? "Low" : md < 2.34 ? "Moderate" : "High"; }
 
     function render() {
-      var s = '<defs><pattern id="nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#0c1a17"/><line x1="0" y1="0" x2="0" y2="6" stroke="#1e3330" stroke-width="2"/></pattern></defs>';
+      var s = '<defs><pattern id="nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#efede7"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d3d0c6" stroke-width="2"/></pattern></defs>';
       hexes.forEach(function (h) {
         var st = stats(h);
         s += '<path class="hx' + (h.id === selected ? " sel" : "") + (h.id === cursor ? " cur" : "") + '" data-id="' + h.id + '" d="' + hexPath(h.cx, h.cy, R - 1) + '" fill="' + fillFor(st) + '"/>';

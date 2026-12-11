@@ -33,8 +33,10 @@
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     header.classList.toggle("is-scrolled", y > 20);
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    if (progress) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -145,8 +147,8 @@
     var running = false, visible = true, last = 0;
     var ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, amp: 0, target: 0, lastMove: 0 };
 
-    // Ramp from deep green to amber: higher contour = higher "risk"
-    var ramp = [[29, 92, 70], [63, 174, 124], [110, 231, 168], [217, 207, 106], [245, 185, 66]];
+    // Thin map-style contours on paper: sage green at low values, ochre at high "risk"
+    var ramp = [[150, 170, 156], [104, 140, 118], [62, 112, 86], [140, 110, 52], [168, 90, 18]];
     function rampColor(f, a) {
       f = clamp(f, 0, 1) * (ramp.length - 1);
       var i = Math.floor(f), k = f - i, c0 = ramp[i], c1 = ramp[Math.min(i + 1, ramp.length - 1)];
@@ -202,8 +204,8 @@
       for (var L = 0; L < LEVELS.length; L++) {
         var l = LEVELS[L];
         var f = L / (LEVELS.length - 1);
-        ctx.strokeStyle = rampColor(f, (0.22 + 0.55 * f).toFixed(3));
-        ctx.lineWidth = f > 0.75 ? 1.6 : 1.1;
+        ctx.strokeStyle = rampColor(f, (0.28 + 0.5 * f).toFixed(3));
+        ctx.lineWidth = f > 0.75 ? 1.4 : 0.9;
         ctx.beginPath();
         for (j = 0; j < rows - 1; j++) {
           for (i = 0; i < cols - 1; i++) {
@@ -230,18 +232,14 @@
         }
         ctx.stroke();
       }
-      // "Detections": soft points where the surface is highest
+      // "Detections": survey points where the surface is highest, drawn like map symbols
+      ctx.lineWidth = 1.5;
       for (var k = 0; k < blobs.length; k++) {
         var bb = blobs[k];
         var cx = (bb.x + 0.08 * Math.sin(t * bb.sx + bb.p)) * W;
         var cy = (bb.y + 0.08 * Math.cos(t * bb.sy + bb.p)) * H;
-        var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 70);
-        g.addColorStop(0, "rgba(245,185,66,0.22)");
-        g.addColorStop(1, "rgba(245,185,66,0)");
-        ctx.fillStyle = g;
-        ctx.fillRect(cx - 70, cy - 70, 140, 140);
-        ctx.fillStyle = "rgba(245,185,66,0.9)";
-        ctx.beginPath(); ctx.arc(cx, cy, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#a85a12"; ctx.strokeStyle = "#f6f4ee";
+        ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
     }
 
@@ -281,15 +279,6 @@
     start();
   })();
 
-  /* ---------------------------------------- services: cursor glow on cards */
-  $$(".service").forEach(function (card) {
-    card.addEventListener("pointermove", function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      card.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
-  });
-
   /* -------------------------------------------------------------- projects */
   var projects = SITE.projects || [];
   var grid = $("#projectsGrid");
@@ -299,7 +288,7 @@
   /* Cover art: a small illustration per project, drawn in the site's palette.
      These are illustrations, not project outputs, and say so. A project with
      an `image` field in data.js shows that picture instead. */
-  var C = { mint: "#6ee7a8", sky: "#5cc8ff", amber: "#f5b942", line: "rgba(214,240,228,.14)", dim: "rgba(214,240,228,.07)" };
+  var C = { mint: "#2f6b4f", sky: "#2f6f93", amber: "#a85a12", line: "rgba(29,38,34,.2)", dim: "rgba(29,38,34,.09)" };
   function rng(seedStr) {
     var s = 0;
     for (var i = 0; i < seedStr.length; i++) s = (s * 31 + seedStr.charCodeAt(i)) >>> 0;
@@ -342,7 +331,7 @@
       var s = contours(R, 4), x0 = 22, bw = 46, gap = 14;
       for (var i = 0; i < 5; i++) {
         var x = x0 + i * (bw + gap);
-        s += '<rect x="' + x + '" y="44" width="' + bw + '" height="40" rx="8" fill="rgba(110,231,168,' + (.08 + i * .05) + ')" stroke="' + (i === 4 ? C.amber : C.mint) + '" stroke-opacity=".7"/>';
+        s += '<rect x="' + x + '" y="44" width="' + bw + '" height="40" rx="8" fill="rgba(47,107,79,' + (.06 + i * .04) + ')" stroke="' + (i === 4 ? C.amber : C.mint) + '" stroke-opacity=".7"/>';
         s += '<path d="M' + (x + 10) + ' 58h' + (bw - 20) + 'M' + (x + 10) + ' 66h' + (bw - 26) + 'M' + (x + 10) + ' 74h' + (bw - 32) + '" stroke="' + C.line + '" stroke-width="3" stroke-linecap="round"/>';
         if (i < 4) s += '<path d="M' + (x + bw + 3) + ' 64h' + (gap - 6) + '" stroke="' + C.mint + '" stroke-width="1.5" marker-end="url(#ah)"/>';
       }
@@ -364,9 +353,9 @@
         '<path d="' + blob(190, 62, 30, .5, R) + '" fill="' + C.sky + '" fill-opacity=".2" stroke="' + C.sky + '" stroke-opacity=".8"/>';
     },
     bbhub: function (R) { // a portal: map panel and dashboard
-      var s = '<rect x="16" y="12" width="288" height="104" rx="8" fill="rgba(7,17,15,.6)" stroke="' + C.line + '"/>' +
+      var s = '<rect x="16" y="12" width="288" height="104" rx="8" fill="#ffffff" stroke="' + C.line + '"/>' +
         '<path d="M16 26h288" stroke="' + C.line + '"/><circle cx="26" cy="19" r="2.5" fill="' + C.line + '"/><circle cx="35" cy="19" r="2.5" fill="' + C.line + '"/>' +
-        '<rect x="24" y="34" width="176" height="74" rx="5" fill="rgba(110,231,168,.06)"/>';
+        '<rect x="24" y="34" width="176" height="74" rx="5" fill="rgba(47,107,79,.06)"/>';
       for (var i = 0; i < 6; i++) s += '<path d="' + blob(40 + R() * 140, 48 + R() * 46, 5 + R() * 9, .6, R, 7) + '" fill="' + C.amber + '" fill-opacity="' + f1(.3 + R() * .45) + '"/>';
       for (var b = 0; b < 4; b++) { var bw = 28 + R() * 62; s += '<rect x="210" y="' + (38 + b * 17) + '" width="' + f1(bw) + '" height="9" rx="3" fill="' + C.mint + '" fill-opacity=".6"/>'; }
       return s;
@@ -376,7 +365,7 @@
       for (var k = 0; k < 5; k++) {
         var d = "", base = 40 + k * 3;
         for (var x = 20; x <= 310; x += 10) { var y = x < 178 ? base + (R() - .5) * 8 : base + 42 - Math.min(30, (x - 178) * .18) + (R() - .5) * 8; d += (x === 20 ? "M" : "L") + x + " " + f1(y); }
-        s += '<path d="' + d + '" fill="none" stroke="' + (k === 0 ? "#fff" : C.sky) + '" stroke-opacity="' + (k === 0 ? .9 : .45) + '" stroke-width="' + (k === 0 ? 2 : 1.2) + '"/>';
+        s += '<path d="' + d + '" fill="none" stroke="' + (k === 0 ? "#1d2622" : C.sky) + '" stroke-opacity="' + (k === 0 ? .9 : .45) + '" stroke-width="' + (k === 0 ? 2 : 1.2) + '"/>';
       }
       return s;
     },
@@ -391,7 +380,7 @@
     cropsdm: function (R) { // range expanding across a region
       var s = contours(R, 4);
       for (var k = 4; k >= 1; k--) s += '<path d="' + blob(90, 70, 10 + k * 13, .25, R) + '" fill="none" stroke="' + (k === 4 ? C.amber : C.mint) + '" stroke-opacity="' + f1(.25 + (4 - k) * .2) + '" stroke-dasharray="' + (k === 4 ? "5 4" : "0") + '"/>';
-      for (var i = 0; i < 26; i++) s += '<circle cx="' + f1(40 + R() * 150) + '" cy="' + f1(30 + R() * 80) + '" r="2" fill="#fff" fill-opacity=".7"/>';
+      for (var i = 0; i < 26; i++) s += '<circle cx="' + f1(40 + R() * 150) + '" cy="' + f1(30 + R() * 80) + '" r="2" fill="#1d2622" fill-opacity=".55"/>';
       return s;
     },
     dodm: function (R) { // outbreak footprints shifting year by year
@@ -410,7 +399,7 @@
       return s;
     },
     biosafe: function (R) { // a globe with invasion risk points
-      var s = '<ellipse cx="160" cy="64" rx="120" ry="52" fill="rgba(92,200,255,.05)" stroke="' + C.line + '"/>';
+      var s = '<ellipse cx="160" cy="64" rx="120" ry="52" fill="rgba(47,111,147,.06)" stroke="' + C.line + '"/>';
       for (var i = 1; i < 4; i++) s += '<ellipse cx="160" cy="64" rx="' + (120 - i * 30) + '" ry="52" fill="none" stroke="' + C.line + '"/>';
       for (var j = -2; j <= 2; j++) s += '<path d="M' + f1(160 - 120 * Math.sqrt(1 - Math.pow(j * 20 / 52, 2))) + " " + (64 + j * 20) + "H" + f1(160 + 120 * Math.sqrt(1 - Math.pow(j * 20 / 52, 2))) + '" stroke="' + C.line + '"/>';
       for (var k = 0; k < 30; k++) {
@@ -620,7 +609,18 @@
       cold: { opt: 1.5, w: 3.3 },
       warm: { opt: 12.5, w: 3.6 }
     };
-    var ramp = [[18, 36, 31], [29, 92, 70], [63, 174, 124], [110, 231, 168], [200, 247, 220]];
+    // One hue per species so the two maps never look alike: blue for the cold-adapted
+    // beetle, orange for the warm-adapted aphid. Light = unsuitable, dark = highly suitable.
+    var RAMPS = {
+      cold: [[236, 233, 223], [196, 216, 230], [118, 168, 205], [44, 108, 164], [14, 58, 108]],
+      warm: [[236, 233, 223], [245, 214, 172], [230, 150, 80], [186, 92, 26], [116, 50, 10]]
+    };
+    var ramp = RAMPS.cold;
+    var legendBar = $(".lab-legend i");
+    function paintLegend() {
+      if (!legendBar) return;
+      legendBar.style.background = "linear-gradient(90deg," + ramp.map(function (c) { return "rgb(" + c.join(",") + ")"; }).join(",") + ")";
+    }
     function rc(f) {
       f = clamp(f, 0, 1) * (ramp.length - 1);
       var k = Math.floor(f), t = f - k, a = ramp[k], b = ramp[Math.min(k + 1, ramp.length - 1)];
@@ -682,7 +682,7 @@
       var d = img.data;
       for (var k = 0; k < N; k++) {
         var p = k * 4;
-        if (!land[k]) { d[p] = 9; d[p + 1] = 30; d[p + 2] = 44; d[p + 3] = 255; continue; }
+        if (!land[k]) { d[p] = 205; d[p + 1] = 220; d[p + 2] = 226; d[p + 3] = 255; continue; }
         var c = rc(S[k]), sh = shade[k];
         d[p] = clamp(c[0] * sh, 0, 255); d[p + 1] = clamp(c[1] * sh, 0, 255); d[p + 2] = clamp(c[2] * sh, 0, 255); d[p + 3] = 255;
       }
@@ -692,15 +692,20 @@
       ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
 
       // latitude guides
-      ctx.strokeStyle = "rgba(232,241,236,0.08)"; ctx.lineWidth = 1; ctx.setLineDash([]);
+      ctx.strokeStyle = "rgba(29,38,34,0.12)"; ctx.lineWidth = 1; ctx.setLineDash([]);
       for (var g = 1; g < 4; g++) { var gy = Math.round(canvas.height * g / 4) + 0.5; ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke(); }
 
       if (todayBox.checked) {
-        ctx.strokeStyle = "rgba(245,185,66,0.95)"; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+        // The contour is drawn as ~5 px cell segments and the dash restarts on each,
+        // so a short pattern is needed for the line to read as dashed
+        ctx.strokeStyle = "rgba(29,38,34,0.9)"; ctx.lineWidth = 2; ctx.setLineDash([2.5, 2.5]);
         contour(S0, 0.5);
         ctx.setLineDash([]);
       }
-      ctx.strokeStyle = "rgba(232,241,236,0.9)"; ctx.lineWidth = 1.5;
+      // Warmed range: a white casing under a dark line reads on both light and dark cells
+      ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 4.5;
+      contour(S, 0.5);
+      ctx.strokeStyle = "#1d2622"; ctx.lineWidth = 2;
       contour(S, 0.5);
 
       // stats
@@ -732,7 +737,7 @@
     slider.addEventListener("input", function () { stopAnim(); setWarming(parseFloat(slider.value)); });
     todayBox.addEventListener("change", render);
     $$('input[name="species"]').forEach(function (r) {
-      r.addEventListener("change", function () { if (r.checked) { spSel = r.value; render(); } });
+      r.addEventListener("change", function () { if (r.checked) { spSel = r.value; ramp = RAMPS[spSel]; paintLegend(); render(); } });
     });
 
     var anim = null, playBtn = $("#playWarming");
@@ -750,6 +755,9 @@
       }
       anim = requestAnimationFrame(step);
     });
+    var spChecked = $('input[name="species"]:checked');
+    if (spChecked && RAMPS[spChecked.value]) { spSel = spChecked.value; ramp = RAMPS[spSel]; }
+    paintLegend();
     setWarming(0);
   })();
 
@@ -945,48 +953,6 @@
   })();
 
   /* ------------------------------------------------------- finishing touches */
-  var finePointer = window.matchMedia("(pointer: fine)").matches;
-
-  // Headline words rise into view one after another
-  $$(".section-head h2").forEach(function (h) {
-    var words = h.textContent.trim().split(/\s+/);
-    h.setAttribute("aria-label", h.textContent.trim());
-    h.innerHTML = words.map(function (w, i) {
-      return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + esc(w) + "</span></span>";
-    }).join(" ");
-    h.classList.add("split");
-  });
-
-  // Gentle 3D tilt on cards (mouse only, never with reduced motion)
-  if (finePointer && !reduceMotion) {
-    document.addEventListener("pointermove", function (e) {
-      var card = e.target.closest && e.target.closest(".service, .project, .asvc, .eng, .tl-card");
-      if (!card) return;
-      var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transition = "transform .12s ease-out, border-color .3s ease, box-shadow .3s ease";
-      card.style.transform = "perspective(900px) rotateX(" + (-py * 6).toFixed(2) + "deg) rotateY(" + (px * 7).toFixed(2) + "deg) translateY(-4px)";
-      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      card.style.setProperty("--my", (e.clientY - r.top) + "px");
-      if (card !== lastTilt && lastTilt) resetTilt(lastTilt);
-      lastTilt = card;
-    });
-    var lastTilt = null;
-    var resetTilt = function (c) { c.style.transform = ""; setTimeout(function () { if (c !== lastTilt) c.style.transition = ""; }, 400); };
-    document.addEventListener("pointerout", function (e) {
-      if (lastTilt && !lastTilt.contains(e.relatedTarget)) { var c = lastTilt; lastTilt = null; resetTilt(c); }
-    });
-
-    // Magnetic buttons
-    $$(".btn-magnet").forEach(function (b) {
-      b.addEventListener("pointermove", function (e) {
-        var r = b.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        b.style.transform = "translate(" + (dx * 0.22).toFixed(1) + "px," + (dy * 0.35).toFixed(1) + "px)";
-      });
-      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
-    });
-  }
 
   // Back-to-top button with a scroll-progress ring
   var toTop = $("#toTop"), ring = $("#toTopRing");

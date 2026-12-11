@@ -238,7 +238,7 @@
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     function fill(cell) {
       if (view === "truth") return CLS[cell.cls].col;
-      if (view === "err") return cell.pred === cell.cls ? "#1c2a27" : "#dc3c3d";
+      if (view === "err") return cell.pred === cell.cls ? "#e4e2db" : "#dc3c3d";
       return CLS[cell.pred].col;
     }
     function render() {
@@ -394,8 +394,8 @@
     var ROWL = "ABCDEFGHIJKLMN";
     // Diverging scale: red = canopy loss, blue = gain, gray = little change.
     // Darker steps sit near zero so they recede into the dark map.
-    var LOSS = ["#7d2a2b", "#c23c3d", "#eb6263", "#f5a3a3"], GAIN = ["#1757ac", "#257de0", "#519ced", "#9dc8f7"], MID = "#383838";
-    var WATER = "#12303a";
+    var LOSS = ["#f5a3a3", "#eb6263", "#c23c3d", "#7d2a2b"], GAIN = ["#9dc8f7", "#519ced", "#257de0", "#1757ac"], MID = "#dedcd5";   // light page: small change pale, big change dark
+    var WATER = "#cfe1ea";
     var BASINS = ["West", "North", "East", "South"];
     var EVNAME = { harvest: "Harvest", fire: "Wildfire", defol: "Defoliator outbreak", drought: "Drought", regrow: "Regrowth after logging before 1986" };
     var R = rng(19860);
@@ -499,7 +499,7 @@
       watch = list.slice(0, 8);
     }
     function render() {
-      var s = ['<defs><pattern id="waterTex" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="' + WATER + '"/><path d="M0 3.5q1.5-1.6 3 0t3 0" fill="none" stroke="#3f7d8f" stroke-width="1"/></pattern></defs>'];
+      var s = ['<defs><pattern id="waterTex" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="' + WATER + '"/><path d="M0 3.5q1.5-1.6 3 0t3 0" fill="none" stroke="#86aec1" stroke-width="1"/></pattern></defs>'];
       cells.forEach(function (cl) {
         var x = cl.c * CS + 1, y2 = cl.r * CS + 1, sz = CS - 2;
         if (cl.water) s.push('<rect class="wc water" x="' + x + '" y="' + y2 + '" width="' + sz + '" height="' + sz + '" rx="2" fill="url(#waterTex)"/>');
