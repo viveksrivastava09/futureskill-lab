@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FutureSkill Lab | Forestry, watershed &amp; agriculture analytics | Dr. Vivek Srivastava</title>
-  <meta name="claude:search" content="A consulting company website for a forestry, watershed and agriculture geospatial analytics practice. Visitors pick a sector and try working demos: a satellite time-series classifier that tells bark beetle, wildfire and harvest apart; a watershed canopy-change explorer with a field watch list; and farm tools (a spray-decision calculator, a field-report app feeding a hexagon risk map, a degree-day pest timing forecast). Also project pop-ups, a climate range-shift model and a publication search. Light, print-like design on warm paper with a topographic contour-map hero, drone video and landscape photography; a portfolio or company homepage.">
+  <meta name="claude:search" content="A consulting company website for a forestry, watershed and agriculture geospatial analytics practice. Visitors pick a sector and try working demos: a satellite time-series classifier that tells bark beetle, wildfire and harvest apart; a watershed canopy-change explorer with a field watch list; and farm tools (a spray-decision calculator, a field-report app feeding a hexagon risk map, a degree-day pest timing forecast). Also a page for each project, a climate range-shift model and a publication search. Light, print-like design on warm paper with a topographic contour-map hero, drone video and landscape photography; a portfolio or company homepage.">
   <meta name="description" content="FutureSkill Lab turns forest, watershed, crop, climate and satellite data into decisions: pest and disturbance risk models, forest health and watershed monitoring, farm decision tools, wildfire, forest carbon and LiDAR mapping, drone and precision-ag analysis, GIS data hubs and remote sensing. Led by Dr. Vivek Srivastava, PhD, British Columbia.">
   <meta name="author" content="Dr. Vivek Srivastava">
   <meta name="theme-color" content="#f6f4ee">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -92,15 +92,15 @@
           <li><a href="#forests" data-sector-link="forests">
             <img class="hs-img" src="assets/media/card-forests.jpg" alt="" width="640" height="400">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z"/><path d="M12 20v2"/></svg>
-            <b>Forests</b><span>Pest outbreak warning, wildfire, carbon and LiDAR inventory mapping</span></a></li>
+            <b>Forests</b><span>Pest outbreak warning, wildfire, carbon and LiDAR inventory mapping</span><small class="hs-go">Try the forest tools <i aria-hidden="true">→</i></small></a></li>
           <li><a href="#watersheds" data-sector-link="watersheds">
             <img class="hs-img" src="assets/media/card-watersheds.jpg" alt="" width="640" height="400">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
-            <b>Watersheds</b><span>Canopy and urban tree monitoring, habitat and invasive plant mapping</span></a></li>
+            <b>Watersheds</b><span>Canopy and urban tree monitoring, habitat and invasive plant mapping</span><small class="hs-go">Try the watershed tools <i aria-hidden="true">→</i></small></a></li>
           <li><a href="#agriculture" data-sector-link="agriculture">
             <img class="hs-img" src="assets/media/card-agriculture.jpg" alt="" width="640" height="400">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2 0-3.5-1.5-3.5-4C10.5 5 12 6.5 12 9zM12 9c2 0 3.5-1.5 3.5-4-2 0-3.5 1.5-3.5 4z"/></svg>
-            <b>Agriculture</b><span>Crop pest risk, drone and satellite crop health, spray decision tools</span></a></li>
+            <b>Agriculture</b><span>Crop pest risk, drone and satellite crop health, spray decision tools</span><small class="hs-go">Try the farm tools <i aria-hidden="true">→</i></small></a></li>
         </ul>
         <figure class="hero-media reveal">
           <div class="vid-wrap">
@@ -109,7 +109,6 @@
             </video>
             <button class="vid-toggle" type="button" aria-label="Pause video" hidden><span aria-hidden="true">❚❚</span></button>
           </div>
-          <figcaption>Drone footage over a conifer forest, Oregon. Video: US Bureau of Land Management, public domain.</figcaption>
         </figure>
       </div>
     </section>
@@ -668,7 +667,7 @@
         <header class="section-head reveal">
           <p class="kicker">Selected work</p>
           <h2 id="projects-title">Projects: current and completed</h2>
-          <p>Click any project for the challenge, what was done and the result.</p>
+          <p>Open any project for the full story: the challenge, what was done, the results and any published papers.</p>
         </header>
         <div class="filters reveal" role="group" aria-label="Filter projects">
           <button class="chip is-on" data-filter="all" aria-pressed="true">All</button>
@@ -900,6 +899,9 @@
 
   <!-- ===================================================== FOOTER -->
   <footer class="site-footer">
+    <!-- build:project-links -->
+    <nav class="container foot-projects" aria-label="All projects"><h2>Projects</h2><ul><li><a href="projects/provincial-forest-reporting-platform/">Provincial forest reporting platform</a></li><li><a href="projects/drinking-water-watershed-forest-health-hub/">Forest health data hub for a drinking-water watershed</a></li><li><a href="projects/insect-risk-intelligence-system/">IRIS: Insect Risk Intelligence System</a></li><li><a href="projects/bc-bark-beetle-data-hub/">BC Bark Beetle Data Hub, portal and field apps</a></li><li><a href="projects/forest-health-risk-forecasting/">Forest health risk forecasting for British Columbia</a></li><li><a href="projects/crop-insect-pest-cost-canada/">What crop insect pests cost Canada</a></li><li><a href="projects/bark-beetle-holobiont-climate/">Climate and the bark beetle holobiont</a></li><li><a href="projects/invasive-crop-pest-risk-north-america/">Invasive crop pest risk across North America</a></li><li><a href="projects/dynamic-outbreak-distribution-models/">Dynamic outbreak distribution models</a></li><li><a href="projects/old-growth-deferral-analysis/">Ancient rainforest and old-growth deferral analysis</a></li><li><a href="projects/biosafe-forest-invader-risk-mapping/">bioSAFE: risk mapping for forest invaders</a></li></ul></nav>
+    <!-- /build:project-links -->
     <div class="container footer-inner">
       <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>FutureSkill<b>Lab</b></span></a>
       <p>Spatial intelligence for forests, watersheds and agriculture.</p>
@@ -918,21 +920,14 @@
     </details>
   </footer>
 
-  <!-- Project detail dialog -->
-  <dialog class="modal" id="projectModal" aria-labelledby="modalTitle">
-    <div class="modal-inner">
-      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-      <div id="modalBody"></div>
-    </div>
-  </dialog>
-
   <a class="to-top" id="toTop" href="#top" aria-label="Back to top">
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" id="toTopRing" cx="24" cy="24" r="21"/><path d="M24 31V17M18 23l6-6 6 6"/></svg>
   </a>
 
-  <script src="assets/js/data.js?v=6"></script>
-  <script src="assets/js/main.js?v=6"></script>
-  <script src="assets/js/agri.js?v=6"></script>
-  <script src="assets/js/tools.js?v=6"></script>
+  <script src="assets/js/data.js?v=7"></script>
+  <script src="assets/js/covers.js?v=7"></script>
+  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/agri.js?v=7"></script>
+  <script src="assets/js/tools.js?v=7"></script>
 </body>
 </html>

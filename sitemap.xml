@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.futureskilllab.ca/</loc>
-    <lastmod>2026-12-10</lastmod>
-  </url>
+  <url><loc>https://www.futureskilllab.ca/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/provincial-forest-reporting-platform/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/drinking-water-watershed-forest-health-hub/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/insect-risk-intelligence-system/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/bc-bark-beetle-data-hub/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/forest-health-risk-forecasting/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/crop-insect-pest-cost-canada/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/bark-beetle-holobiont-climate/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/invasive-crop-pest-risk-north-america/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/dynamic-outbreak-distribution-models/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/old-growth-deferral-analysis/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://www.futureskilllab.ca/projects/biosafe-forest-invader-risk-mapping/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

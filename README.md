@@ -8,15 +8,19 @@ The domain is registered at Namecheap, and its DNS (Namecheap BasicDNS) sends vi
 
 ```
 website/
-├── index.html              the page
-├── 404.html                friendly "page not found" page
+├── index.html              the home page
+├── projects/<slug>/        one page per project (built by tools/build_pages.py)
+├── 404.html                friendly "page not found" page (built by tools/build_pages.py)
 ├── CNAME                   tells GitHub Pages the site's domain (www.futureskilllab.ca)
-├── robots.txt, sitemap.xml help search engines find the site
+├── robots.txt, sitemap.xml help search engines find the site (sitemap built by tools/build_pages.py)
+├── tools/build_pages.py    rebuilds the project pages, sitemap and 404 page from data.js
 ├── .nojekyll               tells GitHub Pages to serve files as they are
 ├── assets/
 │   ├── css/style.css       all styling
 │   ├── js/data.js          ALL CONTENT: projects, publications, grants, timeline, contact email
-│   ├── js/main.js          site interactions (hero map, climate model, filters, pop-ups, funding chart)
+│   ├── js/main.js          home page interactions (hero map, climate model, filters, funding chart)
+│   ├── js/covers.js        project cover illustrations (home page and project pages)
+│   ├── js/project.js       project pages: menu, "on this page" highlight, share and copy-citation buttons
 │   ├── js/agri.js          farm tools: spray calculator, field-report hex map, degree-day forecast
 │   ├── js/tools.js         sector tabs, forest disturbance classifier, watershed canopy explorer
 │   ├── img/                logo.svg, favicon.svg, logo-mark.png (square), og-image.png (link preview), vivek.jpg (About photo)
@@ -26,7 +30,7 @@ website/
 
 ## Preview on your computer
 
-Double-click `index.html`. Everything works offline, except the web fonts, which fall back to system fonts.
+Double-click `index.html`. Everything works offline, except the web fonts, which fall back to system fonts. For the project pages and the 404 page, run a small local server instead: open a terminal in this folder, run `python -m http.server 8000`, and visit http://localhost:8000/.
 
 ## Step 1. Put the site on GitHub (GitHub Desktop, about 5 minutes)
 
@@ -75,7 +79,8 @@ DNS changes usually show up within 30 minutes, though Namecheap says to allow up
 ## Editing content
 
 Everything you'd want to change is in **`assets/js/data.js`**, written as plain lists:
-- **Add a project:** copy an existing `{ ... }` block in `projects`, change the text, and set `status` to `"current"` or `"completed"`. `sectors` controls which filter buttons show it.
+- **Add a project:** copy an existing `{ ... }` block in `projects`, change the text, give it its own `id` and `slug` (the page address, lowercase words joined by hyphens), and set `status` to `"current"` or `"completed"`. `sectors` controls which filter buttons show it.
+- **After any project change, rebuild the pages:** open a terminal in this folder and run `python tools/build_pages.py`. It rewrites `projects/`, `sitemap.xml`, `404.html` and the project links in the footer of `index.html`. Papers, grants and demo links shown on a project page are paired in the lists at the top of that script.
 - **Add a paper:** add a line to `publications`. Wrap species names in underscores to italicise them: `_Pinus contorta_`.
 - **Grants and timeline:** the same pattern.
 
@@ -89,7 +94,7 @@ Keep the commas between blocks. If the page goes blank after an edit, a comma or
   - Forests: a satellite time-series classifier (k-nearest neighbours with dynamic time warping) that tells bark beetle, wildfire and harvest apart. You can change k and the image quality and see the mistakes.
   - Watersheds: canopy change since 1986 with a year slider, play button, sub-basin bars and a ranked field watch list.
   - Agriculture: a spray-decision calculator (economic injury level), a field-report app feeding a hexagon risk map, and a degree-day pest timing forecast.
-- 11 projects (4 current, 7 completed), each with a filter and a detailed pop-up.
+- 11 projects (4 current, 7 completed) with filters. Each has its own page: the challenge, the work as numbered steps, outcomes, tools, key facts and funding, published papers with DOI links and copy-citation buttons, a link to the matching demo, related projects and next/previous links. Each page has its own title, description, canonical address and structured data for search engines.
 - An interactive species distribution model, all 22 publications (searchable) and a funding chart with a table view.
 - About, career timeline, ways to work together, a free-call strip and a contact form that opens a pre-filled email, with copy buttons for visitors who have no email app. No data is stored.
 - Accessibility: keyboard navigation (including the maps), screen-reader labels, reduced-motion support and a mobile layout. Tested in headless Edge at 1440 px and 390 px with no console errors.

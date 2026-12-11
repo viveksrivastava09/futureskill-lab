@@ -20,10 +20,13 @@ window.SITE = {
 
   /* ---------------------------------------------------------------- PROJECTS
      status: "current" | "completed"
-     sectors: any of "forests", "agriculture", "watersheds", "research"      */
+     sectors: any of "forests", "agriculture", "watersheds", "research"
+     slug: the page address, www.futureskilllab.ca/projects/<slug>/. After
+     editing a project, run: python tools/build_pages.py                      */
   projects: [
     {
       id: "iris",
+      slug: "insect-risk-intelligence-system",
       title: "IRIS: Insect Risk Intelligence System",
       status: "current",
       years: "2025-2028",
@@ -49,6 +52,7 @@ window.SITE = {
     },
     {
       id: "sof",
+      slug: "provincial-forest-reporting-platform",
       title: "Provincial forest reporting platform",
       status: "current",
       years: "2026-2027",
@@ -73,6 +77,7 @@ window.SITE = {
     },
     {
       id: "watershed",
+      slug: "drinking-water-watershed-forest-health-hub",
       title: "Forest health data hub for a drinking-water watershed",
       status: "current",
       years: "2026-2027",
@@ -96,6 +101,7 @@ window.SITE = {
     },
     {
       id: "holobiont",
+      slug: "bark-beetle-holobiont-climate",
       title: "Climate and the bark beetle holobiont",
       status: "current",
       years: "Ongoing",
@@ -116,6 +122,7 @@ window.SITE = {
     },
     {
       id: "bbhub",
+      slug: "bc-bark-beetle-data-hub",
       title: "BC Bark Beetle Data Hub, portal and field apps",
       status: "completed",
       years: "2022-2025",
@@ -138,6 +145,7 @@ window.SITE = {
     },
     {
       id: "forecast",
+      slug: "forest-health-risk-forecasting",
       title: "Forest health risk forecasting for British Columbia",
       status: "completed",
       years: "2022-2025",
@@ -161,6 +169,7 @@ window.SITE = {
     },
     {
       id: "cost",
+      slug: "crop-insect-pest-cost-canada",
       title: "What crop insect pests cost Canada",
       status: "completed",
       years: "2023-2025",
@@ -182,6 +191,7 @@ window.SITE = {
     },
     {
       id: "cropsdm",
+      slug: "invasive-crop-pest-risk-north-america",
       title: "Invasive crop pest risk across North America",
       status: "completed",
       years: "2022-2025",
@@ -204,6 +214,7 @@ window.SITE = {
     },
     {
       id: "dodm",
+      slug: "dynamic-outbreak-distribution-models",
       title: "Dynamic outbreak distribution models",
       status: "completed",
       years: "2020-2024",
@@ -226,6 +237,7 @@ window.SITE = {
     },
     {
       id: "oldgrowth",
+      slug: "old-growth-deferral-analysis",
       title: "Ancient rainforest and old-growth deferral analysis",
       status: "completed",
       years: "Postdoctoral work",
@@ -246,6 +258,7 @@ window.SITE = {
     },
     {
       id: "biosafe",
+      slug: "biosafe-forest-invader-risk-mapping",
       title: "bioSAFE: risk mapping for forest invaders",
       status: "completed",
       years: "2017-2020",

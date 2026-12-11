@@ -1,46 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA" class="no-js">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#07110f">
-<title>Page not found | FutureSkill Lab</title>
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-    background: radial-gradient(1200px 600px at 20% 0%, #10302a 0%, #07110f 60%);
-    color: #e8f1ec; font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  }
-  main { max-width: 520px; text-align: center; }
-  img { width: 64px; height: 64px; }
-  .code { font: 500 13px/1 "JetBrains Mono", Consolas, monospace; letter-spacing: .12em; color: #6ee7a8; margin: 20px 0 8px; }
-  h1 { font: 600 clamp(28px, 5vw, 40px)/1.15 Fraunces, Georgia, serif; margin: 0 0 12px; }
-  p { color: #a3b9af; margin: 0 0 28px; }
-  a.btn {
-    display: inline-block; padding: 12px 22px; border-radius: 999px; background: #6ee7a8; color: #062016;
-    font-weight: 600; text-decoration: none;
-  }
-  a.btn:focus-visible { outline: 3px solid #e8f1ec; outline-offset: 3px; }
-  .links { margin-top: 18px; font-size: 14px; }
-  .links a { color: #e8f1ec; margin: 0 10px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | FutureSkill Lab</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/logo-mark.png" type="image/png" sizes="400x400">
+  <link rel="apple-touch-icon" href="/assets/img/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=7">
 </head>
-<body>
-<main>
-  <img src="/assets/img/favicon.svg" alt="FutureSkill Lab">
-  <div class="code">404 · PAGE NOT FOUND</div>
-  <h1>This page isn't on the map</h1>
-  <p>The link may be old or mistyped. Everything on the site is on the home page.</p>
-  <a class="btn" href="/">Back to FutureSkill Lab</a>
-  <div class="links">
-    <a href="/#tools">Tools</a>
-    <a href="/#projects">Projects</a>
-    <a href="/#contact">Contact</a>
-  </div>
-</main>
+<body class="pp">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header is-scrolled" id="top">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="/" aria-label="FutureSkill Lab home">
+        <img src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <span>FutureSkill<b>Lab</b></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+        <span class="sr-only">Menu</span><i></i><i></i><i></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#tools">Tools</a></li>
+        <li><a class="is-active" href="/#projects">Projects</a></li>
+        <li><a href="/#engage">Ways to work</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#research">Research</a></li>
+        <li><a class="btn btn-small" href="https://calendar.app.google/RbZHhzP3Rj82xAmN9" target="_blank" rel="noopener">Book a free call</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container pp-404">
+    <p class="kicker">Error 404</p>
+    <h1>That page isn't here</h1>
+    <p class="lead">The link may be old or mistyped. Everything on the site is one click away from here.</p>
+    <p class="pp-cta"><a class="btn" href="/">Go to the home page</a> <a class="btn btn-ghost" href="/#tools">Try the tools</a></p>
+  </main>
+  <footer class="site-footer">
+    <nav class="container foot-projects" aria-label="All projects"><h2>Projects</h2><ul><li><a href="/projects/provincial-forest-reporting-platform/">Provincial forest reporting platform</a></li><li><a href="/projects/drinking-water-watershed-forest-health-hub/">Forest health data hub for a drinking-water watershed</a></li><li><a href="/projects/insect-risk-intelligence-system/">IRIS: Insect Risk Intelligence System</a></li><li><a href="/projects/bc-bark-beetle-data-hub/">BC Bark Beetle Data Hub, portal and field apps</a></li><li><a href="/projects/forest-health-risk-forecasting/">Forest health risk forecasting for British Columbia</a></li><li><a href="/projects/crop-insect-pest-cost-canada/">What crop insect pests cost Canada</a></li><li><a href="/projects/bark-beetle-holobiont-climate/">Climate and the bark beetle holobiont</a></li><li><a href="/projects/invasive-crop-pest-risk-north-america/">Invasive crop pest risk across North America</a></li><li><a href="/projects/dynamic-outbreak-distribution-models/">Dynamic outbreak distribution models</a></li><li><a href="/projects/old-growth-deferral-analysis/">Ancient rainforest and old-growth deferral analysis</a></li><li><a href="/projects/biosafe-forest-invader-risk-mapping/">bioSAFE: risk mapping for forest invaders</a></li></ul></nav>
+    <div class="container footer-inner">
+      <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="28" height="28"><span>FutureSkill<b>Lab</b></span></a>
+      <p>Spatial intelligence for forests, watersheds and agriculture.</p>
+      <p class="small">© <span id="year">2026</span> FutureSkill Lab Ltd. · British Columbia, Canada</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/project.js?v=7"></script>
 </body>
 </html>
