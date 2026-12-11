@@ -311,11 +311,12 @@ window.SITE = {
   /* ---------------------------------------------------------------- TIMELINE */
   timeline: [
     { years: "2026", title: "FutureSkill Lab Ltd. incorporated", org: "British Columbia, Canada", text: "The consulting practice (since 2025) becomes a B.C. corporation.", kind: "lab" },
+    { years: "2026-present", title: "Research Associate", org: "University of British Columbia", text: "Forest insect and climate risk research; course assistance and special lectures.", kind: "academic" },
     { years: "2025-present", title: "Principal Consultant", org: "FutureSkill Lab", text: "Spatial ecology and geospatial analytics for provincial and research clients.", kind: "lab" },
-    { years: "2024-present", title: "Adjunct Professor, Faculty of Forestry", org: "University of British Columbia", text: "Teaching Biotic Disturbances and Advanced Insect Ecology; supervising a PhD candidate.", kind: "academic" },
+    { years: "2024-2025", title: "Adjunct Professor, Faculty of Forestry", org: "University of British Columbia", text: "Supervised a PhD candidate; assisted in Biotic Disturbances and Advanced Insect Ecology with special lectures.", kind: "academic" },
     { years: "2023-2025", title: "Postdoctoral Research Scientist (part-time)", org: "Agriculture and Agri-Food Canada", text: "Prairie pest risk models, the national pest-cost estimate and the start of IRIS.", kind: "gov" },
     { years: "2022-2025", title: "Research Climatologist & Data Analyst", org: "BC Ministry of Forests, Office of the Chief Forester", text: "BC Bark Beetle Data Hub and the 99%-accurate early-warning model.", kind: "gov" },
-    { years: "2020-present", title: "Postdoctoral Researcher", org: "University of British Columbia", text: "Dynamic outbreak models for mountain pine beetle and western spruce budworm.", kind: "academic" },
+    { years: "2020-2023", title: "Postdoctoral Researcher", org: "University of British Columbia", text: "Dynamic outbreak models for mountain pine beetle and western spruce budworm. Honorary Research Associate, 2023-2024.", kind: "academic" },
     { years: "2017-2020", title: "PhD, Forest Ecology & Applied Machine Learning", org: "University of British Columbia · bioSAFE", text: "Invasive forest pest risk models; visiting researcher at INRIA, France (2018).", kind: "academic" },
     { years: "2013-2016", title: "Instructor, School of Agriculture", org: "Lovely Professional University, India", text: "Forest inventory, silviculture, ecology, remote sensing and GIS.", kind: "academic" },
     { years: "2011-2013", title: "MTech, Remote Sensing & GIS", org: "Indian Institute of Remote Sensing (ISRO)", text: "Graduated with distinction; ensemble invasion models in the eastern Himalayas.", kind: "academic" },
