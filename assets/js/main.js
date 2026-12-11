@@ -64,7 +64,7 @@
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         // Back at the top: no section is "current"
-        if (en.target.classList.contains("hero")) {
+        if (en.target.classList.contains("hero") || en.target.classList.contains("atlas")) {
           Object.keys(navMap).forEach(function (k) { navMap[k].classList.remove("is-active"); });
         } else if (navMap[en.target.id]) {
           Object.keys(navMap).forEach(function (k) { navMap[k].classList.remove("is-active"); });
@@ -73,7 +73,7 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(navMap).forEach(function (id) { var s = document.getElementById(id); if (s) secObs.observe(s); });
-    var heroSec = $(".hero");
+    var heroSec = $(".hero, .atlas");
     if (heroSec) secObs.observe(heroSec);
   }
 
@@ -98,192 +98,6 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     els.forEach(function (el) { obs.observe(el); });
   }
-
-  /* --------------------------------------------------------- hero rotator */
-  var rot = $("#rotWord");
-  var words = ["forests", "watersheds", "agriculture"];
-  if (rot && !reduceMotion) {
-    var wi = 0;
-    setInterval(function () {
-      rot.classList.add("out");
-      setTimeout(function () {
-        wi = (wi + 1) % words.length;
-        rot.textContent = words[wi];
-        rot.classList.remove("out");
-      }, 350);
-    }, 2600);
-  }
-
-  /* -------------------------------------------------------------- counters */
-  function formatNum(v, dec) {
-    return dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-CA");
-  }
-  function runCounter(el) {
-    var target = parseFloat(el.getAttribute("data-count"));
-    var dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
-    var pre = el.getAttribute("data-prefix") || "";
-    var suf = el.getAttribute("data-suffix") || "";
-    if (reduceMotion) { el.textContent = pre + formatNum(target, dec) + suf; return; }
-    var start = null, dur = 1600;
-    function step(ts) {
-      if (start === null) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = pre + formatNum(target * eased, dec) + suf;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var counters = $$("[data-count]");
-  if ("IntersectionObserver" in window) {
-    var cObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { runCounter(en.target); cObs.unobserve(en.target); } });
-    }, { threshold: 0.6 });
-    counters.forEach(function (c) { cObs.observe(c); });
-  } else { counters.forEach(runCounter); }
-
-  /* ------------------------------------------------- hero: contour field */
-  (function heroContours() {
-    var canvas = $("#heroCanvas");
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext("2d");
-    var hero = canvas.parentElement;
-    var W = 0, H = 0, dpr = 1, cs = 18, cols = 0, rows = 0, grid = null;
-    var t = Math.random() * 1000;
-    var running = false, visible = true, last = 0;
-    var ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, amp: 0, target: 0, lastMove: 0 };
-
-    // Thin map-style contours on paper: sage green at low values, ochre at high "risk"
-    var ramp = [[150, 170, 156], [104, 140, 118], [62, 112, 86], [140, 110, 52], [168, 90, 18]];
-    function rampColor(f, a) {
-      f = clamp(f, 0, 1) * (ramp.length - 1);
-      var i = Math.floor(f), k = f - i, c0 = ramp[i], c1 = ramp[Math.min(i + 1, ramp.length - 1)];
-      return "rgba(" + Math.round(c0[0] + (c1[0] - c0[0]) * k) + "," + Math.round(c0[1] + (c1[1] - c0[1]) * k) + "," + Math.round(c0[2] + (c1[2] - c0[2]) * k) + "," + a + ")";
-    }
-
-    var blobs = [
-      { x: 0.72, y: 0.35, r: 0.22, a: 0.95, sx: 0.031, sy: 0.023, p: 0 },
-      { x: 0.55, y: 0.75, r: 0.18, a: 0.75, sx: 0.019, sy: 0.037, p: 2 },
-      { x: 0.88, y: 0.68, r: 0.15, a: 0.8, sx: 0.043, sy: 0.017, p: 4 }
-    ];
-
-    var LEVELS = [];
-    for (var lv = -1.0; lv <= 1.8001; lv += 0.2) LEVELS.push(Math.round(lv * 100) / 100);
-
-    function resize() {
-      var r = hero.getBoundingClientRect();
-      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cs = W < 700 ? 22 : 18;
-      cols = Math.ceil(W / cs) + 1; rows = Math.ceil(H / cs) + 1;
-      grid = new Float32Array(cols * rows);
-      if (!running) draw();
-    }
-
-    function field(x, y) {
-      var u = x / 260, v = y / 260;
-      var s = 0.42 * Math.sin(u * 1.1 + t * 0.06) * Math.cos(v * 1.3 - t * 0.045)
-            + 0.30 * Math.sin(u * 2.3 - v * 1.7 + t * 0.09)
-            + 0.18 * Math.cos(u * 3.9 + v * 3.1 - t * 0.075);
-      for (var i = 0; i < blobs.length; i++) {
-        var b = blobs[i];
-        var bx = (b.x + 0.08 * Math.sin(t * b.sx + b.p)) * W;
-        var by = (b.y + 0.08 * Math.cos(t * b.sy + b.p)) * H;
-        var rr = b.r * Math.max(W, H);
-        var dx = x - bx, dy = y - by;
-        s += b.a * Math.exp(-(dx * dx + dy * dy) / (2 * rr * rr));
-      }
-      if (ptr.amp > 0.01) {
-        var px = x - ptr.x, py = y - ptr.y, pr = 140;
-        s += 1.1 * ptr.amp * Math.exp(-(px * px + py * py) / (2 * pr * pr));
-      }
-      return s;
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      var i, j;
-      for (j = 0; j < rows; j++) for (i = 0; i < cols; i++) grid[j * cols + i] = field(i * cs, j * cs);
-      ctx.lineWidth = 1.15;
-      for (var L = 0; L < LEVELS.length; L++) {
-        var l = LEVELS[L];
-        var f = L / (LEVELS.length - 1);
-        ctx.strokeStyle = rampColor(f, (0.28 + 0.5 * f).toFixed(3));
-        ctx.lineWidth = f > 0.75 ? 1.4 : 0.9;
-        ctx.beginPath();
-        for (j = 0; j < rows - 1; j++) {
-          for (i = 0; i < cols - 1; i++) {
-            var a = grid[j * cols + i], b = grid[j * cols + i + 1];
-            var c = grid[(j + 1) * cols + i + 1], d = grid[(j + 1) * cols + i];
-            var idx = (a > l ? 8 : 0) | (b > l ? 4 : 0) | (c > l ? 2 : 0) | (d > l ? 1 : 0);
-            if (idx === 0 || idx === 15) continue;
-            var x0 = i * cs, y0 = j * cs;
-            var tX = x0 + cs * (l - a) / (b - a), tY = y0;
-            var rX = x0 + cs, rY = y0 + cs * (l - b) / (c - b);
-            var bX = x0 + cs * (l - d) / (c - d), bY = y0 + cs;
-            var lX = x0, lY = y0 + cs * (l - a) / (d - a);
-            switch (idx) {
-              case 1: case 14: ctx.moveTo(lX, lY); ctx.lineTo(bX, bY); break;
-              case 2: case 13: ctx.moveTo(bX, bY); ctx.lineTo(rX, rY); break;
-              case 3: case 12: ctx.moveTo(lX, lY); ctx.lineTo(rX, rY); break;
-              case 4: case 11: ctx.moveTo(tX, tY); ctx.lineTo(rX, rY); break;
-              case 6: case 9: ctx.moveTo(tX, tY); ctx.lineTo(bX, bY); break;
-              case 7: case 8: ctx.moveTo(tX, tY); ctx.lineTo(lX, lY); break;
-              case 5: ctx.moveTo(tX, tY); ctx.lineTo(rX, rY); ctx.moveTo(lX, lY); ctx.lineTo(bX, bY); break;
-              case 10: ctx.moveTo(tX, tY); ctx.lineTo(lX, lY); ctx.moveTo(bX, bY); ctx.lineTo(rX, rY); break;
-            }
-          }
-        }
-        ctx.stroke();
-      }
-      // "Detections": survey points where the surface is highest, drawn like map symbols
-      ctx.lineWidth = 1.5;
-      for (var k = 0; k < blobs.length; k++) {
-        var bb = blobs[k];
-        var cx = (bb.x + 0.08 * Math.sin(t * bb.sx + bb.p)) * W;
-        var cy = (bb.y + 0.08 * Math.cos(t * bb.sy + bb.p)) * H;
-        ctx.fillStyle = "#a85a12"; ctx.strokeStyle = "#f6f4ee";
-        ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      }
-    }
-
-    function frame(ts) {
-      if (!running) return;
-      requestAnimationFrame(frame);
-      if (ts - last < 33) return; // ~30 fps is plenty for contours
-      var dt = last ? Math.min((ts - last) / 1000, 0.1) : 0.033;
-      last = ts;
-      t += dt * 6;
-      ptr.x += (ptr.tx - ptr.x) * 0.12; ptr.y += (ptr.ty - ptr.y) * 0.12;
-      ptr.target = (ts - ptr.lastMove < 1800) ? 1 : 0;
-      ptr.amp += (ptr.target - ptr.amp) * 0.05;
-      draw();
-    }
-    function start() { if (running || reduceMotion) return; running = true; last = 0; requestAnimationFrame(frame); }
-    function stop() { running = false; }
-
-    hero.addEventListener("pointermove", function (e) {
-      var r = canvas.getBoundingClientRect();
-      ptr.tx = e.clientX - r.left; ptr.ty = e.clientY - r.top;
-      if (ptr.x < -1000) { ptr.x = ptr.tx; ptr.y = ptr.ty; }
-      ptr.lastMove = performance.now();
-    });
-    window.addEventListener("resize", function () { clearTimeout(resize._t); resize._t = setTimeout(resize, 150); });
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop(); else if (visible) start();
-    });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) {
-        visible = en[0].isIntersecting;
-        if (visible && !document.hidden) start(); else stop();
-      }).observe(hero);
-    }
-    resize();
-    draw();
-    start();
-  })();
 
   /* -------------------------------------------------------------- projects */
   var projects = SITE.projects || [];

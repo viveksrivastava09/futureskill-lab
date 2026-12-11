@@ -21,7 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "8"  # keep in step with the ?v= number in index.html
+ASSET_V = "9"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "watershed", "iris", "bbhub", "forecast", "cost"]

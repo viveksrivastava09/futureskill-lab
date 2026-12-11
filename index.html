@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FutureSkill Lab | Forestry, watershed &amp; agriculture analytics | Dr. Vivek Srivastava</title>
-  <meta name="claude:search" content="A consulting company website for a forestry, watershed and agriculture geospatial analytics practice. Visitors pick a sector and try working demos: a satellite time-series classifier that tells bark beetle, wildfire and harvest apart; a watershed canopy-change explorer with a field watch list; and farm tools (a spray-decision calculator, a field-report app feeding a hexagon risk map, a degree-day pest timing forecast). Also a page for each project, a climate range-shift model and a publication search. Light, print-like design on warm paper with deep forest-green bands, a topographic contour-map hero, drone video and landscape photography; a portfolio or company homepage.">
+  <meta name="claude:search" content="A consulting company website for a forestry, watershed and agriculture geospatial analytics practice. Visitors pick a sector and try working demos: a satellite time-series classifier that tells bark beetle, wildfire and harvest apart; a watershed canopy-change explorer with a field watch list; and farm tools (a spray-decision calculator, a field-report app feeding a hexagon risk map, a degree-day pest timing forecast). Also a page for each project, a climate range-shift model, a publication search and figures from published studies. The hero is a real Sentinel-2 satellite scene of the Fraser Valley with a drag-to-compare NDVI layer and a live NDVI readout. Light, print-like design on warm paper with deep forest-green bands; a portfolio or company homepage.">
   <meta name="description" content="FutureSkill Lab turns forest, watershed, crop, climate and satellite data into decisions: pest and disturbance risk models, forest health and watershed monitoring, farm decision tools, wildfire, forest carbon and LiDAR mapping, drone and precision-ag analysis, GIS data hubs and remote sensing. Led by Dr. Vivek Srivastava, PhD, British Columbia.">
   <meta name="author" content="Dr. Vivek Srivastava">
   <meta name="theme-color" content="#f6f4ee">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -72,54 +72,91 @@
   <main id="main">
 
     <!-- =================================================== HERO -->
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <p class="eyebrow reveal">Forestry · Watersheds · Agriculture · Geospatial analytics</p>
-        <h1 id="hero-title" class="reveal">
-          Spatial intelligence for
-          <span class="rotator" aria-hidden="true"><span id="rotWord">forests</span></span>
-          <span class="sr-only">forests, watersheds and agriculture.</span>
-        </h1>
-        <p class="lead reveal">FutureSkill Lab turns forest, watershed, crop, climate and satellite data into risk forecasts, monitoring portals, field apps and decision tools that governments, industry and growers use.</p>
-        <div class="hero-cta reveal">
-          <a class="btn btn-magnet" href="#tools">Try the tools <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost btn-magnet" href="#contact" data-topic="A free 30-minute discovery call">Book a free 30-min call</a>
+    <section class="atlas" id="hero" aria-labelledby="hero-title">
+      <div class="atlas-map" id="atlasMap" style="--split: 62%">
+        <picture>
+          <source media="(max-width: 900px)" srcset="assets/media/fraser-truecolor-1200.jpg">
+          <img class="atlas-tc" src="assets/media/fraser-truecolor-2000.jpg" alt="Sentinel-2 satellite image of the Fraser Valley near Agassiz, British Columbia: forested mountains, the braided Fraser River, the Harrison River and a patchwork of farm fields" width="2000" height="1207" fetchpriority="high">
+        </picture>
+        <picture>
+          <source media="(max-width: 900px)" srcset="assets/media/fraser-ndvi-1200.jpg">
+          <img class="atlas-ndvi" src="assets/media/fraser-ndvi-2000.jpg" alt="" width="2000" height="1207">
+        </picture>
+        <span class="atlas-tag atlas-tag-l" aria-hidden="true">True colour</span>
+        <span class="atlas-tag atlas-tag-r" aria-hidden="true">NDVI</span>
+        <div class="atlas-handle" id="atlasHandle" role="slider" tabindex="0" aria-label="Compare true colour with the NDVI vegetation index" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-valuetext="True colour on the left 62 percent, NDVI on the right">
+          <span class="atlas-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
         </div>
-        <p class="hero-proof reveal">Featured in <i>BC Forest Professional</i> · Presented at the Esri User Conference, San Diego (2024)</p>
-        <ul class="hero-sectors reveal" aria-label="Sectors I work in">
-          <li><a href="#forests" data-sector-link="forests">
-            <img class="hs-img" src="assets/media/card-forests.jpg" alt="" width="640" height="400">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z"/><path d="M12 20v2"/></svg>
-            <b>Forests</b><span>Pest outbreak warning, wildfire, carbon and LiDAR inventory mapping</span><small class="hs-go">Try the forest tools <i aria-hidden="true">→</i></small></a></li>
-          <li><a href="#watersheds" data-sector-link="watersheds">
-            <img class="hs-img" src="assets/media/card-watersheds.jpg" alt="" width="640" height="400">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
-            <b>Watersheds</b><span>Canopy and urban tree monitoring, habitat and invasive plant mapping</span><small class="hs-go">Try the watershed tools <i aria-hidden="true">→</i></small></a></li>
-          <li><a href="#agriculture" data-sector-link="agriculture">
-            <img class="hs-img" src="assets/media/card-agriculture.jpg" alt="" width="640" height="400">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2 0-3.5-1.5-3.5-4C10.5 5 12 6.5 12 9zM12 9c2 0 3.5-1.5 3.5-4-2 0-3.5 1.5-3.5 4z"/></svg>
-            <b>Agriculture</b><span>Crop pest risk, drone and satellite crop health, spray decision tools</span><small class="hs-go">Try the farm tools <i aria-hidden="true">→</i></small></a></li>
-        </ul>
-        <figure class="hero-media reveal">
-          <div class="vid-wrap">
-            <video class="auto-video" muted loop playsinline preload="metadata" poster="assets/media/forest-flyover.jpg" aria-label="Drone footage rising over a mixed conifer forest in autumn" width="1280" height="720">
-              <source src="assets/media/forest-flyover.mp4" type="video/mp4">
-            </video>
-            <button class="vid-toggle" type="button" aria-label="Pause video" hidden><span aria-hidden="true">❚❚</span></button>
-          </div>
-        </figure>
+        <div class="atlas-read" id="atlasRead" aria-hidden="true" hidden><b></b><span></span></div>
       </div>
+      <div class="atlas-scrim" aria-hidden="true"></div>
+
+      <div class="container atlas-inner">
+        <h1 id="hero-title">Forests, watersheds and farms share one landscape</h1>
+        <p class="atlas-lead">FutureSkill Lab maps the risks that cross it, from bark beetle outbreaks and canopy loss to crop pests, and builds the forecasts, monitoring portals and field tools that governments, industry and growers use.</p>
+        <div class="atlas-cta">
+          <a class="btn btn-light" href="#tools">Try the tools <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light" href="#contact" data-topic="A free 30-minute discovery call">Book a free 30-min call</a>
+        </div>
+        <p class="atlas-proof">Featured in <i>BC Forest Professional</i> · Presented at the Esri User Conference, San Diego (2024)</p>
+      </div>
+
+      <div class="container atlas-foot">
+        <div class="atlas-scale" aria-hidden="true">
+          <svg class="atlas-north" viewBox="0 0 20 28"><path d="M10 2l6 20-6-5-6 5z"/><text x="10" y="27.5">N</text></svg>
+          <div class="atlas-bar"><i id="atlasBar"></i><span id="atlasBarLabel">5 km</span></div>
+        </div>
+        <p class="atlas-cap">Fraser Valley near Agassiz, BC · 49.23° N, 121.88° W · Sentinel-2, 19 July 2023. Drag to compare with NDVI, a vegetation index from the red and near-infrared bands. Contains modified Copernicus Sentinel data 2023.</p>
+        <div class="atlas-legend" aria-hidden="true">
+          <span class="al-water">Water</span>
+          <span class="al-ramp"><small>0</small><i></i><small>0.9</small></span>
+          <span class="al-txt">Bare ground to dense vegetation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================== SECTORS -->
+    <section class="sectors" aria-labelledby="sectors-title">
+      <h2 class="sr-only" id="sectors-title">Sectors</h2>
+      <div class="container sector-cards">
+        <a class="sector-card reveal" href="#forests">
+          <img src="assets/media/sector-forests.jpg" alt="" width="640" height="360" loading="lazy">
+          <span class="sc-body">
+            <span class="sc-tag">Forests</span>
+            <b class="sc-q">Where will the next outbreak hit, and what will it cost?</b>
+            <span class="sc-txt">Pest outbreak warning, wildfire, carbon and LiDAR inventory mapping.</span>
+            <span class="sc-go">Forest tools <i aria-hidden="true">→</i></span>
+          </span>
+        </a>
+        <a class="sector-card reveal" href="#watersheds">
+          <img src="assets/media/sector-watersheds.jpg" alt="" width="640" height="360" loading="lazy">
+          <span class="sc-body">
+            <span class="sc-tag">Watersheds</span>
+            <b class="sc-q">Is the forest that protects our water still there?</b>
+            <span class="sc-txt">Canopy and urban tree monitoring, habitat and invasive plant mapping.</span>
+            <span class="sc-go">Watershed tools <i aria-hidden="true">→</i></span>
+          </span>
+        </a>
+        <a class="sector-card reveal" href="#agriculture">
+          <img src="assets/media/sector-agriculture.jpg" alt="" width="640" height="360" loading="lazy">
+          <span class="sc-body">
+            <span class="sc-tag">Agriculture</span>
+            <b class="sc-q">When should we spray, and is it worth the cost?</b>
+            <span class="sc-txt">Crop pest risk, drone and satellite crop health, spray decision tools.</span>
+            <span class="sc-go">Farm tools <i aria-hidden="true">→</i></span>
+          </span>
+        </a>
+      </div>
+      <p class="container sector-note">Card images are close-ups of the same Sentinel-2 scene: managed forest with logging roads, the Harrison River, and farmland on the valley floor.</p>
     </section>
 
     <!-- =================================================== IMPACT -->
     <section class="impact" id="impact" aria-label="Impact in numbers">
       <div class="container impact-grid">
-        <div class="stat reveal"><b data-count="20" data-suffix="+">0</b><span>peer-reviewed publications</span></div>
-        <div class="stat reveal"><b data-count="870" data-prefix="$" data-suffix="K">0</b><span>competitive research funding as principal or co-investigator (CAD)</span></div>
-        <div class="stat reveal"><b data-count="204" data-prefix="~$" data-suffix="M">0</b><span>a year: what Prairie crop insect pests cost Canada (first national estimate)</span></div>
-        <div class="stat reveal"><b data-count="99" data-suffix="%">0</b><span>accuracy of a forest pest early-warning model</span></div>
+        <div class="stat reveal"><b>20+</b><span>peer-reviewed publications</span></div>
+        <div class="stat reveal"><b>$870K</b><span>competitive research funding as principal or co-investigator (CAD)</span></div>
+        <div class="stat reveal"><b>~$204M</b><span>a year: what Prairie crop insect pests cost Canada (first national estimate)</span></div>
+        <div class="stat reveal"><b>99%</b><span>accuracy of a forest pest early-warning model</span></div>
       </div>
     </section>
 
@@ -131,39 +168,33 @@
           <h2 id="services-title">From raw data to a decision someone can defend</h2>
           <p>Six things clients hire me for. Most projects combine three or four of them.</p>
         </header>
-        <div class="services-grid">
-          <article class="card service reveal">
-            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 36c6-10 12-14 18-12s10-6 18-14" /><circle cx="14" cy="28" r="3"/><circle cx="26" cy="22" r="3"/><circle cx="38" cy="14" r="3"/><path d="M6 42h36" /></svg>
+        <div class="methods">
+          <article class="method reveal">
             <h3>Species distribution &amp; pest risk modelling</h3>
             <p>Where will a pest, pathogen or invader establish, and how will climate change move it? Ensemble machine learning, mechanistic and dynamic outbreak models.</p>
             <ul><li>Habitat suitability &amp; invasion risk maps</li><li>Species-at-risk habitat for environmental assessments</li><li>Climate scenarios (CMIP, SSP pathways)</li><li>Validation &amp; uncertainty you can report</li></ul>
           </article>
-          <article class="card service reveal">
-            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="26" rx="3"/><path d="M6 16h36M14 40h20M24 34v6"/><path d="M12 28l6-6 5 4 7-9 6 5"/></svg>
+          <article class="method reveal">
             <h3>GIS data hubs, portals &amp; field apps</h3>
             <p>Platforms that put the right map in front of the right person: data hubs, dashboards, story maps and mobile survey apps.</p>
             <ul><li>ArcGIS Online, Hub, Experience Builder</li><li>Survey123 field apps (bilingual)</li><li>Custom static web portals</li></ul>
           </article>
-          <article class="card service reveal">
-            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="6"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/><path d="M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></svg>
+          <article class="method reveal">
             <h3>Remote sensing &amp; Earth observation</h3>
             <p>Satellite, drone and LiDAR data turned into monitoring products: vegetation stress, canopy change, burn severity and disturbance mapping.</p>
             <ul><li>Google Earth Engine, Landsat, Sentinel-2</li><li>Drone imagery &amp; airborne LiDAR</li><li>NDVI, EVI, NBR time series &amp; anomalies</li><li>Land cover &amp; change detection</li></ul>
           </article>
-          <article class="card service reveal">
-            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V18M18 40V10M28 40V24M38 40V14"/><path d="M4 40h40"/></svg>
+          <article class="method reveal">
             <h3>Climate &amp; disturbance risk analytics</h3>
             <p>How bark beetles, fire, drought and defoliators interact, and what that means for timber supply, crops, water and carbon.</p>
             <ul><li>Early-warning and outbreak forecasting</li><li>Cumulative effects &amp; disturbance synergies</li><li>Climate &amp; nature risk for corporate disclosure</li><li>Economic impact estimates</li></ul>
           </article>
-          <article class="card service reveal">
-            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="14" height="10" rx="2"/><rect x="28" y="6" width="14" height="10" rx="2"/><rect x="17" y="32" width="14" height="10" rx="2"/><path d="M13 16v8h22v-8M24 24v8"/></svg>
+          <article class="method reveal">
             <h3>Data architecture &amp; feasibility</h3>
             <p>For public-sector data platforms: what to build, where it runs, who owns each step and what it will cost.</p>
             <ul><li>Options analysis &amp; target architecture</li><li>Big-data (LiDAR, imagery) assessments</li><li>Roadmaps &amp; executive briefings</li></ul>
           </article>
-          <article class="card service reveal">
-            <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14l18-8 18 8-18 8z"/><path d="M14 18v10c0 4 20 4 20 0V18"/><path d="M42 14v12"/></svg>
+          <article class="method reveal">
             <h3>Reporting, training &amp; translation</h3>
             <p>Complex analysis explained for foresters, farmers, regulators and executives, plus training so your team can run it after handover.</p>
             <ul><li>Technical reports &amp; plain-language summaries</li><li>Workshops &amp; university-level teaching</li><li>Grant and proposal writing</li></ul>
@@ -172,10 +203,10 @@
 
         <div class="approach reveal" aria-label="How I work">
           <ol>
-            <li><b>01</b><h4>Understand</h4><p>The decision your data has to support, and who has to trust it.</p></li>
-            <li><b>02</b><h4>Model</h4><p>Reproducible Python and R pipelines, validated and documented.</p></li>
-            <li><b>03</b><h4>Build</h4><p>Portals, dashboards and apps people use without GIS training.</p></li>
-            <li><b>04</b><h4>Hand over</h4><p>Training, manuals and a refresh process your team owns.</p></li>
+            <li><h4>Understand</h4><p>The decision your data has to support, and who has to trust it.</p></li>
+            <li><h4>Model</h4><p>Reproducible Python and R pipelines, validated and documented.</p></li>
+            <li><h4>Build</h4><p>Portals, dashboards and apps people use without GIS training.</p></li>
+            <li><h4>Hand over</h4><p>Training, manuals and a refresh process your team owns.</p></li>
           </ol>
           <p class="approach-note"><span class="pill">Built in</span> QA/QC at every step · open, reproducible code · privacy by design · plain language</p>
         </div>
@@ -782,11 +813,24 @@
           <h3 class="mono">Service to the field</h3>
           <p>Associate Editor, <i>Management of Biological Invasions</i> (2023-present). Guest Editor, <i>Frontiers in Insect Science</i> (2022-23). Reviewer for 13 journals, including <i>Journal of Applied Ecology</i> and <i>Science of the Total Environment</i>.</p>
         </div>
-        <div>
-          <h3 class="mono">Funders, partners &amp; employers</h3>
-          <p>Agriculture and Agri-Food Canada · BC Ministry of Forests · University of British Columbia · University of Saskatchewan · Western Grains Research Foundation · Saskatchewan Agriculture Development Fund · fRI Research · Mitacs · INRIA</p>
+      </div>
+
+      <div class="container partners reveal" aria-labelledby="partnersTitle">
+        <div class="partners-head">
+          <h3 id="partnersTitle">Funders, partners and employers</h3>
           <p class="small faint">Named to show the work behind this site. No endorsement of FutureSkill Lab is implied.</p>
         </div>
+        <ul class="partner-grid">
+          <li><b>University of British Columbia</b><span>Research Associate: bark beetle outbreak modelling and IRIS pest risk work. Earlier PhD, postdoctoral research and teaching.</span></li>
+          <li><b>Agriculture and Agri-Food Canada</b><span>Prairie pest risk models, the national pest-cost estimate and the start of IRIS (2023-2025).</span></li>
+          <li><b>BC Ministry of Forests</b><span>BC Bark Beetle Data Hub and early-warning model (2022-2025), and research grants on disturbance synergies and western balsam bark beetle dynamics.</span></li>
+          <li><b>Saskatchewan Agriculture Development Fund</b><span>Research grant for forecasting Prairie crop pest impacts and IRIS (2025-2028).</span></li>
+          <li><b>Western Grains Research Foundation</b><span>Research grant on the range expansion of high-priority invasive crop pests (2022-2025).</span></li>
+          <li><b>University of Saskatchewan</b><span>Partner on invasive crop pest risk across North America, including mentoring a graduate researcher through the pea aphid work.</span></li>
+          <li><b>fRI Research</b><span>Federal-Provincial Mountain Pine Beetle Research Program grant on the beetle's boreal invasion potential (2021-2023).</span></li>
+          <li><b>Mitacs</b><span>Globalink award for computer-assisted risk models for forest invaders (2018).</span></li>
+          <li><b>INRIA, France</b><span>Visiting researcher (2018): a road-network model of how people spread forest invaders.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -834,6 +878,46 @@
           </div>
         </div>
 
+        <section class="figs" aria-labelledby="figsTitle">
+          <div class="figs-head reveal">
+            <h3 id="figsTitle">Figures from published studies</h3>
+            <p>Maps from open-access papers I co-authored, reproduced under their CC BY 4.0 licence (resized only). Each image opens the paper.</p>
+          </div>
+          <div class="figs-grid">
+            <figure class="fig-card reveal">
+              <a class="fig-img" href="https://doi.org/10.1093/jee/toaf071" target="_blank" rel="noopener"><img src="assets/media/figs/wertman2025-canola-pests.jpg" alt="Maps of North America showing current and 2041-2070 habitat suitability for the cabbage stem flea beetle and the pollen beetle, with close-ups of the Prairies and northern Plains" width="736" height="537" loading="lazy"></a>
+              <figcaption>
+                <b>Risk maps for two canola pests</b>
+                <p>The cabbage stem flea beetle and the pollen beetle damage oilseed rape in Europe and threaten canola in North America, where the pollen beetle is already present in the northeast. Ensemble species distribution models map where each could establish under today's climate (1981-2010) and in 2041-2070 under a high-emissions scenario (SSP3-7.0). For both, habitat in northern North America becomes more suitable over time.</p>
+                <p class="fig-cite">Wertman, Srivastava &amp; Wist (2025), <i>Journal of Economic Entomology</i> · <a href="https://doi.org/10.1093/jee/toaf071" target="_blank" rel="noopener">doi.org/10.1093/jee/toaf071</a> · Graphical abstract, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+              </figcaption>
+            </figure>
+            <figure class="fig-card reveal">
+              <a class="fig-img" href="https://doi.org/10.1016/j.ecochg.2024.100084" target="_blank" rel="noopener"><img src="assets/media/figs/hartl2024-pea-aphid-global.jpg" alt="World map of modelled habitat suitability for the pea aphid under current climate, with close-ups of North America and the Eastern Hemisphere; red marks the most suitable areas" width="1100" height="707" loading="lazy"></a>
+              <figcaption>
+                <b>Pea aphid habitat, worldwide</b>
+                <p>Modelled habitat suitability for the pea aphid, a major pest of pea and other legume crops, under current climate. Red marks the areas most suitable for establishment, blue the least. The study then projects how suitability changes under three climate scenarios.</p>
+                <p class="fig-cite">Hartl, Srivastava, Prager &amp; Wist (2024), <i>Climate Change Ecology</i> · <a href="https://doi.org/10.1016/j.ecochg.2024.100084" target="_blank" rel="noopener">doi.org/10.1016/j.ecochg.2024.100084</a> · Figure 2, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+              </figcaption>
+            </figure>
+            <figure class="fig-card reveal">
+              <a class="fig-img" href="https://doi.org/10.1038/s41598-019-57020-7" target="_blank" rel="noopener"><img src="assets/media/figs/srivastava2020-asian-gypsy-moth-canada.jpg" alt="Four maps comparing GARP and MaxEnt suitability for the Asian gypsy moth in British Columbia and in the Maritime provinces, classed from very low to high" width="758" height="486" loading="lazy"></a>
+              <figcaption>
+                <b>Asian gypsy moth risk in Canada, two ways <span class="pub-tag">First author</span></b>
+                <p>Two modelling methods, GARP and MaxEnt, map where the Asian gypsy moth could establish in British Columbia (top) and the Maritime provinces (bottom), from very low to high suitability. Showing both side by side makes clear where the methods agree and where the risk call depends on the model.</p>
+                <p class="fig-cite">Srivastava, Griess &amp; Keena (2020), <i>Scientific Reports</i> · <a href="https://doi.org/10.1038/s41598-019-57020-7" target="_blank" rel="noopener">doi.org/10.1038/s41598-019-57020-7</a> · Figure 2, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+              </figcaption>
+            </figure>
+            <figure class="fig-card reveal">
+              <a class="fig-img" href="https://doi.org/10.3390/insects11080479" target="_blank" rel="noopener"><img src="assets/media/figs/srivastava2020-forest-invaders-niche.jpg" alt="Four world maps of occurrence records for Sirex woodwasp, sudden oak death, Asian longhorned beetle and Dutch elm disease, with native ranges circled in green" width="771" height="578" loading="lazy"></a>
+              <figcaption>
+                <b>Four forest invaders, at home and abroad <span class="pub-tag">First author</span></b>
+                <p>Records of Sirex woodwasp, Asian longhorned beetle, sudden oak death and Dutch elm disease, with native ranges circled in green. The study compared the climate each species occupies at home with the climate where it has invaded, to test whether invaders shift their niche. The origin of Dutch elm disease is uncertain; the study treats Asia as its native range.</p>
+                <p class="fig-cite">Srivastava, Liang, Keena, Roe, Hamelin &amp; Griess (2020), <i>Insects</i> · <a href="https://doi.org/10.3390/insects11080479" target="_blank" rel="noopener">doi.org/10.3390/insects11080479</a> · Figure 1, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
         <div class="press reveal">
           <h3 class="mono">Also in</h3>
           <ul>
@@ -908,13 +992,12 @@
       <p class="small">© <span id="year">2026</span> FutureSkill Lab Ltd. · British Columbia, Canada</p>
     </div>
     <details class="container credits">
-      <summary>Photo and video credits</summary>
-      <p>Landscape photos and video are illustrative and are not from FutureSkill Lab projects.</p>
+      <summary>Image credits</summary>
+      <p>Landscape photos and video are illustrative and are not from FutureSkill Lab projects. The satellite scene is real data processed for this site, not from a client project.</p>
       <ul>
-        <li>Forest drone footage (top of page) and river drone footage (Watersheds): Molalla River, Oregon, by Greg Shine, <a href="https://commons.wikimedia.org/wiki/File:Molalla_River_in_autumn_(44505440464).webm" target="_blank" rel="noopener">US Bureau of Land Management</a>, public domain.</li>
-        <li>Forest attacked by mountain pine beetle (Forests card): <a href="https://commons.wikimedia.org/wiki/File:Mountain_Pine_Beetle_attacked_forest_(28371273132).jpg" target="_blank" rel="noopener">UBC Micrometeorology</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</li>
+        <li>Satellite scene (top of page and sector cards): Sentinel-2, 19 July 2023, true colour and NDVI processed by FutureSkill Lab. Contains modified Copernicus Sentinel data 2023.</li>
+        <li>River drone footage (Watersheds tools): Molalla River, Oregon, by Greg Shine, <a href="https://commons.wikimedia.org/wiki/File:Molalla_River_in_autumn_(44505440464).webm" target="_blank" rel="noopener">US Bureau of Land Management</a>, public domain.</li>
         <li>Honeymoon Lake, Jasper National Park (Forests tools): <a href="https://commons.wikimedia.org/wiki/File:Honeymoon_Lake_-_Flickr_-_Bernd_Thaller.jpg" target="_blank" rel="noopener">Bernd Thaller</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</li>
-        <li>Canola field under a storm sky (Agriculture card): <a href="https://commons.wikimedia.org/wiki/File:Canola_field.jpg" target="_blank" rel="noopener">Nas2</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, cropped.</li>
         <li>Canola under a prairie sky (Agriculture tools): <a href="https://commons.wikimedia.org/wiki/File:Canola_Sky_(29620758675).jpg" target="_blank" rel="noopener">Cory Denton</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</li>
       </ul>
     </details>
@@ -924,10 +1007,11 @@
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" id="toTopRing" cx="24" cy="24" r="21"/><path d="M24 31V17M18 23l6-6 6 6"/></svg>
   </a>
 
-  <script src="assets/js/data.js?v=8"></script>
-  <script src="assets/js/covers.js?v=8"></script>
-  <script src="assets/js/main.js?v=8"></script>
-  <script src="assets/js/agri.js?v=8"></script>
-  <script src="assets/js/tools.js?v=8"></script>
+  <script src="assets/js/data.js?v=9"></script>
+  <script src="assets/js/covers.js?v=9"></script>
+  <script src="assets/js/main.js?v=9"></script>
+  <script src="assets/js/atlas.js?v=9"></script>
+  <script src="assets/js/agri.js?v=9"></script>
+  <script src="assets/js/tools.js?v=9"></script>
 </body>
 </html>

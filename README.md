@@ -14,17 +14,20 @@ website/
 ├── CNAME                   tells GitHub Pages the site's domain (www.futureskilllab.ca)
 ├── robots.txt, sitemap.xml help search engines find the site (sitemap built by tools/build_pages.py)
 ├── tools/build_pages.py    rebuilds the project pages, sitemap and 404 page from data.js
+├── tools/sentinel_hero.py  rebuilds the satellite hero and sector-card images from Sentinel-2 (needs GDAL)
 ├── .nojekyll               tells GitHub Pages to serve files as they are
 ├── assets/
 │   ├── css/style.css       all styling
 │   ├── js/data.js          ALL CONTENT: projects, publications, grants, timeline, contact email
-│   ├── js/main.js          home page interactions (hero map, climate model, filters, funding chart)
+│   ├── js/main.js          home page interactions (menu, climate model, filters, funding chart, publications)
+│   ├── js/atlas.js         satellite hero: true colour / NDVI swipe, scale bar, NDVI readout
 │   ├── js/covers.js        project cover illustrations (home page and project pages)
 │   ├── js/project.js       project pages: menu, "on this page" highlight, share and copy-citation buttons
 │   ├── js/agri.js          farm tools: spray calculator, field-report hex map, degree-day forecast
 │   ├── js/tools.js         sector tabs, forest disturbance classifier, watershed canopy explorer
 │   ├── img/                logo.svg, favicon.svg, logo-mark.png (square), og-image.png (link preview), vivek.jpg (About photo)
-│   └── media/              hero and watershed drone videos (MP4 + poster), sector photos; credits are in the page footer
+│   └── media/              satellite hero layers (fraser-*), sector close-ups (sector-*), watershed drone video, banner
+│                           photos, figs/ (figures from published CC BY papers); credits in the footer and captions
 └── README.md
 ```
 
@@ -88,21 +91,26 @@ Keep the commas between blocks. If the page goes blank after an edit, a comma or
 
 ## What's on the site
 
-- An animated contour "risk surface" hero with three sector cards: Forests, Watersheds, Agriculture.
-- Impact counters, six services and a four-step way of working.
+- A satellite hero: a real Sentinel-2 scene of the Fraser Valley near Agassiz (19 July 2023), with forest, river and farmland in one frame. Drag (or use the arrow keys) to compare true colour with NDVI; on a computer, hovering shows the NDVI value under the pointer. Scale bar, north arrow, legend and the Copernicus credit sit on the image.
+- Three sector cards, each led by a client question, with close-ups from the same scene.
+- Impact numbers, six services as a plain list and a four-step way of working.
 - **Try the tools**, one tab per sector, all on synthetic data:
   - Forests: a satellite time-series classifier (k-nearest neighbours with dynamic time warping) that tells bark beetle, wildfire and harvest apart. You can change k and the image quality and see the mistakes.
   - Watersheds: canopy change since 1986 with a year slider, play button, sub-basin bars and a ranked field watch list.
   - Agriculture: a spray-decision calculator (economic injury level), a field-report app feeding a hexagon risk map, and a degree-day pest timing forecast.
 - 11 projects (4 current, 7 completed) with filters. Each has its own page: the challenge, the work as numbered steps, outcomes, tools, key facts and funding, published papers with DOI links and copy-citation buttons, a link to the matching demo, related projects and next/previous links. Each page has its own title, description, canonical address and structured data for search engines.
-- An interactive species distribution model, all 22 publications (searchable) and a funding chart with a table view.
+- An interactive species distribution model, all 22 publications (searchable), a funding chart with a table view, and four figures from published open-access papers with plain-language captions.
+- Funders, partners and employers named with one line each on the work, without logos.
 - About, career timeline, ways to work together, a free-call strip and a contact form that opens a pre-filled email, with copy buttons for visitors who have no email app. No data is stored.
 - Accessibility: keyboard navigation (including the maps), screen-reader labels, reduced-motion support and a mobile layout. Tested in headless Edge at 1440 px and 390 px with no console errors.
 
 The demos state that they are illustrations on synthetic data, not outputs of any funded project, and that funders are named for transparency only.
 
-## Photos and video
+## Photos, video, satellite images and figures
 
-- Every photo and video is either public domain or Creative Commons and is credited in the footer ("Photo and video credits"). CC BY images also carry a credit in their caption.
+- **Satellite images** are real Copernicus Sentinel-2 data, processed by `tools/sentinel_hero.py` (it reproduces the files exactly). The credit "Contains modified Copernicus Sentinel data 2023" must stay on the page.
+- **Figures from published studies** (`assets/media/figs/`) come only from papers published under CC BY 4.0, each credited in its caption with the DOI and licence. Papers under NC or ND licences, or behind a paywall, cannot be used on a business site. Do not add government logos (the Government of Canada signature cannot be used to suggest endorsement), and name individual collaborators only with their permission.
+
+- Every photo and video is either public domain or Creative Commons and is credited in the footer ("Image credits"). CC BY images also carry a credit in their caption.
 - They are illustrative landscapes, not project photos. To use your own field photos, put them in `assets/media/` and swap the file names in `index.html`; then remove that image's line from the credits.
 - Videos only play while on screen, stay paused for visitors who turn on reduced motion or data saving, and always have a pause button.
