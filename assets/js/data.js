@@ -311,7 +311,7 @@ window.SITE = {
   /* ---------------------------------------------------------------- TIMELINE */
   timeline: [
     { years: "2026", title: "FutureSkill Lab Ltd. incorporated", org: "British Columbia, Canada", text: "The consulting practice (since 2025) becomes a B.C. corporation.", kind: "lab" },
-    { years: "2026-present", title: "Research Associate", org: "University of British Columbia", text: "Forest insect and climate risk research; course assistance and special lectures.", kind: "academic" },
+    { years: "2026-present", title: "Research Associate", org: "University of British Columbia", text: "Bark beetle outbreak modelling with Allan Carroll, and pest risk modelling for IRIS; course assistance and special lectures.", kind: "academic" },
     { years: "2025-present", title: "Principal Consultant", org: "FutureSkill Lab", text: "Spatial ecology and geospatial analytics for provincial and research clients.", kind: "lab" },
     { years: "2024-2025", title: "Adjunct Professor, Faculty of Forestry", org: "University of British Columbia", text: "Supervised a PhD candidate; assisted in Biotic Disturbances and Advanced Insect Ecology with special lectures.", kind: "academic" },
     { years: "2023-2025", title: "Postdoctoral Research Scientist (part-time)", org: "Agriculture and Agri-Food Canada", text: "Prairie pest risk models, the national pest-cost estimate and the start of IRIS.", kind: "gov" },
