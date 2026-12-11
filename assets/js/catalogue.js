@@ -40,7 +40,13 @@
     });
   });
   search.addEventListener("input", apply);
-  var hash = (location.hash || "").slice(1);
-  var start = buttons.filter(function (b) { return b.getAttribute("data-filter") === hash; })[0];
-  if (start) start.click();
+  function fromHash() {
+    var hash = (location.hash || "").slice(1);
+    var start = buttons.filter(function (b) { return b.getAttribute("data-filter") === hash; })[0];
+    if (!start) return;
+    search.value = "";
+    start.click();
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 })();
