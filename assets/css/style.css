@@ -298,6 +298,12 @@ a.pub-title:hover { color: var(--accent); }
 .pub-venue { font-size: .8rem; color: var(--faint); font-style: italic; margin: 0; }
 .pub mark { background: rgba(245, 185, 66, .25); color: inherit; border-radius: 3px; padding: 0 2px; }
 .pub-foot { color: var(--faint); margin: 14px 0 0; }
+.pub-foot a { color: var(--accent); }
+.pub-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border: 1px solid rgba(110, 231, 168, .35); border-radius: 999px; font: 500 .66rem/1.6 var(--font-mono); font-style: normal; color: var(--accent); letter-spacing: .03em; vertical-align: 1px; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: .85rem; }
+.profile-links a { color: var(--accent); }
+.profile-links-inline { margin-top: 0; font-size: inherit; }
+.profile-links a:hover, .profile-links a:focus-visible { text-decoration: underline; }
 .empty { color: var(--faint); font-size: .9rem; padding: 20px 0; }
 
 .press { margin-top: 48px; }

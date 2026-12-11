@@ -654,11 +654,15 @@
         return plain(p.title + " " + p.authors + " " + p.venue + " " + p.year).toLowerCase().indexOf(ql) !== -1;
       });
       listEl.innerHTML = rows.length ? rows.map(function (p) {
-        var url = "https://scholar.google.com/scholar?q=" + encodeURIComponent('"' + plain(p.title) + '"');
-        return '<li class="pub"><span class="pub-year">' + esc(p.year) + "</span><div>" +
-          '<a class="pub-title" href="' + url + '" target="_blank" rel="noopener">' + hl(p.title, q) + "</a>" +
+        // Published papers link to their DOI; a manuscript in review has none yet
+        var title = p.doi
+          ? '<a class="pub-title" href="https://doi.org/' + encodeURI(p.doi) + '" target="_blank" rel="noopener">' + hl(p.title, q) + "</a>"
+          : '<span class="pub-title">' + hl(p.title, q) + "</span>";
+        var tag = /^Srivastava, V\./.test(p.authors) ? '<span class="pub-tag">First author</span>'
+          : (p.note && /shared first/i.test(p.note) ? '<span class="pub-tag">Shared first author</span>' : "");
+        return '<li class="pub"><span class="pub-year">' + esc(p.year) + "</span><div>" + title +
           '<p class="pub-authors">' + authors(p.authors, q) + "</p>" +
-          '<p class="pub-venue">' + hl(p.venue, q) + (p.note ? " · " + esc(p.note) : "") + "</p></div></li>";
+          '<p class="pub-venue">' + hl(p.venue, q) + (p.note ? " · " + esc(p.note) : "") + tag + "</p></div></li>";
       }).join("") : '<li class="empty">No publications match that search.</li>';
       countP.textContent = "Showing " + rows.length + " of " + data.length + " (" +
         data.filter(function (p) { return typeof p.year === "number"; }).length + " published, " +
