@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/style.css?v=13">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,6 +64,7 @@
         <li><a href="#engage">Ways to work</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
+        <li><a href="data/">Open data</a></li>
         <li><a class="btn btn-small" href="#contact" data-topic="A free 30-minute discovery call">Book a free call</a></li>
       </ul>
     </nav>
@@ -120,7 +121,8 @@
       <h2 class="sr-only" id="sectors-title">Sectors</h2>
       <div class="container sector-cards">
         <a class="sector-card reveal" href="#forests">
-          <img src="assets/media/sector-forests.jpg" alt="" width="640" height="360" loading="lazy">
+          <img src="assets/media/sector-forests.jpg" alt="" width="960" height="540" loading="lazy">
+          <span class="sc-cap">Elephant Hill wildfire burn, 2018 · infrared</span>
           <span class="sc-body">
             <span class="sc-tag">Forests</span>
             <b class="sc-q">Where will the next outbreak hit, and what will it cost?</b>
@@ -129,7 +131,8 @@
           </span>
         </a>
         <a class="sector-card reveal" href="#watersheds">
-          <img src="assets/media/sector-watersheds.jpg" alt="" width="640" height="360" loading="lazy">
+          <img src="assets/media/sector-watersheds.jpg" alt="" width="960" height="540" loading="lazy">
+          <span class="sc-cap">Sooke Lake Reservoir, Greater Victoria</span>
           <span class="sc-body">
             <span class="sc-tag">Watersheds</span>
             <b class="sc-q">Is the forest that protects our water still there?</b>
@@ -138,7 +141,8 @@
           </span>
         </a>
         <a class="sector-card reveal" href="#agriculture">
-          <img src="assets/media/sector-agriculture.jpg" alt="" width="640" height="360" loading="lazy">
+          <img src="assets/media/sector-agriculture.jpg" alt="" width="960" height="540" loading="lazy">
+          <span class="sc-cap">Canola in flower, Alberta, July 2024</span>
           <span class="sc-body">
             <span class="sc-tag">Agriculture</span>
             <b class="sc-q">When should we spray, and is it worth the cost?</b>
@@ -147,7 +151,7 @@
           </span>
         </a>
       </div>
-      <p class="container sector-note">Card images are close-ups of the same Sentinel-2 scene: managed forest with logging roads, the Harrison River, and farmland on the valley floor.</p>
+      <p class="container sector-note">Card images are Sentinel-2 satellite views of three places: burned forest a year after the 2017 Elephant Hill wildfire near Loon Lake, BC (shortwave infrared, so burned ground shows pink); Sooke Lake Reservoir, Greater Victoria's main drinking-water supply; and canola in flower east of Beaverhill Lake, Alberta.</p>
     </section>
 
     <!-- =================================================== IMPACT -->
@@ -170,34 +174,58 @@
         </header>
         <div class="methods">
           <article class="method reveal">
-            <h3>Species distribution &amp; pest risk modelling</h3>
-            <p>Where will a pest, pathogen or invader establish, and how will climate change move it? Ensemble machine learning, mechanistic and dynamic outbreak models.</p>
-            <ul><li>Habitat suitability &amp; invasion risk maps</li><li>Species-at-risk habitat for environmental assessments</li><li>Climate scenarios (CMIP, SSP pathways)</li><li>Validation &amp; uncertainty you can report</li></ul>
+            <div class="m-fig"><svg viewBox="0 0 320 140" role="img" aria-label="Illustration: a habitat suitability map with today's range and a shifted 2050s range"><rect x="8" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="36" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="50" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="64" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="78" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="92" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="106" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="120" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="134" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="148" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="162" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="176" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="190" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="204" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="218" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="232" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="36" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="50" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="64" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="78" y="18" width="13" height="11" fill="#e8c993"/><rect x="92" y="18" width="13" height="11" fill="#e8c993"/><rect x="106" y="18" width="13" height="11" fill="#e8c993"/><rect x="120" y="18" width="13" height="11" fill="#e8c993"/><rect x="134" y="18" width="13" height="11" fill="#e8c993"/><rect x="148" y="18" width="13" height="11" fill="#e8c993"/><rect x="162" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="176" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="190" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="204" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="218" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="232" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="36" y="30" width="13" height="11" fill="#e8c993"/><rect x="50" y="30" width="13" height="11" fill="#e8c993"/><rect x="64" y="30" width="13" height="11" fill="#e8c993"/><rect x="78" y="30" width="13" height="11" fill="#e8c993"/><rect x="92" y="30" width="13" height="11" fill="#e8c993"/><rect x="106" y="30" width="13" height="11" fill="#d6a35c"/><rect x="120" y="30" width="13" height="11" fill="#e8c993"/><rect x="134" y="30" width="13" height="11" fill="#e8c993"/><rect x="148" y="30" width="13" height="11" fill="#e8c993"/><rect x="162" y="30" width="13" height="11" fill="#e8c993"/><rect x="176" y="30" width="13" height="11" fill="#e8c993"/><rect x="190" y="30" width="13" height="11" fill="#e8c993"/><rect x="204" y="30" width="13" height="11" fill="#e8c993"/><rect x="218" y="30" width="13" height="11" fill="#e8c993"/><rect x="232" y="30" width="13" height="11" fill="#e8c993"/><rect x="246" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="42" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="42" width="13" height="11" fill="#e8c993"/><rect x="36" y="42" width="13" height="11" fill="#e8c993"/><rect x="50" y="42" width="13" height="11" fill="#d6a35c"/><rect x="64" y="42" width="13" height="11" fill="#d6a35c"/><rect x="78" y="42" width="13" height="11" fill="#d6a35c"/><rect x="92" y="42" width="13" height="11" fill="#d6a35c"/><rect x="106" y="42" width="13" height="11" fill="#b97a2f"/><rect x="120" y="42" width="13" height="11" fill="#d6a35c"/><rect x="134" y="42" width="13" height="11" fill="#d6a35c"/><rect x="148" y="42" width="13" height="11" fill="#d6a35c"/><rect x="162" y="42" width="13" height="11" fill="#d6a35c"/><rect x="176" y="42" width="13" height="11" fill="#d6a35c"/><rect x="190" y="42" width="13" height="11" fill="#d6a35c"/><rect x="204" y="42" width="13" height="11" fill="#d6a35c"/><rect x="218" y="42" width="13" height="11" fill="#e8c993"/><rect x="232" y="42" width="13" height="11" fill="#e8c993"/><rect x="246" y="42" width="13" height="11" fill="#e8c993"/><rect x="260" y="42" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="42" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="42" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="42" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="54" width="13" height="11" fill="#e8c993"/><rect x="22" y="54" width="13" height="11" fill="#e8c993"/><rect x="36" y="54" width="13" height="11" fill="#d6a35c"/><rect x="50" y="54" width="13" height="11" fill="#d6a35c"/><rect x="64" y="54" width="13" height="11" fill="#b97a2f"/><rect x="78" y="54" width="13" height="11" fill="#b97a2f"/><rect x="92" y="54" width="13" height="11" fill="#b97a2f"/><rect x="106" y="54" width="13" height="11" fill="#b97a2f"/><rect x="120" y="54" width="13" height="11" fill="#b97a2f"/><rect x="134" y="54" width="13" height="11" fill="#b97a2f"/><rect x="148" y="54" width="13" height="11" fill="#b97a2f"/><rect x="162" y="54" width="13" height="11" fill="#d6a35c"/><rect x="176" y="54" width="13" height="11" fill="#d6a35c"/><rect x="190" y="54" width="13" height="11" fill="#d6a35c"/><rect x="204" y="54" width="13" height="11" fill="#d6a35c"/><rect x="218" y="54" width="13" height="11" fill="#e8c993"/><rect x="232" y="54" width="13" height="11" fill="#e8c993"/><rect x="246" y="54" width="13" height="11" fill="#e8c993"/><rect x="260" y="54" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="54" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="54" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="54" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="66" width="13" height="11" fill="#e8c993"/><rect x="22" y="66" width="13" height="11" fill="#d6a35c"/><rect x="36" y="66" width="13" height="11" fill="#d6a35c"/><rect x="50" y="66" width="13" height="11" fill="#b97a2f"/><rect x="64" y="66" width="13" height="11" fill="#b97a2f"/><rect x="78" y="66" width="13" height="11" fill="#9a5410"/><rect x="92" y="66" width="13" height="11" fill="#9a5410"/><rect x="106" y="66" width="13" height="11" fill="#9a5410"/><rect x="120" y="66" width="13" height="11" fill="#9a5410"/><rect x="134" y="66" width="13" height="11" fill="#9a5410"/><rect x="148" y="66" width="13" height="11" fill="#b97a2f"/><rect x="162" y="66" width="13" height="11" fill="#b97a2f"/><rect x="176" y="66" width="13" height="11" fill="#d6a35c"/><rect x="190" y="66" width="13" height="11" fill="#d6a35c"/><rect x="204" y="66" width="13" height="11" fill="#d6a35c"/><rect x="218" y="66" width="13" height="11" fill="#e8c993"/><rect x="232" y="66" width="13" height="11" fill="#e8c993"/><rect x="246" y="66" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="66" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="66" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="66" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="66" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="78" width="13" height="11" fill="#e8c993"/><rect x="22" y="78" width="13" height="11" fill="#d6a35c"/><rect x="36" y="78" width="13" height="11" fill="#d6a35c"/><rect x="50" y="78" width="13" height="11" fill="#b97a2f"/><rect x="64" y="78" width="13" height="11" fill="#9a5410"/><rect x="78" y="78" width="13" height="11" fill="#9a5410"/><rect x="92" y="78" width="13" height="11" fill="#9a5410"/><rect x="106" y="78" width="13" height="11" fill="#9a5410"/><rect x="120" y="78" width="13" height="11" fill="#9a5410"/><rect x="134" y="78" width="13" height="11" fill="#9a5410"/><rect x="148" y="78" width="13" height="11" fill="#9a5410"/><rect x="162" y="78" width="13" height="11" fill="#b97a2f"/><rect x="176" y="78" width="13" height="11" fill="#d6a35c"/><rect x="190" y="78" width="13" height="11" fill="#d6a35c"/><rect x="204" y="78" width="13" height="11" fill="#e8c993"/><rect x="218" y="78" width="13" height="11" fill="#e8c993"/><rect x="232" y="78" width="13" height="11" fill="#e8c993"/><rect x="246" y="78" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="78" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="78" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="78" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="78" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="90" width="13" height="11" fill="#e8c993"/><rect x="22" y="90" width="13" height="11" fill="#d6a35c"/><rect x="36" y="90" width="13" height="11" fill="#d6a35c"/><rect x="50" y="90" width="13" height="11" fill="#b97a2f"/><rect x="64" y="90" width="13" height="11" fill="#b97a2f"/><rect x="78" y="90" width="13" height="11" fill="#9a5410"/><rect x="92" y="90" width="13" height="11" fill="#9a5410"/><rect x="106" y="90" width="13" height="11" fill="#9a5410"/><rect x="120" y="90" width="13" height="11" fill="#9a5410"/><rect x="134" y="90" width="13" height="11" fill="#9a5410"/><rect x="148" y="90" width="13" height="11" fill="#b97a2f"/><rect x="162" y="90" width="13" height="11" fill="#b97a2f"/><rect x="176" y="90" width="13" height="11" fill="#d6a35c"/><rect x="190" y="90" width="13" height="11" fill="#d6a35c"/><rect x="204" y="90" width="13" height="11" fill="#e8c993"/><rect x="218" y="90" width="13" height="11" fill="#e8c993"/><rect x="232" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="102" width="13" height="11" fill="#e8c993"/><rect x="22" y="102" width="13" height="11" fill="#e8c993"/><rect x="36" y="102" width="13" height="11" fill="#d6a35c"/><rect x="50" y="102" width="13" height="11" fill="#d6a35c"/><rect x="64" y="102" width="13" height="11" fill="#b97a2f"/><rect x="78" y="102" width="13" height="11" fill="#b97a2f"/><rect x="92" y="102" width="13" height="11" fill="#b97a2f"/><rect x="106" y="102" width="13" height="11" fill="#b97a2f"/><rect x="120" y="102" width="13" height="11" fill="#b97a2f"/><rect x="134" y="102" width="13" height="11" fill="#b97a2f"/><rect x="148" y="102" width="13" height="11" fill="#b97a2f"/><rect x="162" y="102" width="13" height="11" fill="#d6a35c"/><rect x="176" y="102" width="13" height="11" fill="#d6a35c"/><rect x="190" y="102" width="13" height="11" fill="#e8c993"/><rect x="204" y="102" width="13" height="11" fill="#e8c993"/><rect x="218" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="232" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="114" width="13" height="11" fill="#e8c993"/><rect x="36" y="114" width="13" height="11" fill="#e8c993"/><rect x="50" y="114" width="13" height="11" fill="#d6a35c"/><rect x="64" y="114" width="13" height="11" fill="#d6a35c"/><rect x="78" y="114" width="13" height="11" fill="#d6a35c"/><rect x="92" y="114" width="13" height="11" fill="#d6a35c"/><rect x="106" y="114" width="13" height="11" fill="#b97a2f"/><rect x="120" y="114" width="13" height="11" fill="#d6a35c"/><rect x="134" y="114" width="13" height="11" fill="#d6a35c"/><rect x="148" y="114" width="13" height="11" fill="#d6a35c"/><rect x="162" y="114" width="13" height="11" fill="#d6a35c"/><rect x="176" y="114" width="13" height="11" fill="#e8c993"/><rect x="190" y="114" width="13" height="11" fill="#e8c993"/><rect x="204" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="218" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="232" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="36" y="126" width="13" height="11" fill="#e8c993"/><rect x="50" y="126" width="13" height="11" fill="#e8c993"/><rect x="64" y="126" width="13" height="11" fill="#e8c993"/><rect x="78" y="126" width="13" height="11" fill="#e8c993"/><rect x="92" y="126" width="13" height="11" fill="#e8c993"/><rect x="106" y="126" width="13" height="11" fill="#d6a35c"/><rect x="120" y="126" width="13" height="11" fill="#e8c993"/><rect x="134" y="126" width="13" height="11" fill="#e8c993"/><rect x="148" y="126" width="13" height="11" fill="#e8c993"/><rect x="162" y="126" width="13" height="11" fill="#e8c993"/><rect x="176" y="126" width="13" height="11" fill="#e8c993"/><rect x="190" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="204" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="218" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="232" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="126" width="13" height="11" fill="#f2e6cf"/><path d="M60 118 C40 92 52 40 96 30 C140 20 180 44 176 78 C172 112 120 132 60 118Z" fill="none" stroke="#1d2622" stroke-width="2"/><path d="M112 108 C92 80 110 30 160 22 C210 14 250 40 244 72 C238 104 180 124 112 108Z" fill="none" stroke="#2c6a8c" stroke-width="2" stroke-dasharray="6 4"/><rect x="190" y="104" width="122" height="30" rx="4" fill="#fff" fill-opacity=".92"/><line x1="198" y1="114" x2="214" y2="114" stroke="#1d2622" stroke-width="2"/><text x="220" y="118" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">today</text><line x1="256" y1="114" x2="272" y2="114" stroke="#2c6a8c" stroke-width="2" stroke-dasharray="6 4"/><text x="278" y="118" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">2050s</text></svg></div>
+            <div class="m-body">
+              <h3>Species distribution &amp; pest risk modelling</h3>
+              <p>Where a pest, pathogen or invader can establish, and how climate change will move it.</p>
+              <ul class="m-tags"><li>Ensemble SDMs</li><li>Invasion risk maps</li><li>Species-at-risk habitat</li><li>CMIP6 scenarios</li><li>Uncertainty</li></ul>
+              <p class="m-used">Used in: <a href="projects/insect-risk-intelligence-system/">IRIS</a>, <a href="projects/invasive-crop-pest-risk-north-america/">crop pest risk</a>, <a href="projects/bark-beetle-holobiont-climate/">bark beetle holobiont</a></p>
+            </div>
           </article>
           <article class="method reveal">
-            <h3>GIS data hubs, portals &amp; field apps</h3>
-            <p>Platforms that put the right map in front of the right person: data hubs, dashboards, story maps and mobile survey apps.</p>
-            <ul><li>ArcGIS Online, Hub, Experience Builder</li><li>Survey123 field apps (bilingual)</li><li>Custom static web portals</li></ul>
+            <div class="m-fig"><svg viewBox="0 0 320 140" role="img" aria-label="Illustration: a web map portal with a chart panel and a mobile field form"><rect x="12" y="10" width="232" height="122" rx="6" fill="#fff" stroke="rgba(29,38,34,.22)"/><rect x="12" y="10" width="232" height="16" rx="6" fill="#eeebe3"/><circle cx="22" cy="18" r="2.5" fill="#c9cec4"/><circle cx="30" cy="18" r="2.5" fill="#c9cec4"/><circle cx="38" cy="18" r="2.5" fill="#c9cec4"/><rect x="20" y="32" width="148" height="92" rx="3" fill="#e9efe8"/><path d="M20 70 C50 60 70 84 100 74 C130 64 150 80 168 72 L168 124 L20 124Z" fill="#cfe0d2"/><path d="M58 32 C64 60 80 80 74 124" fill="none" stroke="#2c6a8c" stroke-width="2.5" opacity=".7"/><path d="M104 46 l18 -6 14 12 -6 18 -20 2Z" fill="#9a5410" opacity=".85"/><path d="M36 92 l14 -4 10 10 -8 12 -14 -4Z" fill="#2f6b4f" opacity=".75"/><rect x="178" y="40" width="52" height="9" rx="2" fill="#2f6b4f"/><rect x="178" y="56" width="36" height="9" rx="2" fill="#9a5410"/><rect x="178" y="72" width="20" height="9" rx="2" fill="#2c6a8c"/><rect x="178" y="92" width="56" height="5" rx="2" fill="#d9ddd6"/><rect x="178" y="102" width="44" height="5" rx="2" fill="#d9ddd6"/><rect x="178" y="112" width="32" height="5" rx="2" fill="#d9ddd6"/><rect x="250" y="34" width="60" height="100" rx="9" fill="#fff" stroke="#1d2622" stroke-width="1.5"/><rect x="258" y="48" width="44" height="7" rx="2" fill="#d9ddd6"/><rect x="258" y="62" width="44" height="12" rx="2" fill="none" stroke="#b7beb6"/><rect x="258" y="80" width="44" height="12" rx="2" fill="none" stroke="#b7beb6"/><rect x="258" y="104" width="44" height="14" rx="3" fill="#2f6b4f"/></svg></div>
+            <div class="m-body">
+              <h3>GIS data hubs, portals &amp; field apps</h3>
+              <p>Platforms that put the right map in front of the right person, from data hub to phone.</p>
+              <ul class="m-tags"><li>ArcGIS Hub</li><li>Experience Builder</li><li>Dashboards</li><li>Survey123 (bilingual)</li><li>Static web portals</li></ul>
+              <p class="m-used">Used in: <a href="projects/bc-bark-beetle-data-hub/">BC Bark Beetle Data Hub</a>, <a href="projects/drinking-water-watershed-forest-health-hub/">Greater Victoria water supply hub</a>, <a href="projects/provincial-forest-reporting-platform/">State of the Forest</a></p>
+            </div>
           </article>
           <article class="method reveal">
-            <h3>Remote sensing &amp; Earth observation</h3>
-            <p>Satellite, drone and LiDAR data turned into monitoring products: vegetation stress, canopy change, burn severity and disturbance mapping.</p>
-            <ul><li>Google Earth Engine, Landsat, Sentinel-2</li><li>Drone imagery &amp; airborne LiDAR</li><li>NDVI, EVI, NBR time series &amp; anomalies</li><li>Land cover &amp; change detection</li></ul>
+            <div class="m-fig"><img src="assets/media/method-remote-sensing.jpg" alt="The Fraser River near Agassiz from Sentinel-2: true colour on the left, NDVI vegetation index on the right" width="640" height="280" loading="lazy"></div>
+            <div class="m-body">
+              <h3>Remote sensing &amp; Earth observation</h3>
+              <p>Satellite, drone and LiDAR data turned into monitoring products you can act on.</p>
+              <ul class="m-tags"><li>Google Earth Engine</li><li>Sentinel-2</li><li>Landsat</li><li>Drone &amp; LiDAR</li><li>NDVI / NBR time series</li><li>Change detection</li></ul>
+              <p class="m-used">Used in: <a href="projects/drinking-water-watershed-forest-health-hub/">Greater Victoria water supply hub</a>, <a href="projects/dynamic-outbreak-distribution-models/">outbreak models</a></p>
+            </div>
           </article>
           <article class="method reveal">
-            <h3>Climate &amp; disturbance risk analytics</h3>
-            <p>How bark beetles, fire, drought and defoliators interact, and what that means for timber supply, crops, water and carbon.</p>
-            <ul><li>Early-warning and outbreak forecasting</li><li>Cumulative effects &amp; disturbance synergies</li><li>Climate &amp; nature risk for corporate disclosure</li><li>Economic impact estimates</li></ul>
+            <div class="m-fig"><svg viewBox="0 0 320 140" role="img" aria-label="Illustration: an outbreak index over time crossing a warning threshold, with fire years marked"><line x1="30" y1="112" x2="306" y2="112" stroke="rgba(29,38,34,.22)"/><polygon points="30.0,112 30.0,95.2 46.2,92.4 62.5,93.8 78.7,86.8 94.9,78.4 111.2,81.2 127.4,70.0 143.6,54.6 159.9,35.0 176.1,25.2 192.4,44.8 208.6,61.6 224.8,70.0 241.1,64.4 257.3,49.0 273.5,30.8 289.8,19.6 306.0,39.2 306.0,112" fill="#2f6b4f" fill-opacity=".12"/><polyline points="30.0,95.2 46.2,92.4 62.5,93.8 78.7,86.8 94.9,78.4 111.2,81.2 127.4,70.0 143.6,54.6 159.9,35.0 176.1,25.2 192.4,44.8 208.6,61.6 224.8,70.0 241.1,64.4 257.3,49.0 273.5,30.8 289.8,19.6 306.0,39.2" fill="none" stroke="#2f6b4f" stroke-width="2" stroke-linejoin="round"/><line x1="30" y1="56.0" x2="306" y2="56.0" stroke="#9a5410" stroke-width="1.5" stroke-dasharray="5 4"/><text x="32" y="50.0" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">warning threshold</text><circle cx="143.6" cy="54.6" r="4" fill="#9a5410" stroke="#fff" stroke-width="1.5"/><circle cx="159.9" cy="35.0" r="4" fill="#9a5410" stroke="#fff" stroke-width="1.5"/><circle cx="176.1" cy="25.2" r="4" fill="#9a5410" stroke="#fff" stroke-width="1.5"/><circle cx="192.4" cy="44.8" r="4" fill="#9a5410" stroke="#fff" stroke-width="1.5"/><circle cx="257.3" cy="49.0" r="4" fill="#9a5410" stroke="#fff" stroke-width="1.5"/><circle cx="273.5" cy="30.8" r="4" fill="#9a5410" stroke="#fff" stroke-width="1.5"/><circle cx="289.8" cy="19.6" r="4" fill="#9a5410" stroke="#fff" stroke-width="1.5"/><circle cx="306.0" cy="39.2" r="4" fill="#9a5410" stroke="#fff" stroke-width="1.5"/><rect x="107.2" y="116" width="8" height="14" rx="2" fill="#9c3a26"/><rect x="204.6" y="116" width="8" height="14" rx="2" fill="#9c3a26"/><text x="216.6" y="127" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">fire</text></svg></div>
+            <div class="m-body">
+              <h3>Climate &amp; disturbance risk analytics</h3>
+              <p>How beetles, fire, drought and defoliators interact, and what that means for timber, crops, water and carbon.</p>
+              <ul class="m-tags"><li>Early warning</li><li>Outbreak forecasting</li><li>Cumulative effects</li><li>Climate &amp; nature risk</li><li>Economic impact</li></ul>
+              <p class="m-used">Used in: <a href="projects/forest-health-risk-forecasting/">risk forecasting</a>, <a href="projects/mountain-pine-beetle-treatment-economics/">MPB treatment economics</a>, <a href="projects/crop-insect-pest-cost-canada/">crop pest costs</a></p>
+            </div>
           </article>
           <article class="method reveal">
-            <h3>Data architecture &amp; feasibility</h3>
-            <p>For public-sector data platforms: what to build, where it runs, who owns each step and what it will cost.</p>
-            <ul><li>Options analysis &amp; target architecture</li><li>Big-data (LiDAR, imagery) assessments</li><li>Roadmaps &amp; executive briefings</li></ul>
+            <div class="m-fig"><svg viewBox="0 0 320 140" role="img" aria-label="Illustration: LiDAR, imagery and inventory data flowing through a pipeline to a portal, dashboards and reports"><rect x="8" y="12" width="70" height="28" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="43.0" y="30.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">LiDAR</text><path d="M78 26 C96 26 100 70 112 70" fill="none" stroke="#1d2622" stroke-width="1.5"/><rect x="8" y="52" width="70" height="28" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="43.0" y="70.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">Imagery</text><path d="M78 66 C96 66 100 70 112 70" fill="none" stroke="#1d2622" stroke-width="1.5"/><rect x="8" y="92" width="70" height="28" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="43.0" y="110.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">Inventory</text><path d="M78 106 C96 106 100 70 112 70" fill="none" stroke="#1d2622" stroke-width="1.5"/><rect x="114" y="54" width="82" height="32" rx="5" fill="#e6efe9" stroke="#2f6b4f"/><text x="155.0" y="74.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#2f6b4f">Pipeline</text><path d="M196 70 H214" stroke="#1d2622" stroke-width="1.5"/><path d="M210 66 l5 4 -5 4" fill="none" stroke="#1d2622" stroke-width="1.5"/><rect x="218" y="18" width="94" height="30" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="265.0" y="37.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">Portal</text><rect x="218" y="56" width="94" height="30" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="265.0" y="75.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">Dashboards</text><rect x="218" y="94" width="94" height="30" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="265.0" y="113.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">Reports</text><path d="M206 70 V33 H216 M206 70 V109 H216" fill="none" stroke="#1d2622" stroke-width="1.5"/></svg></div>
+            <div class="m-body">
+              <h3>Data architecture &amp; feasibility</h3>
+              <p>For public-sector data platforms: what to build, where it runs, who owns each step and what it will cost.</p>
+              <ul class="m-tags"><li>Options analysis</li><li>Target architecture</li><li>Big-data assessments</li><li>Roadmaps</li><li>Executive briefings</li></ul>
+              <p class="m-used">Used in: <a href="projects/provincial-forest-reporting-platform/">State of the Forest reporting platform</a></p>
+            </div>
           </article>
           <article class="method reveal">
-            <h3>Reporting, training &amp; translation</h3>
-            <p>Complex analysis explained for foresters, farmers, regulators and executives, plus training so your team can run it after handover.</p>
-            <ul><li>Technical reports &amp; plain-language summaries</li><li>Workshops &amp; university-level teaching</li><li>Grant and proposal writing</li></ul>
+            <div class="m-fig"><svg viewBox="0 0 320 140" role="img" aria-label="Illustration: a technical report and a plain-language summary slide"><rect x="22" y="10" width="120" height="124" rx="4" fill="#fff" stroke="rgba(29,38,34,.22)"/><rect x="34" y="22" width="70" height="8" rx="2" fill="#1d2622"/><rect x="34" y="38" width="96" height="5" rx="2" fill="#d9ddd6"/><rect x="34" y="48" width="78" height="5" rx="2" fill="#d9ddd6"/><rect x="34" y="58" width="60" height="5" rx="2" fill="#d9ddd6"/><rect x="38" y="102" width="14" height="20" rx="2" fill="#2f6b4f"/><rect x="60" y="90" width="14" height="32" rx="2" fill="#2f6b4f"/><rect x="82" y="96" width="14" height="26" rx="2" fill="#2f6b4f"/><rect x="104" y="78" width="14" height="44" rx="2" fill="#9a5410"/><rect x="160" y="26" width="148" height="92" rx="6" fill="#fff" stroke="#1d2622" stroke-width="1.5"/><text x="174" y="52" font-family="Archivo, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1d2622">What it means</text><circle cx="180" cy="72" r="4" fill="#2f6b4f"/><rect x="190" y="69" width="100" height="6" rx="2" fill="#d9ddd6"/><circle cx="180" cy="88" r="4" fill="#2f6b4f"/><rect x="190" y="85" width="84" height="6" rx="2" fill="#d9ddd6"/><circle cx="180" cy="104" r="4" fill="#9a5410"/><rect x="190" y="101" width="92" height="6" rx="2" fill="#d9ddd6"/></svg></div>
+            <div class="m-body">
+              <h3>Reporting, training &amp; translation</h3>
+              <p>Complex analysis explained for foresters, farmers, regulators and executives, with training so your team can run it after handover.</p>
+              <ul class="m-tags"><li>Technical reports</li><li>Plain-language summaries</li><li>Workshops</li><li>Grant &amp; proposal writing</li></ul>
+              <p class="m-used">Part of every project.</p>
+            </div>
           </article>
         </div>
 
@@ -999,6 +1027,18 @@
       </div>
     </section>
 
+    <!-- =================================================== OPEN DATA -->
+    <section class="data-band" aria-labelledby="data-band-h">
+      <div class="container data-band-inner reveal">
+        <div>
+          <p class="kicker">Free resource</p>
+          <h2 id="data-band-h">Open data for forests, watersheds and crops in Canada</h2>
+          <p>A short, checked list of free public datasets I use: forest inventory and disturbance, wildfire, hydrology, water quality, crop inventory, soils, drought, climate and satellite imagery. Each link goes to the official source.</p>
+        </div>
+        <a class="btn" href="data/">Browse the data catalogue</a>
+      </div>
+    </section>
+
     <!-- =================================================== CONTACT -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
@@ -1058,14 +1098,15 @@
     <div class="container footer-inner">
       <a class="brand" href="#top"><img src="assets/img/logo.svg" alt="" width="28" height="28"><span>FutureSkill<b>Lab</b></span></a>
       <p>Spatial intelligence for forests, watersheds and agriculture.</p>
-      <p class="small">© <span id="year">2026</span> FutureSkill Lab Ltd. · British Columbia, Canada</p>
+      <p class="small"><a href="data/">Open data catalogue</a> · © <span id="year">2026</span> FutureSkill Lab Ltd. · British Columbia, Canada</p>
     </div>
     <details class="container credits">
       <summary>Image credits</summary>
-      <p>Landscape photos and video are illustrative and are not from FutureSkill Lab projects. The satellite scene is real data processed for this site, not from a client project.</p>
+      <p>Landscape photos and video are illustrative and are not from FutureSkill Lab projects. The satellite images are real data processed for this site, not from client projects.</p>
       <ul>
         <li>Research figures carry their own source and licence next to each image.</li>
-        <li>Satellite scene (top of page and sector cards): Sentinel-2, 19 July 2023, true colour and NDVI processed by FutureSkill Lab. Contains modified Copernicus Sentinel data 2023.</li>
+        <li>Satellite scene (top of page and the remote sensing figure under What I bring): Sentinel-2, 19 July 2023, true colour and NDVI processed by FutureSkill Lab. Contains modified Copernicus Sentinel data 2023.</li>
+        <li>Sector cards: Sentinel-2, 15 July 2018 (Elephant Hill burn, shortwave infrared), 13 July 2024 (Sooke Lake Reservoir) and 21 July 2024 (Alberta farmland), processed by FutureSkill Lab. Contains modified Copernicus Sentinel data 2018 and 2024.</li>
         <li>River drone footage (Watersheds tools): Molalla River, Oregon, by Greg Shine, <a href="https://commons.wikimedia.org/wiki/File:Molalla_River_in_autumn_(44505440464).webm" target="_blank" rel="noopener">US Bureau of Land Management</a>, public domain.</li>
         <li>Honeymoon Lake, Jasper National Park (Forests tools): <a href="https://commons.wikimedia.org/wiki/File:Honeymoon_Lake_-_Flickr_-_Bernd_Thaller.jpg" target="_blank" rel="noopener">Bernd Thaller</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</li>
         <li>Canola under a prairie sky (Agriculture tools): <a href="https://commons.wikimedia.org/wiki/File:Canola_Sky_(29620758675).jpg" target="_blank" rel="noopener">Cory Denton</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</li>
@@ -1077,11 +1118,11 @@
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" id="toTopRing" cx="24" cy="24" r="21"/><path d="M24 31V17M18 23l6-6 6 6"/></svg>
   </a>
 
-  <script src="assets/js/data.js?v=12"></script>
-  <script src="assets/js/covers.js?v=12"></script>
-  <script src="assets/js/main.js?v=12"></script>
-  <script src="assets/js/atlas.js?v=12"></script>
-  <script src="assets/js/agri.js?v=12"></script>
-  <script src="assets/js/tools.js?v=12"></script>
+  <script src="assets/js/data.js?v=13"></script>
+  <script src="assets/js/covers.js?v=13"></script>
+  <script src="assets/js/main.js?v=13"></script>
+  <script src="assets/js/atlas.js?v=13"></script>
+  <script src="assets/js/agri.js?v=13"></script>
+  <script src="assets/js/tools.js?v=13"></script>
 </body>
 </html>

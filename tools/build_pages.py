@@ -8,7 +8,9 @@ It writes:
   projects/<slug>/index.html   one page per project in data.js
   sitemap.xml                  home page plus every project page
   404.html                     "page not found", with links back in
+  data/index.html              the open data catalogue (list in tools/open_data.py)
 and refreshes the project link list in the footer of index.html.
+Every link in the data catalogue is checked first; add --no-link-check to skip that.
 
 Run it again after you edit a project in data.js, then commit everything.
 """
@@ -19,9 +21,12 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import open_data  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "12"  # keep in step with the ?v= number in index.html
+ASSET_V = "13"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"]
@@ -384,7 +389,7 @@ ICONS = """  <link rel="icon" href="{base}assets/img/favicon.svg" type="image/sv
   <link rel="stylesheet" href="{base}assets/css/style.css?v={v}">"""
 
 
-def header(base, booking):
+def header(base, booking, active="projects"):
     book = ('<a class="btn btn-small" href="%s" target="_blank" rel="noopener">Book a free call</a>' % esc(booking)
             if booking else '<a class="btn btn-small" href="%s#contact">Book a free call</a>' % base)
     return """  <a class="skip" href="#main">Skip to content</a>
@@ -400,15 +405,17 @@ def header(base, booking):
       <ul class="nav-links" id="navLinks">
         <li><a href="{base}#services">Services</a></li>
         <li><a href="{base}#tools">Tools</a></li>
-        <li><a class="is-active" href="{base}#projects">Projects</a></li>
+        <li><a{proj_cls} href="{base}#projects">Projects</a></li>
         <li><a href="{base}#engage">Ways to work</a></li>
         <li><a href="{base}#about">About</a></li>
         <li><a href="{base}#research">Research</a></li>
+        <li><a{data_cls} href="{base}data/">Open data</a></li>
         <li>{book}</li>
       </ul>
     </nav>
   </header>
-""".format(base=base, book=book)
+""".format(base=base, book=book, proj_cls=' class="is-active"' if active == "projects" else "",
+           data_cls=' class="is-active" aria-current="page"' if active == "data" else "")
 
 
 def project_links(projects, prefix):
@@ -422,7 +429,7 @@ def footer(base, projects):
     <div class="container footer-inner">
       <a class="brand" href="{base}"><img src="{base}assets/img/logo.svg" alt="" width="28" height="28"><span>FutureSkill<b>Lab</b></span></a>
       <p>Spatial intelligence for forests, watersheds and agriculture.</p>
-      <p class="small">© <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada</p>
+      <p class="small"><a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada</p>
     </div>
   </footer>
 """.format(base=base, links=project_links(projects, base), year=datetime.date.today().year)
@@ -465,9 +472,6 @@ def page(site, p, prev_p, next_p, related):
 
     facts = [("Role", esc(p["role"])), ("Working with", esc(p["with"])), ("When", esc(p["years"])),
              ("Status", "Under way" if current else "Completed")]
-    if p.get("contract"):
-        facts.append(("Contract value",
-                      '<span class="pp-grant"><b>%s</b></span><small>Consulting contract with FutureSkill Lab.</small>' % esc(p["contract"])))
     if grants:
         facts.append(("Research funding",
                       "".join('<span class="pp-grant"><b>%s</b> %s, %s</span>' % (money(g["amount"]), esc(g["funder"]), esc(g["years"])) for g in grants) +
@@ -731,9 +735,105 @@ def not_found(site):
            footer=footer(base, ORDERED), v=ASSET_V)
 
 
+def data_page(site):
+    base = "../"
+    url = SITE_URL + "data/"
+    booking = site["contact"].get("bookingUrl", "")
+    booking = booking if booking.startswith("https://") else ""
+    n = len(open_data.DATASETS)
+    title = "Open data for forests, watersheds and crops in Canada"
+    desc = ("A checked list of %d free public datasets for Canadian forests, watersheds and agriculture: forest inventory, "
+            "wildfire, hydrology, crop inventory, soils, drought, climate and satellite imagery, with links to the official sources." % n)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": "Open data", "item": url}]},
+        {"@type": "CollectionPage", "name": title, "url": url, "description": desc, "inLanguage": "en-CA",
+         "publisher": {"@type": "Organization", "name": "FutureSkill Lab Ltd.", "url": SITE_URL}}]}
+    ld_json = json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return """<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} | FutureSkill Lab</title>
+  <meta name="description" content="{desc}">
+  <meta name="author" content="Dr. Vivek Srivastava">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FutureSkill Lab">
+  <meta property="og:url" content="{url}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:image" content="{site}assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+{icons}
+  <script type="application/ld+json">
+{ld}
+  </script>
+</head>
+<body class="pp">
+{header}
+  <main id="main">
+    <section class="pp-hero dc-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol><li><a href="{base}">Home</a></li><li><span aria-current="page">Open data</span></li></ol>
+        </nav>
+        <p class="kicker">Free resource</p>
+        <h1>{title}</h1>
+        <p class="lead">{n} free public datasets I use for forest health, watershed and crop work, with what each one holds, its formats and its licence. Every link goes to the official source, so you always download the current version.</p>
+        <div class="dc-tools">
+          <div class="dc-filters" role="group" aria-label="Show datasets for">{filters}</div>
+          <label class="sr-only" for="dcSearch">Search datasets</label>
+          <input class="dc-search" id="dcSearch" type="search" placeholder="Search, for example soil, fire or LiDAR" autocomplete="off">
+        </div>
+        <p class="dc-count" id="dcCount" aria-live="polite">Showing all {n} datasets</p>
+      </div>
+    </section>
+
+    <div class="container dc-body">
+{body}
+      <p class="dc-empty" id="dcEmpty" hidden>No dataset matches that search. Try a broader word, or browse the {more}.</p>
+      <div class="dc-note">
+        <p><b>Before you use a dataset,</b> read its licence and metadata on the source page. Most are under an open government licence that asks you to credit the source. FutureSkill Lab does not host, change or endorse these data, and the publishers do not endorse this site.</p>
+        <p>Links last checked {checked}. Looking for something else? Search the {more}.</p>
+        <p>Need help turning these data into a map, model or dashboard for your forest, watershed or farm? <a href="{base}#contact">Get in touch</a>.</p>
+      </div>
+    </div>
+
+    <section class="pp-contact" aria-labelledby="contact-h">
+      <div class="container pp-contact-inner">
+        <div>
+          <h2 id="contact-h">Have the data, but not the time?</h2>
+          <p>I combine public and in-house data into risk maps, data hubs and decision tools. The first call is free.</p>
+        </div>
+        <div class="pp-contact-cta">
+          {book_btn}
+        </div>
+      </div>
+    </section>
+  </main>
+
+{footer}
+  <script src="{base}assets/js/project.js?v={v}"></script>
+  <script src="{base}assets/js/catalogue.js?v={v}"></script>
+</body>
+</html>
+""".format(title=esc(title), desc=esc(desc), url=esc(url), site=SITE_URL, icons=ICONS.format(base=base, v=ASSET_V), ld=ld_json,
+           header=header(base, booking, active="data"), base=base, n=n, filters=open_data.filters_html(),
+           body=open_data.body_html(), more=open_data.more_html(), checked=open_data.CHECKED,
+           book_btn=('<a class="btn" href="%s" target="_blank" rel="noopener">Book a free 30-min call</a>' % esc(booking)
+                     if booking else '<a class="btn" href="%s#contact">Book a free 30-min call</a>' % base),
+           footer=footer(base, ORDERED), v=ASSET_V)
+
+
 def sitemap(projects):
     today = datetime.date.today().isoformat()
-    urls = [SITE_URL] + [SITE_URL + "projects/%s/" % p["slug"] for p in projects]
+    urls = [SITE_URL, SITE_URL + "data/"] + [SITE_URL + "projects/%s/" % p["slug"] for p in projects]
     body = "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, today) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body
 
@@ -786,8 +886,13 @@ def main():
         write("projects/%s/index.html" % p["slug"], page(site, p, prev_p, next_p, related_for(p, ORDERED)))
     write("sitemap.xml", sitemap(ORDERED))
     write("404.html", not_found(site))
+    if "--no-link-check" not in sys.argv:
+        bad = open_data.check_links()
+        if bad:
+            sys.exit("Data catalogue links that did not answer:\n" + "\n".join("  %s  (%s)" % b for b in bad))
+    write("data/index.html", data_page(site))
     refresh_index_footer(ORDERED)
-    print("Built %d project pages, sitemap.xml and 404.html" % len(ORDERED))
+    print("Built %d project pages, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(open_data.DATASETS)))
 
 
 ORDERED = []

@@ -9,7 +9,7 @@ Writes to assets/media/:
   fraser-ndvi-2000.jpg / -1200.jpg        NDVI = (B8 - B4) / (B8 + B4), coloured
   fraser-ndvi-data.png                    NDVI as 40 m block means, grey q -> NDVI = q / 240 * 2 - 1
                                           (read by assets/js/atlas.js for the hover readout)
-  sector-forests.jpg, sector-watersheds.jpg, sector-agriculture.jpg   640 x 360 close-ups
+(The sector-card images come from tools/sector_cards.py.)
 
 Needs Python with GDAL, NumPy and Pillow (the ArcGIS Pro Python environment has all three):
   python tools/sentinel_hero.py
@@ -29,7 +29,6 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "
 # Earth Search v1 COGs are already harmonised: red over vegetation reads ~290 (0.029 reflectance),
 # so the -0.1 offset in the item metadata must NOT be applied again.
 SCALE, OFFSET = 1e-4, 0.0
-CARDS = {"forests": (60, 40), "watersheds": (435, 435), "agriculture": (1550, 1058)}   # pixel origins, 640 x 360
 
 item = json.load(urllib.request.urlopen(urllib.request.Request(ITEM, headers={"User-Agent": "static-site-builder/1.0"}), timeout=90))
 
@@ -66,6 +65,4 @@ for w in (2000, 1200):
     save(nd, "fraser-ndvi", w, 76)
 nd40 = np.array(Image.fromarray(ndvi, mode="F").resize((W // 4, H // 4), Image.BOX))
 Image.fromarray(np.clip(np.round((nd40 + 1) / 2 * 240), 0, 240).astype(np.uint8)).save(os.path.join(OUT, "fraser-ndvi-data.png"), optimize=True)
-for name, (x0, y0) in CARDS.items():
-    tc.crop((x0, y0, x0 + 640, y0 + 360)).save(os.path.join(OUT, f"sector-{name}.jpg"), quality=82, optimize=True, progressive=True)
 print(f"Scene {W} x {H} px at 10 m. NDVI percentiles 1/50/99:", np.round(np.percentile(ndvi, [1, 50, 99]), 3))

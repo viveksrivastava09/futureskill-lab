@@ -11,10 +11,13 @@ website/
 ├── index.html              the home page
 ├── projects/<slug>/        one page per project (built by tools/build_pages.py)
 ├── 404.html                friendly "page not found" page (built by tools/build_pages.py)
+├── data/                   open data catalogue page (built by tools/build_pages.py from tools/open_data.py)
 ├── CNAME                   tells GitHub Pages the site's domain (www.futureskilllab.ca)
 ├── robots.txt, sitemap.xml help search engines find the site (sitemap built by tools/build_pages.py)
-├── tools/build_pages.py    rebuilds the project pages, sitemap and 404 page from data.js
-├── tools/sentinel_hero.py  rebuilds the satellite hero and sector-card images from Sentinel-2 (needs GDAL)
+├── tools/build_pages.py    rebuilds the project pages, data catalogue, sitemap and 404 page
+├── tools/open_data.py      the open data catalogue: dataset list and page parts
+├── tools/sentinel_hero.py  rebuilds the satellite hero images from Sentinel-2 (needs GDAL)
+├── tools/sector_cards.py   rebuilds the three sector-card images from Sentinel-2 (needs GDAL)
 ├── .nojekyll               tells GitHub Pages to serve files as they are
 ├── assets/
 │   ├── css/style.css       all styling
@@ -26,7 +29,7 @@ website/
 │   ├── js/agri.js          farm tools: spray calculator, field-report hex map, degree-day forecast
 │   ├── js/tools.js         sector tabs, forest disturbance classifier, watershed canopy explorer
 │   ├── img/                logo.svg, favicon.svg, logo-mark.png (square), og-image.png (link preview), vivek.jpg (About photo)
-│   └── media/              satellite hero layers (fraser-*), sector close-ups (sector-*), watershed drone video, banner
+│   └── media/              satellite hero layers (fraser-*), sector-card scenes (sector-*), the remote sensing tile (method-remote-sensing.jpg), watershed drone video, banner
 │                           photos, figs/ (published CC BY figures and work-in-progress figures); credits in the footer and captions
 └── README.md
 ```
@@ -82,8 +85,8 @@ DNS changes usually show up within 30 minutes, though Namecheap says to allow up
 ## Editing content
 
 Everything you'd want to change is in **`assets/js/data.js`**, written as plain lists:
-- **Add a project:** copy an existing `{ ... }` block in `projects`, change the text, give it its own `id` and `slug` (the page address, lowercase words joined by hyphens), and set `status` to `"current"` or `"completed"`. `sectors` controls which filter buttons show it. Optional fields: `contract` (a consulting contract value, shown on the project page as "Contract value" and kept out of the research funding totals) and `image` (a crop of a real study figure used as the cover instead of the illustration, labelled "Study figure"). The six cards shown before "Show all" are set by `PROJECT_FIRST` in `assets/js/main.js` and `ORDER_FIRST` in `tools/build_pages.py`; keep the two lists the same.
-- **After any project change, rebuild the pages:** open a terminal in this folder and run `python tools/build_pages.py`. It rewrites `projects/`, `sitemap.xml`, `404.html` and the project links in the footer of `index.html`. Papers, grants and demo links shown on a project page are paired in the lists at the top of that script.
+- **Add a project:** copy an existing `{ ... }` block in `projects`, change the text, give it its own `id` and `slug` (the page address, lowercase words joined by hyphens), and set `status` to `"current"` or `"completed"`. `sectors` controls which filter buttons show it. Optional field: `image` (a crop of a real study figure used as the cover instead of the illustration, labelled "Study figure"). The six cards shown before "Show all" are set by `PROJECT_FIRST` in `assets/js/main.js` and `ORDER_FIRST` in `tools/build_pages.py`; keep the two lists the same.
+- **After any project change, rebuild the pages:** open a terminal in this folder and run `python tools/build_pages.py`. It rewrites `projects/`, `data/`, `sitemap.xml`, `404.html` and the project links in the footer of `index.html`. It first checks that every data catalogue link still answers; if one fails it stops and names it (fix the link in `tools/open_data.py`, or run with `--no-link-check`). Papers, grants and demo links shown on a project page are paired in the lists at the top of that script.
 - **Add a paper:** add a line to `publications`. Wrap species names in underscores to italicise them: `_Pinus contorta_`.
 - **Grants and timeline:** the same pattern.
 
@@ -98,7 +101,7 @@ Keep the commas between blocks. If the page goes blank after an edit, a comma or
   - Forests: a satellite time-series classifier (k-nearest neighbours with dynamic time warping) that tells bark beetle, wildfire and harvest apart. You can change k and the image quality and see the mistakes.
   - Watersheds: canopy change since 1986 with a year slider, play button, sub-basin bars and a ranked field watch list.
   - Agriculture: a spray-decision calculator (economic injury level), a field-report app feeding a hexagon risk map, and a degree-day pest timing forecast.
-- 12 projects (5 current, 7 completed) with filters. Each has its own page: the challenge, the work as numbered steps, outcomes, tools, key facts, contract value or research funding, published papers with DOI links and copy-citation buttons, a link to the matching demo, related projects and next/previous links. Each page has its own title, description, canonical address and structured data for search engines.
+- 12 projects (5 current, 7 completed) with filters. Each has its own page: the challenge, the work as numbered steps, outcomes, tools, key facts, research funding, published papers with DOI links and copy-citation buttons, a link to the matching demo, related projects and next/previous links. Each page has its own title, description, canonical address and structured data for search engines.
 - An interactive species distribution model, all 22 publications (searchable), a funding chart with a table view, and four figures from published open-access papers with plain-language captions.
 - Funders, partners and employers named with one line each on the work, without logos.
 - About, career timeline, ways to work together, a free-call strip and a contact form that opens a pre-filled email, with copy buttons for visitors who have no email app. No data is stored.
@@ -108,7 +111,9 @@ The demos state that they are illustrations on synthetic data, not outputs of an
 
 ## Photos, video, satellite images and figures
 
-- **Satellite images** are real Copernicus Sentinel-2 data, processed by `tools/sentinel_hero.py` (it reproduces the files exactly). The credit "Contains modified Copernicus Sentinel data 2023" must stay on the page.
+- **Satellite images** are real Copernicus Sentinel-2 data. The hero is processed by `tools/sentinel_hero.py` and the sector cards by `tools/sector_cards.py` (Elephant Hill burn 2018 in shortwave infrared, Sooke Lake Reservoir 2024, Alberta canola 2024). Both scripts reproduce the files exactly. The Copernicus credits in the hero caption and the footer must stay on the page.
+- **Open data catalogue** (`/data/`): 29 free public datasets for forests, watersheds, agriculture, climate and imagery. Titles, publishers and licences come from the Open Government Portal and BC Data Catalogue; every link goes to the official source and nothing is hosted here. To add one, copy an entry in `tools/open_data.py`, keep the official title and licence, and rebuild.
+- **Project money:** consulting contract values are deliberately not shown. Competitive research grants are shown (they are public).
 - **Figures from published studies** (`assets/media/figs/`) come only from papers published under CC BY 4.0, each credited in its caption with the DOI and licence. Papers under NC or ND licences, or behind a paywall, cannot be used on a business site. Do not add government logos (the Government of Canada signature cannot be used to suggest endorsement), and name individual collaborators only with their permission (Tyler Wist, Allan Carroll and Debra Wertman are approved).
 - **Figures from current projects** (also in `assets/media/figs/`) are Vivek's own unpublished figures, used with his approval. Each is labelled work in progress or preliminary, and IRIS figures carry the project's "not an official Government of Canada product" line. Do not use AI-generated images from the project folders. The watershed figure was redrawn from the stand's Landsat record and has a stacked version for phones (`-tall.jpg`). Project-page figures are listed in `FIGURES` in `tools/build_pages.py`.
 
