@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FutureSkill Lab | Forestry, watershed &amp; agriculture analytics | Dr. Vivek Srivastava</title>
-  <meta name="claude:search" content="A consulting company website for a forestry, watershed and agriculture geospatial analytics practice. Visitors pick a sector and try working demos: a satellite time-series classifier that tells bark beetle, wildfire and harvest apart; a watershed canopy-change explorer with a field watch list; and farm tools (a spray-decision calculator, a field-report app feeding a hexagon risk map, a degree-day pest timing forecast). Also project pop-ups, a climate range-shift model and a publication search. Light, print-like design on warm paper with a topographic contour-map hero; a portfolio or company homepage.">
+  <meta name="claude:search" content="A consulting company website for a forestry, watershed and agriculture geospatial analytics practice. Visitors pick a sector and try working demos: a satellite time-series classifier that tells bark beetle, wildfire and harvest apart; a watershed canopy-change explorer with a field watch list; and farm tools (a spray-decision calculator, a field-report app feeding a hexagon risk map, a degree-day pest timing forecast). Also project pop-ups, a climate range-shift model and a publication search. Light, print-like design on warm paper with a topographic contour-map hero, drone video and landscape photography; a portfolio or company homepage.">
   <meta name="description" content="FutureSkill Lab turns forest, watershed, crop, climate and satellite data into decisions: pest and disturbance risk models, forest health and watershed monitoring, farm decision tools, wildfire, forest carbon and LiDAR mapping, drone and precision-ag analysis, GIS data hubs and remote sensing. Led by Dr. Vivek Srivastava, PhD, British Columbia.">
   <meta name="author" content="Dr. Vivek Srivastava">
   <meta name="theme-color" content="#f6f4ee">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -90,22 +90,28 @@
         <p class="hero-proof reveal">Featured in <i>BC Forest Professional</i> · Presented at the Esri User Conference, San Diego (2024)</p>
         <ul class="hero-sectors reveal" aria-label="Sectors I work in">
           <li><a href="#forests" data-sector-link="forests">
+            <img class="hs-img" src="assets/media/card-forests.jpg" alt="" width="640" height="400">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z"/><path d="M12 20v2"/></svg>
             <b>Forests</b><span>Pest outbreak warning, wildfire, carbon and LiDAR inventory mapping</span></a></li>
           <li><a href="#watersheds" data-sector-link="watersheds">
+            <img class="hs-img" src="assets/media/card-watersheds.jpg" alt="" width="640" height="400">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
             <b>Watersheds</b><span>Canopy and urban tree monitoring, habitat and invasive plant mapping</span></a></li>
           <li><a href="#agriculture" data-sector-link="agriculture">
+            <img class="hs-img" src="assets/media/card-agriculture.jpg" alt="" width="640" height="400">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2 0-3.5-1.5-3.5-4C10.5 5 12 6.5 12 9zM12 9c2 0 3.5-1.5 3.5-4-2 0-3.5 1.5-3.5 4z"/></svg>
             <b>Agriculture</b><span>Crop pest risk, drone and satellite crop health, spray decision tools</span></a></li>
         </ul>
+        <figure class="hero-media reveal">
+          <div class="vid-wrap">
+            <video class="auto-video" muted loop playsinline preload="metadata" poster="assets/media/forest-flyover.jpg" aria-label="Drone footage rising over a mixed conifer forest in autumn" width="1280" height="720">
+              <source src="assets/media/forest-flyover.mp4" type="video/mp4">
+            </video>
+            <button class="vid-toggle" type="button" aria-label="Pause video" hidden><span aria-hidden="true">❚❚</span></button>
+          </div>
+          <figcaption>Drone footage over a conifer forest, Oregon. Video: US Bureau of Land Management, public domain.</figcaption>
+        </figure>
       </div>
-      <aside class="legend-card reveal" aria-hidden="true">
-        <span class="mono">Illustrative · risk surface</span>
-        <div class="legend-ramp"></div>
-        <div class="legend-ends"><span>low</span><span>high</span></div>
-        <span class="mono small legend-hint">Move your cursor to add a hotspot</span>
-      </aside>
     </section>
 
     <!-- =================================================== IMPACT -->
@@ -204,6 +210,10 @@
 
         <!-- ================================ FORESTS -->
         <div class="sector-panel" role="tabpanel" id="forests" aria-labelledby="sec-forests">
+          <figure class="sector-banner">
+            <img src="assets/media/banner-forests-1600.jpg" srcset="assets/media/banner-forests-900.jpg 900w, assets/media/banner-forests-1600.jpg 1600w" sizes="(max-width: 1248px) calc(100vw - 36px), 1200px" width="1600" height="600" loading="lazy" alt="A mountain lake edged by pine forest with many red-needled trees">
+            <figcaption>Red-needled pine along Honeymoon Lake, Jasper National Park. Photo: <a href="https://commons.wikimedia.org/wiki/File:Honeymoon_Lake_-_Flickr_-_Bernd_Thaller.jpg" target="_blank" rel="noopener">Bernd Thaller</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption>
+          </figure>
           <ul class="who" aria-label="Who I build for in forestry">
             <li>Provincial &amp; federal forest agencies</li>
             <li>Forest licensees &amp; timber sales</li>
@@ -313,6 +323,15 @@
 
         <!-- ================================ WATERSHEDS -->
         <div class="sector-panel" role="tabpanel" id="watersheds" aria-labelledby="sec-watersheds" hidden>
+          <figure class="sector-banner">
+            <div class="vid-wrap">
+              <video class="auto-video" muted loop playsinline preload="none" poster="assets/media/river-flyover.jpg" aria-label="Drone footage moving along a rocky river through forest" width="1280" height="720">
+                <source src="assets/media/river-flyover.mp4" type="video/mp4">
+              </video>
+              <button class="vid-toggle" type="button" aria-label="Pause video" hidden><span aria-hidden="true">❚❚</span></button>
+            </div>
+            <figcaption>Drone footage of a forested river, Molalla River, Oregon. Video: US Bureau of Land Management, public domain.</figcaption>
+          </figure>
           <ul class="who" aria-label="Who I build for in watersheds">
             <li>Water utilities &amp; regional districts</li>
             <li>Municipalities</li>
@@ -411,6 +430,10 @@
 
         <!-- ================================ AGRICULTURE -->
         <div class="sector-panel" role="tabpanel" id="agriculture" aria-labelledby="sec-agriculture" hidden>
+          <figure class="sector-banner">
+            <img src="assets/media/banner-agriculture-1600.jpg" srcset="assets/media/banner-agriculture-900.jpg 900w, assets/media/banner-agriculture-1600.jpg 1600w" sizes="(max-width: 1248px) calc(100vw - 36px), 1200px" width="1600" height="600" loading="lazy" alt="A flowering canola field under a cloudy evening sky">
+            <figcaption>Canola under a prairie sky. Photo: <a href="https://commons.wikimedia.org/wiki/File:Canola_Sky_(29620758675).jpg" target="_blank" rel="noopener">Cory Denton</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption>
+          </figure>
         <ul class="who" aria-label="Who I build for in agriculture">
           <li>Commodity commissions &amp; grower groups</li>
           <li>Growers &amp; farm managers</li>
@@ -882,6 +905,17 @@
       <p>Spatial intelligence for forests, watersheds and agriculture.</p>
       <p class="small">© <span id="year">2026</span> FutureSkill Lab Ltd. · British Columbia, Canada</p>
     </div>
+    <details class="container credits">
+      <summary>Photo and video credits</summary>
+      <p>Landscape photos and video are illustrative and are not from FutureSkill Lab projects.</p>
+      <ul>
+        <li>Forest drone footage (top of page) and river drone footage (Watersheds): Molalla River, Oregon, by Greg Shine, <a href="https://commons.wikimedia.org/wiki/File:Molalla_River_in_autumn_(44505440464).webm" target="_blank" rel="noopener">US Bureau of Land Management</a>, public domain.</li>
+        <li>Forest attacked by mountain pine beetle (Forests card): <a href="https://commons.wikimedia.org/wiki/File:Mountain_Pine_Beetle_attacked_forest_(28371273132).jpg" target="_blank" rel="noopener">UBC Micrometeorology</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</li>
+        <li>Honeymoon Lake, Jasper National Park (Forests tools): <a href="https://commons.wikimedia.org/wiki/File:Honeymoon_Lake_-_Flickr_-_Bernd_Thaller.jpg" target="_blank" rel="noopener">Bernd Thaller</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</li>
+        <li>Canola field under a storm sky (Agriculture card): <a href="https://commons.wikimedia.org/wiki/File:Canola_field.jpg" target="_blank" rel="noopener">Nas2</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, cropped.</li>
+        <li>Canola under a prairie sky (Agriculture tools): <a href="https://commons.wikimedia.org/wiki/File:Canola_Sky_(29620758675).jpg" target="_blank" rel="noopener">Cory Denton</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</li>
+      </ul>
+    </details>
   </footer>
 
   <!-- Project detail dialog -->
@@ -896,9 +930,9 @@
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" id="toTopRing" cx="24" cy="24" r="21"/><path d="M24 31V17M18 23l6-6 6 6"/></svg>
   </a>
 
-  <script src="assets/js/data.js?v=5"></script>
-  <script src="assets/js/main.js?v=5"></script>
-  <script src="assets/js/agri.js?v=5"></script>
-  <script src="assets/js/tools.js?v=5"></script>
+  <script src="assets/js/data.js?v=6"></script>
+  <script src="assets/js/main.js?v=6"></script>
+  <script src="assets/js/agri.js?v=6"></script>
+  <script src="assets/js/tools.js?v=6"></script>
 </body>
 </html>

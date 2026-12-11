@@ -956,6 +956,41 @@
 
   /* ------------------------------------------------------- finishing touches */
 
+  // Muted background videos: play only while on screen, never for visitors who ask
+  // for reduced motion or data saving (they see the poster and can press play),
+  // and always with a pause button (WCAG 2.2.2).
+  (function videos() {
+    var vids = $$("video.auto-video");
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    vids.forEach(function (v) {
+      var btn = v.parentNode.querySelector(".vid-toggle");
+      var held = reduceMotion || saveData;
+      function setBtn() {
+        if (!btn) return;
+        btn.setAttribute("aria-label", v.paused ? "Play video" : "Pause video");
+        btn.firstChild.textContent = v.paused ? "▶" : "❚❚";
+      }
+      function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () { setBtn(); }); }
+      if (btn) {
+        btn.hidden = false;
+        btn.addEventListener("click", function () {
+          if (v.paused) { held = false; tryPlay(); } else { held = true; v.pause(); }
+        });
+      }
+      v.addEventListener("play", setBtn);
+      v.addEventListener("pause", setBtn);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting && !held) tryPlay();
+            else if (!en.isIntersecting && !v.paused) v.pause();
+          });
+        }, { threshold: 0.25 }).observe(v);
+      } else if (!held) { tryPlay(); }
+      setBtn();
+    });
+  })();
+
   // Back-to-top button with a scroll-progress ring
   var toTop = $("#toTop"), ring = $("#toTopRing");
   if (toTop && ring) {

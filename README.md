@@ -19,7 +19,8 @@ website/
 │   ├── js/main.js          site interactions (hero map, climate model, filters, pop-ups, funding chart)
 │   ├── js/agri.js          farm tools: spray calculator, field-report hex map, degree-day forecast
 │   ├── js/tools.js         sector tabs, forest disturbance classifier, watershed canopy explorer
-│   └── img/                logo.svg, favicon.svg, logo-mark.png (square), og-image.png (link preview), vivek.jpg (About photo)
+│   ├── img/                logo.svg, favicon.svg, logo-mark.png (square), og-image.png (link preview), vivek.jpg (About photo)
+│   └── media/              hero and watershed drone videos (MP4 + poster), sector photos; credits are in the page footer
 └── README.md
 ```
 
@@ -94,3 +95,9 @@ Keep the commas between blocks. If the page goes blank after an edit, a comma or
 - Accessibility: keyboard navigation (including the maps), screen-reader labels, reduced-motion support and a mobile layout. Tested in headless Edge at 1440 px and 390 px with no console errors.
 
 The demos state that they are illustrations on synthetic data, not outputs of any funded project, and that funders are named for transparency only.
+
+## Photos and video
+
+- Every photo and video is either public domain or Creative Commons and is credited in the footer ("Photo and video credits"). CC BY images also carry a credit in their caption.
+- They are illustrative landscapes, not project photos. To use your own field photos, put them in `assets/media/` and swap the file names in `index.html`; then remove that image's line from the credits.
+- Videos only play while on screen, stay paused for visitors who turn on reduced motion or data saving, and always have a pause button.
