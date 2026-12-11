@@ -122,7 +122,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ----------------------------------------------------------------- impact */
 .impact { border-block: 1px solid var(--line); background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
-.impact-grid { display: grid; grid-template-columns: repeat(6, 1fr); }
+.impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .stat { padding: 34px 20px; border-left: 1px solid var(--line); }
 .stat:first-child { border-left: 0; padding-left: 0; }
 .stat b { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 1.4rem + 1.6vw, 2.8rem); color: var(--text); line-height: 1.05; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
@@ -679,7 +679,9 @@ body::after { /* fine film grain over everything */
 @media (prefers-reduced-motion: reduce) { .sector-panel { animation: none; } }
 
 /* ---------------------------------------------------------- engagements */
-.engage { padding-top: 40px; }
+.engage { background: linear-gradient(180deg, #11291f 0%, #0d211b 100%); border-block: 1px solid rgba(110, 231, 168, .18); }
+.engage .eng { background: rgba(7, 17, 15, .55); }
+.engage .eng.featured { background: linear-gradient(170deg, rgba(110, 231, 168, .14), rgba(7, 17, 15, .55) 55%); }
 .engage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .call-strip { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding: 22px 26px; border-radius: 18px; border: 1px solid rgba(110, 231, 168, .4); background: linear-gradient(100deg, rgba(110, 231, 168, .12), var(--surface) 60%); }
 .call-strip > div { flex: 1 1 380px; }
@@ -736,9 +738,9 @@ body::after { /* fine film grain over everything */
 
 /* ------------------------------------------------------------- responsive */
 @media (max-width: 1100px) {
-  .impact-grid { grid-template-columns: repeat(3, 1fr); }
-  .stat:nth-child(4) { border-left: 0; padding-left: 0; }
-  .stat:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .impact-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
   .projects-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
   .press ul { grid-template-columns: repeat(2, 1fr); }
   .research-grid { grid-template-columns: 1fr; }
@@ -801,3 +803,32 @@ body::after { /* fine film grain over everything */
   body { background: #fff; color: #000; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ------------------------------------------------- hero proof, show more, covers */
+.hero-proof { margin: -14px 0 30px; font-size: .9rem; color: var(--muted); }
+.hero-proof i { color: var(--text); }
+@media (hover: none) { .legend-hint { display: none; } }
+.show-more { display: block; margin: 22px auto 0; font: 600 .92rem/1 var(--font-body); color: var(--accent); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: 12px 22px; cursor: pointer; transition: border-color .2s ease, background .2s ease; }
+.show-more:hover, .show-more:focus-visible { border-color: var(--accent); background: rgba(110, 231, 168, .06); }
+.show-more[hidden] { display: none; }
+.pcover { display: block; position: relative; margin: -24px -24px 6px; height: 124px; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(120% 140% at 20% 0%, #12302a 0%, #0a1815 70%); }
+.pcover svg, .pcover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pcover-tag { position: absolute; right: 10px; bottom: 8px; font: 500 .72rem/1 var(--font-mono); color: var(--muted); background: rgba(7, 17, 15, .75); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 8px; }
+.project:hover .pcover svg { transform: scale(1.03); }
+.pcover svg { transition: transform .6s ease; }
+
+/* ---------------------------------------------------------------- readability
+   Nothing under 13px except small chips and badges (12px); capitals only for
+   section labels, badges and the modal headings. */
+.legend-card, .legend-card .small, .filter-count, .years, .project .sectors span, .modal .meta dt, .tools span,
+.lab-axis, .lab-flag, .seg legend, .slider-ticks, .lab-stats .mono, .lab-stats small, .lab-legend, .bar-sub,
+.table-view th, .pub-year, .press h3, .tl-years, .service-strip h3, .contact-list .mono, .form .mono.small,
+.num small, .gauge-mark b, .calc-stats span, .calc-stats small, .hex-legend, .lg-count, .hero-sectors span,
+.tool-head .mono, .ctl-l, .acc span, .fig-key, .kicker, .modal h3 { font-size: .8125rem; }
+.badge, .pill, .pub-tag, .eng-tag, .copy-btn, .vote { font-size: .75rem; }
+.lab-stats .mono, .contact-list .mono, .table-view th, .ctl-l, .seg legend, .modal .meta dt, .press h3,
+.service-strip h3, .watch h4 { text-transform: none; letter-spacing: .02em; }
+@media (max-width: 640px) { .lab-flag { font-size: .75rem; } .pcover { height: 96px; } }
+.tl[hidden] { display: none; }
+/* Calculator: labels wrap to different lengths, so keep every input on one baseline */
+.calc-inputs .num { grid-template-rows: 1fr auto; }

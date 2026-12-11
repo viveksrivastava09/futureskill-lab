@@ -49,15 +49,15 @@ window.SITE = {
     },
     {
       id: "sof",
-      title: "State of the Forest reporting platform",
+      title: "Provincial forest reporting platform",
       status: "current",
       years: "2026-2027",
       sectors: ["forests"],
       role: "Consultant, FutureSkill Lab · data architecture, analytics and portal prototype",
-      with: "BC Ministry of Forests, Office of the Chief Forester",
-      summary: "Data architecture, feasibility analysis and an interactive portal prototype for British Columbia's provincial State of the Forest reporting.",
+      with: "A provincial government client (name withheld)",
+      summary: "Data architecture, feasibility analysis and an interactive portal prototype for a province-wide forest reporting platform.",
       metric: { value: "5-step", label: "target architecture" },
-      challenge: "B.C. reports on its forests using inventory, LiDAR, wildfire, old-growth and economic data held by different teams in different systems. The province needs a platform that brings these together, publishes them openly and keeps them current.",
+      challenge: "The province reports on its forests using inventory, LiDAR, wildfire, old-growth and economic data held by different teams in different systems. The province needs a platform that brings these together, publishes them openly and keeps them current.",
       did: [
         "A feasibility study and options analysis for the platform's hosting and data architecture.",
         "A plain five-step target architecture (sources, prepare, review, publish, use), agreed with provincial data and IT partners.",
@@ -66,19 +66,19 @@ window.SITE = {
         "An interactive, question-led portal prototype. Every figure in it is re-checked by independent scripts."
       ],
       outcome: [
-        "A roadmap the Ministry can act on: what to build, where it runs and who owns each step.",
+        "A roadmap the client can act on: what to build, where it runs and who owns each step.",
         "Decision documents and briefings for executives, written in plain language."
       ],
       tools: ["Python", "GDAL", "ArcGIS Pro", "ArcGIS Online", "ArcGIS Hub", "Data architecture", "Web development"]
     },
     {
       id: "watershed",
-      title: "Forest health data hub: Victoria watershed",
+      title: "Forest health data hub for a drinking-water watershed",
       status: "current",
       years: "2026-2027",
       sectors: ["watersheds", "forests"],
       role: "Lead developer · forest health portal and satellite monitoring",
-      with: "Victoria watershed managers, with UBC's Forest Insect Disturbance Ecology Lab",
+      with: "A regional water utility in British Columbia (name withheld), with UBC's Forest Insect Disturbance Ecology Lab",
       summary: "A forest health portal for drinking-water watersheds, bringing two decades of monitoring records together with satellite change detection.",
       metric: { value: "Since 1986", label: "satellite canopy-change record" },
       challenge: "The forests that protect a regional drinking-water supply face insect outbreaks, drought and disease. Two decades of monitoring data sat in separate files and formats, out of easy reach of the people managing the watershed.",

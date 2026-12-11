@@ -296,11 +296,143 @@
   var countEl = $("#projectCount");
   var currentFilter = "all";
 
+  /* Cover art: a small illustration per project, drawn in the site's palette.
+     These are illustrations, not project outputs, and say so. A project with
+     an `image` field in data.js shows that picture instead. */
+  var C = { mint: "#6ee7a8", sky: "#5cc8ff", amber: "#f5b942", line: "rgba(214,240,228,.14)", dim: "rgba(214,240,228,.07)" };
+  function rng(seedStr) {
+    var s = 0;
+    for (var i = 0; i < seedStr.length; i++) s = (s * 31 + seedStr.charCodeAt(i)) >>> 0;
+    return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function blob(cx, cy, r, wob, R, pts) {
+    pts = pts || 9;
+    var p = [];
+    for (var i = 0; i < pts; i++) { var a = i / pts * Math.PI * 2, rr = r * (1 - wob / 2 + wob * R()); p.push([cx + Math.cos(a) * rr * 1.6, cy + Math.sin(a) * rr]); }
+    var d = "";
+    for (var j = 0; j < pts; j++) {
+      var a0 = p[j], a1 = p[(j + 1) % pts], m = [(a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2];
+      d += (j ? " Q" : "M" + f1((p[pts - 1][0] + a0[0]) / 2) + " " + f1((p[pts - 1][1] + a0[1]) / 2) + " Q") + f1(a0[0]) + " " + f1(a0[1]) + " " + f1(m[0]) + " " + f1(m[1]);
+    }
+    return d + "Z";
+  }
+  function contours(R, n) {
+    var s = "";
+    for (var i = 0; i < n; i++) {
+      var y = 20 + i * (100 / n) + R() * 10, d = "M-10 " + f1(y);
+      for (var x = 0; x <= 340; x += 40) d += " Q" + f1(x + 20) + " " + f1(y + (R() - .5) * 26) + " " + f1(x + 40) + " " + f1(y + (R() - .5) * 10);
+      s += '<path d="' + d + '" fill="none" stroke="' + C.dim + '" stroke-width="1"/>';
+    }
+    return s;
+  }
+  var art = {
+    iris: function (R) { // hexagon risk map
+      var s = "", r = 11, w = r * Math.sqrt(3);
+      for (var row = 0; row < 8; row++) for (var col = 0; col < 18; col++) {
+        var x = 18 + col * w + (row % 2 ? w / 2 : 0), y = 10 + row * r * 1.5;
+        var v = Math.max(0, Math.min(1, (x / 320) * .9 + (R() - .5) * .7));
+        var hex = "";
+        for (var k = 0; k < 6; k++) { var a = Math.PI / 180 * (60 * k - 30); hex += (k ? "L" : "M") + f1(x + r * .92 * Math.cos(a)) + " " + f1(y + r * .92 * Math.sin(a)); }
+        s += '<path d="' + hex + 'Z" fill="' + (v > .66 ? C.amber : C.mint) + '" fill-opacity="' + f1(.12 + v * .55) + '"/>';
+      }
+      return s;
+    },
+    sof: function (R) { // five-step data architecture
+      var s = contours(R, 4), x0 = 22, bw = 46, gap = 14;
+      for (var i = 0; i < 5; i++) {
+        var x = x0 + i * (bw + gap);
+        s += '<rect x="' + x + '" y="44" width="' + bw + '" height="40" rx="8" fill="rgba(110,231,168,' + (.08 + i * .05) + ')" stroke="' + (i === 4 ? C.amber : C.mint) + '" stroke-opacity=".7"/>';
+        s += '<path d="M' + (x + 10) + ' 58h' + (bw - 20) + 'M' + (x + 10) + ' 66h' + (bw - 26) + 'M' + (x + 10) + ' 74h' + (bw - 32) + '" stroke="' + C.line + '" stroke-width="3" stroke-linecap="round"/>';
+        if (i < 4) s += '<path d="M' + (x + bw + 3) + ' 64h' + (gap - 6) + '" stroke="' + C.mint + '" stroke-width="1.5" marker-end="url(#ah)"/>';
+      }
+      return '<defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6z" fill="' + C.mint + '"/></marker></defs>' + s;
+    },
+    watershed: function (R) { // canopy change grid with a river and reservoir
+      var s = "";
+      for (var y = 0; y < 128; y += 12) for (var x = 0; x < 320; x += 12) {
+        var loss = R() < .1;
+        s += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="10" height="10" rx="2" fill="' + (loss ? C.amber : C.mint) + '" fill-opacity="' + f1(loss ? .55 : .1 + R() * .3) + '"/>';
+      }
+      s += '<path d="M-5 96 Q60 70 110 80 T210 58 T330 40" fill="none" stroke="' + C.sky + '" stroke-width="4" stroke-linecap="round" stroke-opacity=".85"/>';
+      s += '<ellipse cx="236" cy="56" rx="26" ry="11" fill="' + C.sky + '" fill-opacity=".55"/>';
+      return s;
+    },
+    holobiont: function (R) { // beetle range and fungal range overlapping
+      return contours(R, 5) +
+        '<path d="' + blob(130, 64, 34, .5, R) + '" fill="' + C.mint + '" fill-opacity=".22" stroke="' + C.mint + '" stroke-opacity=".8"/>' +
+        '<path d="' + blob(190, 62, 30, .5, R) + '" fill="' + C.sky + '" fill-opacity=".2" stroke="' + C.sky + '" stroke-opacity=".8"/>';
+    },
+    bbhub: function (R) { // a portal: map panel and dashboard
+      var s = '<rect x="16" y="12" width="288" height="104" rx="8" fill="rgba(7,17,15,.6)" stroke="' + C.line + '"/>' +
+        '<path d="M16 26h288" stroke="' + C.line + '"/><circle cx="26" cy="19" r="2.5" fill="' + C.line + '"/><circle cx="35" cy="19" r="2.5" fill="' + C.line + '"/>' +
+        '<rect x="24" y="34" width="176" height="74" rx="5" fill="rgba(110,231,168,.06)"/>';
+      for (var i = 0; i < 6; i++) s += '<path d="' + blob(40 + R() * 140, 48 + R() * 46, 5 + R() * 9, .6, R, 7) + '" fill="' + C.amber + '" fill-opacity="' + f1(.3 + R() * .45) + '"/>';
+      for (var b = 0; b < 4; b++) { var bw = 28 + R() * 62; s += '<rect x="210" y="' + (38 + b * 17) + '" width="' + f1(bw) + '" height="9" rx="3" fill="' + C.mint + '" fill-opacity=".6"/>'; }
+      return s;
+    },
+    forecast: function (R) { // satellite time series with a drop
+      var s = '<path d="M20 108h290" stroke="' + C.line + '"/><path d="M178 16v92" stroke="' + C.amber + '" stroke-dasharray="4 4"/>';
+      for (var k = 0; k < 5; k++) {
+        var d = "", base = 40 + k * 3;
+        for (var x = 20; x <= 310; x += 10) { var y = x < 178 ? base + (R() - .5) * 8 : base + 42 - Math.min(30, (x - 178) * .18) + (R() - .5) * 8; d += (x === 20 ? "M" : "L") + x + " " + f1(y); }
+        s += '<path d="' + d + '" fill="none" stroke="' + (k === 0 ? "#fff" : C.sky) + '" stroke-opacity="' + (k === 0 ? .9 : .45) + '" stroke-width="' + (k === 0 ? 2 : 1.2) + '"/>';
+      }
+      return s;
+    },
+    cost: function (R) { // bar chart of pest costs
+      var s = '<path d="M20 110h290" stroke="' + C.line + '"/>', n = 11;
+      for (var i = 0; i < n; i++) {
+        var hgt = 16 + (n - i) * 7 + R() * 10, x = 26 + i * 26;
+        s += '<rect x="' + x + '" y="' + f1(110 - hgt) + '" width="17" height="' + f1(hgt) + '" rx="3" fill="' + (i < 2 ? C.amber : C.mint) + '" fill-opacity="' + (i < 2 ? .85 : .45) + '"/>';
+      }
+      return s;
+    },
+    cropsdm: function (R) { // range expanding across a region
+      var s = contours(R, 4);
+      for (var k = 4; k >= 1; k--) s += '<path d="' + blob(90, 70, 10 + k * 13, .25, R) + '" fill="none" stroke="' + (k === 4 ? C.amber : C.mint) + '" stroke-opacity="' + f1(.25 + (4 - k) * .2) + '" stroke-dasharray="' + (k === 4 ? "5 4" : "0") + '"/>';
+      for (var i = 0; i < 26; i++) s += '<circle cx="' + f1(40 + R() * 150) + '" cy="' + f1(30 + R() * 80) + '" r="2" fill="#fff" fill-opacity=".7"/>';
+      return s;
+    },
+    dodm: function (R) { // outbreak footprints shifting year by year
+      var s = contours(R, 4);
+      for (var y = 0; y < 6; y++) s += '<path d="' + blob(70 + y * 36, 66 + (R() - .5) * 20, 14 + R() * 8, .55, R) + '" fill="' + C.amber + '" fill-opacity="' + f1(.1 + y * .12) + '" stroke="' + C.amber + '" stroke-opacity="' + f1(.2 + y * .13) + '"/>';
+      return s;
+    },
+    oldgrowth: function (R) { // a mesh of reconciled polygons
+      var pts = [], cols = 12, rows = 6, s = "";
+      for (var r = 0; r <= rows; r++) for (var c = 0; c <= cols; c++) pts.push([c * 28 - 8 + (R() - .5) * 16, r * 22 - 2 + (R() - .5) * 12]);
+      for (var r2 = 0; r2 < rows; r2++) for (var c2 = 0; c2 < cols; c2++) {
+        var a = pts[r2 * (cols + 1) + c2], b = pts[r2 * (cols + 1) + c2 + 1], d = pts[(r2 + 1) * (cols + 1) + c2 + 1], e = pts[(r2 + 1) * (cols + 1) + c2];
+        var on = R() < .28;
+        s += '<path d="M' + f1(a[0]) + " " + f1(a[1]) + "L" + f1(b[0]) + " " + f1(b[1]) + "L" + f1(d[0]) + " " + f1(d[1]) + "L" + f1(e[0]) + " " + f1(e[1]) + 'Z" fill="' + (on ? C.mint : "none") + '" fill-opacity="' + (on ? f1(.2 + R() * .35) : 0) + '" stroke="' + C.line + '"/>';
+      }
+      return s;
+    },
+    biosafe: function (R) { // a globe with invasion risk points
+      var s = '<ellipse cx="160" cy="64" rx="120" ry="52" fill="rgba(92,200,255,.05)" stroke="' + C.line + '"/>';
+      for (var i = 1; i < 4; i++) s += '<ellipse cx="160" cy="64" rx="' + (120 - i * 30) + '" ry="52" fill="none" stroke="' + C.line + '"/>';
+      for (var j = -2; j <= 2; j++) s += '<path d="M' + f1(160 - 120 * Math.sqrt(1 - Math.pow(j * 20 / 52, 2))) + " " + (64 + j * 20) + "H" + f1(160 + 120 * Math.sqrt(1 - Math.pow(j * 20 / 52, 2))) + '" stroke="' + C.line + '"/>';
+      for (var k = 0; k < 30; k++) {
+        var a = R() * Math.PI * 2, rr = Math.sqrt(R()) * .9;
+        s += '<circle cx="' + f1(160 + Math.cos(a) * 120 * rr) + '" cy="' + f1(64 + Math.sin(a) * 52 * rr) + '" r="' + f1(1.5 + R() * 2.5) + '" fill="' + (R() < .3 ? C.amber : C.mint) + '" fill-opacity=".8"/>';
+      }
+      return s;
+    }
+  };
+  function cover(p) {
+    if (p.image) return '<span class="pcover"><img src="' + esc(p.image) + '" alt="" loading="lazy"></span>';
+    var draw = art[p.id];
+    if (!draw) return "";
+    return '<span class="pcover" aria-hidden="true"><svg viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">' + draw(rng(p.id)) + '</svg><span class="pcover-tag">Illustration</span></span>';
+  }
+
   function projectCard(p) {
     var badge = p.status === "current"
       ? '<span class="badge current"><span class="live-dot"></span>Current</span>'
       : '<span class="badge completed">Completed</span>';
     return '<button type="button" class="project reveal" data-id="' + esc(p.id) + '" data-status="' + esc(p.status) + '" data-sectors="' + esc(p.sectors.join(" ")) + '" aria-haspopup="dialog">' +
+      cover(p) +
       '<span class="project-top">' + badge + '<span class="years">' + esc(p.years) + '</span></span>' +
       '<span class="ptitle">' + esc(p.title) + '</span>' +
       '<span class="summary">' + esc(p.summary) + '</span>' +
@@ -309,10 +441,16 @@
       '<span class="more">Read the story <span aria-hidden="true">→</span></span>' +
       '</button>';
   }
+  // Strongest work first: consulting projects, then the best-known results.
+  // Under "All", only the first PROJECT_LIMIT show until "Show all" is pressed.
+  var PROJECT_FIRST = ["sof", "watershed", "iris", "bbhub", "forecast", "cost"];
+  var PROJECT_LIMIT = 6;
+  var expanded = false;
+  var moreBtn = $("#projectsMore");
   if (grid) {
-    // current first, keep data order within each group
-    var ordered = projects.filter(function (p) { return p.status === "current"; })
-      .concat(projects.filter(function (p) { return p.status !== "current"; }));
+    var ordered = PROJECT_FIRST.map(function (id) { return projects.filter(function (p) { return p.id === id; })[0]; })
+      .filter(Boolean)
+      .concat(projects.filter(function (p) { return PROJECT_FIRST.indexOf(p.id) === -1; }));
     grid.innerHTML = ordered.map(projectCard).join("");
   }
   function visibleProjects() {
@@ -320,14 +458,46 @@
   }
   function applyFilter(f, initial) {
     currentFilter = f;
+    var matched = 0;
     $$(".project", grid).forEach(function (el) {
-      var show = f === "all" || el.getAttribute("data-status") === f || el.getAttribute("data-sectors").split(" ").indexOf(f) !== -1;
+      var match = f === "all" || el.getAttribute("data-status") === f || el.getAttribute("data-sectors").split(" ").indexOf(f) !== -1;
+      var show = match && (f !== "all" || expanded || matched < PROJECT_LIMIT);
+      if (match) matched++;
       el.classList.toggle("is-hidden", !show);
       if (show && !initial) { el.style.transitionDelay = "0ms"; el.classList.add("is-in"); }
     });
     var n = visibleProjects().length;
     countEl.textContent = "Showing " + n + " of " + projects.length + " projects";
+    if (moreBtn) {
+      moreBtn.hidden = !(f === "all" && !expanded && projects.length > PROJECT_LIMIT);
+      moreBtn.textContent = "Show all " + projects.length + " projects";
+    }
   }
+  if (moreBtn) moreBtn.addEventListener("click", function () {
+    expanded = true;
+    applyFilter("all");
+    var next = $$(".project", grid)[PROJECT_LIMIT];
+    if (next) next.focus();
+  });
+
+  // Sector service lists: the strongest three show, the rest fold away
+  $$(".agri-services").forEach(function (list) {
+    var cards = $$(".asvc", list);
+    if (cards.length <= 3) return;
+    var extra = cards.slice(3);
+    extra.forEach(function (c) { c.hidden = true; });
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "show-more";
+    b.setAttribute("aria-expanded", "false");
+    b.textContent = "Show all " + cards.length + " services";
+    list.parentNode.insertBefore(b, list.nextSibling);
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") === "true";
+      extra.forEach(function (c) { c.hidden = open; if (!open) c.classList.add("is-in"); });
+      b.setAttribute("aria-expanded", open ? "false" : "true");
+      b.textContent = open ? "Show all " + cards.length + " services" : "Show fewer services";
+    });
+  });
   $$("#projects .chip").forEach(function (chip) {
     chip.addEventListener("click", function () {
       $$("#projects .chip").forEach(function (c) { c.classList.remove("is-on"); c.setAttribute("aria-pressed", "false"); });
@@ -692,6 +862,21 @@
     host.innerHTML = data.map(function (t) {
       return '<li class="tl reveal ' + esc(t.kind) + '"><div class="tl-card"><span class="tl-years">' + esc(t.years) + "</span><h4>" + esc(t.title) + '</h4><div class="tl-org">' + esc(t.org) + "</div><p>" + esc(t.text) + "</p></div></li>";
     }).join("");
+    // The six most recent roles show; earlier ones fold away
+    var SHOW = 6, items = $$(".tl", host), extra = items.slice(SHOW);
+    if (!extra.length) return;
+    extra.forEach(function (li) { li.hidden = true; });
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "show-more";
+    b.setAttribute("aria-expanded", "false");
+    b.textContent = "Show full career path";
+    host.parentNode.insertBefore(b, host.nextSibling);
+    b.addEventListener("click", function () {
+      var open = b.getAttribute("aria-expanded") === "true";
+      extra.forEach(function (li) { li.hidden = open; if (!open) li.classList.add("is-in"); });
+      b.setAttribute("aria-expanded", open ? "false" : "true");
+      b.textContent = open ? "Show full career path" : "Show less";
+    });
   })();
 
   /* --------------------------------------------------------------- contact */
