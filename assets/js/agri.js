@@ -259,13 +259,13 @@
     }
     for (var i = 0; i < 110; i++) { var rep = randomReport(); byId[rep.hex].reports.push(rep); }
 
-    var PEST = ["#f59a62", "#e76624", "#b45417", "#7a3d14", "#4a2a12"];   // one hue, light → dark = low → high (light page)
-    var BEN = ["#9dc8f7", "#519ced", "#257de0", "#1757ac", "#0e3d7e"];
+    var PEST = ["#f3dcae", "#e2ab5c", "#c07a2b", "#8c4f17", "#56300f"];   // one hue, light → dark = low → high (light page)
+    var BEN = ["#d3e2ee", "#98bdd6", "#5d94bb", "#2f6a93", "#1b4364"];
     var ZONES = {
-      integrated: { name: "Integrated management", col: "#338ced", act: "Pests and natural enemies are both high. Check beneficials before any spray." },
-      intensive: { name: "Intensive management", col: "#e76624", act: "Pests are high and natural enemies low. Scout often and treat at threshold." },
-      conservation: { name: "Conservation refuge", col: "#00a888", act: "Natural enemies keep pests low. Protect this habitat." },
-      monitor: { name: "Routine monitoring", col: "#55625d", act: "No strong signal yet. Keep up routine scouting." }
+      integrated: { name: "Integrated management", col: "#d08c2c", act: "Pests and natural enemies are both high. Check beneficials before any spray." },
+      intensive: { name: "Intensive management", col: "#9c3a26", act: "Pests are high and natural enemies low. Scout often and treat at threshold." },
+      conservation: { name: "Conservation refuge", col: "#3a7aa3", act: "Natural enemies keep pests low. Protect this habitat." },
+      monitor: { name: "Routine monitoring", col: "#b4bcb2", act: "No strong signal yet. Keep up routine scouting." }
     };
     var ZORDER = ["integrated", "intensive", "conservation", "monitor"];
     var layer = "pest", selected = null, cursor = null;

@@ -62,13 +62,19 @@
   if ("IntersectionObserver" in window) {
     var secObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting && navMap[en.target.id]) {
+        if (!en.isIntersecting) return;
+        // Back at the top: no section is "current"
+        if (en.target.classList.contains("hero")) {
+          Object.keys(navMap).forEach(function (k) { navMap[k].classList.remove("is-active"); });
+        } else if (navMap[en.target.id]) {
           Object.keys(navMap).forEach(function (k) { navMap[k].classList.remove("is-active"); });
           navMap[en.target.id].classList.add("is-active");
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(navMap).forEach(function (id) { var s = document.getElementById(id); if (s) secObs.observe(s); });
+    var heroSec = $(".hero");
+    if (heroSec) secObs.observe(heroSec);
   }
 
   /* ---------------------------------------------------------------- reveal */

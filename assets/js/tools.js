@@ -119,10 +119,10 @@
     var ROWL = "ABCDEFGHIJ";
     // Three categorical hues (validated, all pairs) + neutral gray for "no disturbance"
     var CLS = {
-      beetle: { name: "Bark beetle", col: "#338ced" },
-      fire: { name: "Wildfire", col: "#e76624" },
-      harvest: { name: "Harvest", col: "#00a888" },
-      stable: { name: "No disturbance", col: "#55625d" }
+      beetle: { name: "Bark beetle", col: "#d08c2c" },
+      fire: { name: "Wildfire", col: "#9c3a26" },
+      harvest: { name: "Harvest", col: "#3a7aa3" },
+      stable: { name: "No disturbance", col: "#c9cec4", line: "#7b857e" }
     };
     var ORDER = ["beetle", "fire", "harvest", "stable"];
     var NOISE = [{ sd: 0.015, cloud: 0 }, { sd: 0.04, cloud: 0.06 }, { sd: 0.07, cloud: 0.16 }];
@@ -238,7 +238,7 @@
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     function fill(cell) {
       if (view === "truth") return CLS[cell.cls].col;
-      if (view === "err") return cell.pred === cell.cls ? "#e4e2db" : "#dc3c3d";
+      if (view === "err") return cell.pred === cell.cls ? "#e4e2db" : "#a8382a";
       return CLS[cell.pred].col;
     }
     function render() {
@@ -259,7 +259,7 @@
       var html;
       if (view === "err") {
         var wrong = cells.filter(function (x) { return x.pred !== x.cls; }).length;
-        html = '<span class="lg-item"><i style="background:#dc3c3d"></i>✕ Mistake <b>' + wrong + '</b></span><span class="lg-item"><i class="lg-dim"></i>Correct <b>' + (cells.length - wrong) + "</b></span>";
+        html = '<span class="lg-item"><i style="background:#a8382a"></i>✕ Mistake <b>' + wrong + '</b></span><span class="lg-item"><i class="lg-dim"></i>Correct <b>' + (cells.length - wrong) + "</b></span>";
       } else {
         var counts = { beetle: 0, fire: 0, harvest: 0, stable: 0 };
         cells.forEach(function (x) { counts[view === "truth" ? x.cls : x.pred]++; });
@@ -320,7 +320,7 @@
         var anc = ox > W2 - P.r - 110 ? "end" : "start";
         s.push('<text class="lbl" x="' + (ox + (anc === "start" ? 6 : -6)).toFixed(1) + '" y="' + (H2 - P.b - 8) + '" text-anchor="' + anc + '">Estimated start ' + (Y0 + selected.predT0) + "</text>");
       }
-      nbs.forEach(function (n) { s.push('<path class="nb" stroke="' + CLS[n.cls].col + '" d="' + path(n.s) + '"/>'); });
+      nbs.forEach(function (n) { s.push('<path class="nb" stroke="' + (CLS[n.cls].line || CLS[n.cls].col) + '" d="' + path(n.s) + '"/>'); });
       s.push('<path class="sel-ln" d="' + path(selected.s) + '"/>');
       if (!narrow) s.push('<text class="end" x="' + (W2 - P.r + 8) + '" y="' + (Y(selected.s[N - 1]) + 4).toFixed(1) + '">This stand</text>');
       s.push('<line class="xh" x1="0" x2="0" y1="' + P.t + '" y2="' + (H2 - P.b) + '" visibility="hidden"/><circle class="xh-dot" r="4" visibility="hidden"/>');
@@ -339,7 +339,7 @@
       var present = [];
       nbs.forEach(function (n) { if (present.indexOf(n.cls) < 0) present.push(n.cls); });
       key.innerHTML = '<span><i class="k-sel"></i>This stand</span>' + ORDER.filter(function (o) { return present.indexOf(o) >= 0; }).map(function (o) {
-        return '<span><i style="background:' + CLS[o].col + '"></i>' + CLS[o].name + " neighbour</span>";
+        return '<span><i style="background:' + (CLS[o].line || CLS[o].col) + '"></i>' + CLS[o].name + " neighbour</span>";
       }).join("");
     });
     function table() {
@@ -394,8 +394,8 @@
     var ROWL = "ABCDEFGHIJKLMN";
     // Diverging scale: red = canopy loss, blue = gain, gray = little change.
     // Darker steps sit near zero so they recede into the dark map.
-    var LOSS = ["#f5a3a3", "#eb6263", "#c23c3d", "#7d2a2b"], GAIN = ["#9dc8f7", "#519ced", "#257de0", "#1757ac"], MID = "#dedcd5";   // light page: small change pale, big change dark
-    var WATER = "#cfe1ea";
+    var LOSS = ["#e9c17f", "#cf964a", "#a8661f", "#6f3d10"], GAIN = ["#9fd2c6", "#5fa99c", "#2f8278", "#175954"], MID = "#e6e3da";   // light page: small change pale, big change dark
+    var WATER = "#c9dbe9";
     var BASINS = ["West", "North", "East", "South"];
     var EVNAME = { harvest: "Harvest", fire: "Wildfire", defol: "Defoliator outbreak", drought: "Drought", regrow: "Regrowth after logging before 1986" };
     var R = rng(19860);
@@ -499,7 +499,7 @@
       watch = list.slice(0, 8);
     }
     function render() {
-      var s = ['<defs><pattern id="waterTex" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="' + WATER + '"/><path d="M0 3.5q1.5-1.6 3 0t3 0" fill="none" stroke="#86aec1" stroke-width="1"/></pattern></defs>'];
+      var s = ['<defs><pattern id="waterTex" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="' + WATER + '"/><path d="M0 3.5q1.5-1.6 3 0t3 0" fill="none" stroke="#6f97b3" stroke-width="1"/></pattern></defs>'];
       cells.forEach(function (cl) {
         var x = cl.c * CS + 1, y2 = cl.r * CS + 1, sz = CS - 2;
         if (cl.water) s.push('<rect class="wc water" x="' + x + '" y="' + y2 + '" width="' + sz + '" height="' + sz + '" rx="2" fill="url(#waterTex)"/>');
