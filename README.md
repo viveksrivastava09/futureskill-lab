@@ -60,7 +60,7 @@ DNS changes usually show up within 30 minutes, though Namecheap says to allow up
 
 **Recommended:** verify the domain on GitHub so no one else can ever attach it to their site. Click your profile picture > **Settings > Pages > Add a domain**, enter `futureskilllab.ca`, and add the TXT record it shows in Namecheap (**Advanced DNS > Add New Record > TXT Record**; for Host, enter only the part before `.futureskilllab.ca`), then click **Verify**.
 
-**Updating the site later:** edit the files, then in GitHub Desktop write a short summary, click **Commit to main**, then **Push origin**. The site updates in a minute or two.
+**Updating the site later:** edit the files, then in GitHub Desktop write a short summary, click **Commit to main**, then **Push origin**. The site updates in a minute or two. If you changed a `.css` or `.js` file, also raise the number after `?v=` on its link in `index.html` (for example `?v=2` to `?v=3`), so browsers don't mix a new page with an old cached file.
 
 **If the address ever changes**, update it in `CNAME`, `index.html` (four places), `robots.txt` and `sitemap.xml`.
 
