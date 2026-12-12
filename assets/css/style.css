@@ -333,7 +333,7 @@ a.pub-title:hover { color: var(--accent); }
 .form h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 18px; }
 .field { display: grid; gap: 6px; margin-bottom: 16px; }
 .field label { font-size: .86rem; font-weight: 500; color: var(--text); }
-.field small { color: var(--faint); font-weight: 400; }
+.field small { color: var(--faint); font-weight: 400; font-size: inherit; }
 .field input, .field select, .field textarea { width: 100%; background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; padding: 12px 16px; font-size: .95rem; transition: border-color .2s ease, box-shadow .2s ease; }
 .field textarea { resize: vertical; min-height: 120px; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 107, 79, .15); }
@@ -1372,3 +1372,26 @@ section.sectors { padding: 36px 0 60px; }
 .career-sec .timeline-title { margin-top: 0; }
 .pp-hero + .section { padding-top: clamp(40px, 5vw, 64px); }
 .tools-also { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
+
+/* The name alone sounds like a school, so a plain descriptor sits under it everywhere */
+.brand { min-width: 0; }
+.brand img { flex: none; }
+.brand-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.1; }
+.brand-name { white-space: nowrap; }
+.brand-tag { margin-top: 3px; font-family: var(--font-body); font-size: .8125rem; font-weight: 400; line-height: 1.25; color: var(--muted); }
+.site-footer .brand-tag { color: var(--on-forest); opacity: .8; }
+.nav-toggle { flex: none; }
+@media (max-width: 380px) {
+  .site-header .brand { gap: 8px; font-size: 1.05rem; }
+  .site-header .brand img { width: 30px; height: 30px; }
+}
+.cine-kicker { margin: 0 0 16px; font-size: .9375rem; font-weight: 600; color: rgba(255, 255, 255, .86); text-shadow: 0 1px 12px rgba(8, 18, 13, .4); }
+
+/* Project pages read as case studies: the result comes first */
+.pp-result { padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+.pp-result h2 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+.pp-take { font-family: var(--font-display); font-size: clamp(1.3rem, 1.1rem + .7vw, 1.6rem); font-weight: 500; line-height: 1.4; color: var(--text); max-width: 34em; margin: 0; }
+.pp-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px 24px; margin: 32px 0 0; }
+.pp-nums div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line-2); }
+.pp-nums dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 1.25rem + .9vw, 2rem); font-weight: 600; line-height: 1.1; color: var(--amber); font-variant-numeric: tabular-nums; }
+.pp-nums dt { color: var(--muted); font-size: .95rem; }

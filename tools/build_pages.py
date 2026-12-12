@@ -26,7 +26,9 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "21"  # keep in step with the ?v= number in index.html
+ASSET_V = "22"  # keep in step with the ?v= number in index.html
+# Says what the firm does, under the name in every header and footer. Keep in step with index.html.
+BRAND_TAG = "Forest, watershed and farm analytics"
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"]
@@ -412,9 +414,9 @@ def header(base, booking, active="projects"):
     return """  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header is-scrolled" id="top">
     <nav class="nav container" aria-label="Main">
-      <a class="brand" href="{base}" aria-label="FutureSkill Lab home">
+      <a class="brand" href="{base}" aria-label="FutureSkill Lab, {tag_l}, home">
         <img src="{base}assets/img/logo.svg" alt="" width="34" height="34">
-        <span>FutureSkill<b>Lab</b></span>
+        <span class="brand-txt"><span class="brand-name">FutureSkill<b>Lab</b></span><span class="brand-tag">{tag}</span></span>
       </a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
         <span class="sr-only">Menu</span><i></i><i></i><i></i>
@@ -432,7 +434,7 @@ def header(base, booking, active="projects"):
     </nav>
   </header>
 """.format(base=base, book=book, tools_cls=mark("tools"), proj_cls=mark("projects"),
-           research_cls=mark("research"), data_cls=mark("data"))
+           research_cls=mark("research"), data_cls=mark("data"), tag=BRAND_TAG, tag_l=BRAND_TAG.lower())
 
 
 def project_links(projects, prefix):
@@ -444,13 +446,13 @@ def footer(base, projects):
     return """  <footer class="site-footer">
     {links}
     <div class="container footer-inner">
-      <a class="brand" href="{base}"><img src="{base}assets/img/logo.svg" alt="" width="28" height="28"><span>FutureSkill<b>Lab</b></span></a>
-      <p>Spatial intelligence for forests, watersheds and agriculture.</p>
+      <a class="brand" href="{base}"><img src="{base}assets/img/logo.svg" alt="" width="28" height="28"><span class="brand-txt"><span class="brand-name">FutureSkill<b>Lab</b></span><span class="brand-tag">{tag}</span></span></a>
+      <p>Geospatial consulting for forests, watersheds and agriculture: risk models, monitoring portals and field tools.</p>
       <p class="small"><a href="{base}digital-forestry/">Digital forestry</a> · <a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
     </div>
   </footer>
   <script data-goatcounter="https://futureskilllab.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
-""".format(base=base, links=project_links(projects, base), year=datetime.date.today().year)
+""".format(base=base, links=project_links(projects, base), year=datetime.date.today().year, tag=BRAND_TAG)
 
 
 def page(site, p, prev_p, next_p, related):
@@ -497,13 +499,20 @@ def page(site, p, prev_p, next_p, related):
                       '<small>Secured as principal or co-investigator.</small>'))
     facts_html = "".join("<dt>%s</dt><dd>%s</dd>" % f for f in facts)
 
-    toc = [("challenge", "The challenge"),
+    if not p.get("takeaway"):
+        sys.exit("Project %s has no takeaway in data.js" % pid)
+    nums = p.get("numbers", [])
+    nums_html = ('<dl class="pp-nums">%s</dl>' % "".join(
+        '<div><dt>%s</dt><dd>%s</dd></div>' % (esc(n["label"]), esc(n["value"])) for n in nums)) if nums else ""
+
+    toc = [("result", "In short"),
+           ("challenge", "The challenge"),
            ("work", "What I'm delivering" if current else "What I did"),
            ("outcome", "Outcome so far" if current else "Outcome"),
            ("methods", "Tools and methods")]
     figs = FIGURES.get(pid, [])
     if figs:
-        toc.insert(3, ("figures", "Figures"))
+        toc.insert(4, ("figures", "Figures"))
     if papers:
         toc.append(("papers", "Published papers" if all(isinstance(x["year"], int) for x in papers) else "Papers"))
     if demo:
@@ -644,6 +653,10 @@ def page(site, p, prev_p, next_p, related):
         <a class="pp-toc-back" href="{base}projects/">← All projects</a>
       </nav>
       <article class="pp-article">
+        <section class="pp-sec pp-result" id="result" aria-labelledby="result-h">
+          <h2 id="result-h">In short</h2>
+          <p class="pp-take">{takeaway}</p>{nums}
+        </section>
         <section class="pp-sec" id="challenge" aria-labelledby="challenge-h">
           <h2 id="challenge-h">The challenge</h2>
           <p class="pp-challenge">{challenge}</p>
@@ -705,6 +718,7 @@ def page(site, p, prev_p, next_p, related):
                     else "The cover image is an illustration, not project data."),
         mval=esc(p["metric"]["value"]), mlabel=esc(p["metric"]["label"]),
         facts=facts_html, toc=toc_html, challenge=rich(p["challenge"]),
+        takeaway=rich(p["takeaway"]), nums=nums_html,
         work_h=esc(dict(toc)["work"]), steps=steps, outcome_h=esc(dict(toc)["outcome"]), outcomes=outcomes,
         tools=tools, sec_papers=sec_papers, sec_demo=sec_demo, sec_figs=sec_figs,
         prev=pn(prev_p, "← Previous project", "prev"), next=pn(next_p, "Next project →", "next"),

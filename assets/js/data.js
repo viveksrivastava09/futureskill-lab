@@ -21,6 +21,9 @@ window.SITE = {
   /* ---------------------------------------------------------------- PROJECTS
      status: "current" | "completed"
      sectors: any of "forests", "agriculture", "watersheds", "research"
+     takeaway: one or two plain sentences with the result (or, for current
+     work, what it will give the client). Shown first on the project page.
+     numbers: optional key figures for the "In short" box. Real figures only.
      slug: the page address, www.futureskilllab.ca/projects/<slug>/. After
      editing a project, run: python tools/build_pages.py                      */
   projects: [
@@ -34,6 +37,8 @@ window.SITE = {
       role: "Co-principal investigator · lead for models, maps, portal and field app",
       with: "Agriculture and Agri-Food Canada (Saskatoon) · Saskatchewan Agriculture Development Fund",
       summary: "A spatial pest risk platform for Prairie agriculture that combines species distribution models, climate projections and farmer-reported observations.",
+      takeaway: "The field app is live and collecting pest reports from farmers and agronomists. Risk maps for 22 pest and beneficial insect groups are in development.",
+      numbers: [{ value: "13", label: "crop pests in scope" }, { value: "9", label: "beneficial insect groups" }, { value: "2", label: "languages in the field app" }],
       metric: { value: "22", label: "pest & beneficial taxa in scope" },
       challenge: "Prairie growers, agronomists and regulators need to know where crop pests are likely to establish and spread as the climate warms and pest management options change, including ahead of the 2026 PMRA regulatory review of neonicotinoid seed treatments.",
       did: [
@@ -60,6 +65,7 @@ window.SITE = {
       role: "Consultant, FutureSkill Lab · data architecture, analytics and portal prototype",
       with: "BC Ministry of Forests",
       summary: "Data architecture, feasibility analysis and an interactive portal prototype for B.C.'s State of the Forest reporting.",
+      takeaway: "The province has a five-step target architecture, agreed with its data and IT partners, and a working portal prototype in which every figure is re-checked by independent scripts.",
       metric: { value: "5-step", label: "target architecture" },
       challenge: "The province reports on its forests using inventory, LiDAR, wildfire, old-growth and economic data held by different teams in different systems. The province needs a platform that brings these together, publishes them openly and keeps them current.",
       did: [
@@ -85,6 +91,7 @@ window.SITE = {
       role: "Consultant, FutureSkill Lab · economic impact analysis",
       with: "BC Ministry of Forests",
       summary: "An estimate of the economic impacts of mountain pine beetle treatments in northern British Columbia, for the BC Ministry of Forests.",
+      takeaway: "Under way: an estimate of what beetle treatments in northern B.C. cost and what they protect, so the province can weigh where and how much to treat.",
       metric: { value: "Northern BC", label: "beetle treatment economics" },
       challenge: "The province treats mountain pine beetle infestations in northern British Columbia. Treatment has a cost, and deciding where and how much to treat needs an estimate of what the treatments cost and what they protect.",
       did: [
@@ -106,6 +113,7 @@ window.SITE = {
       role: "Lead developer · forest health portal and satellite monitoring",
       with: "Capital Regional District (Greater Victoria Water Supply Area), with UBC's Forest Insect Disturbance Ecology Lab",
       summary: "A forest health portal for the Capital Regional District's drinking-water watersheds, bringing two decades of monitoring records together with satellite change detection.",
+      takeaway: "Under way: two decades of forest health records and a satellite canopy record back to 1986 in one portal, so watershed managers can see where forest health is changing without GIS software.",
       metric: { value: "Since 1986", label: "satellite canopy-change record" },
       challenge: "The forests that protect a regional drinking-water supply face insect outbreaks, drought and disease. Two decades of monitoring data sat in separate files and formats, out of easy reach of the people managing the watershed.",
       did: [
@@ -130,6 +138,8 @@ window.SITE = {
       role: "Lead author · species distribution models and fungal thermal limits",
       with: "Allan Carroll (University of British Columbia) and the Canadian Forest Service",
       summary: "Where the mountain pine beetle could spread as the climate warms, once the heat and cold limits of its two fungal partners are taken into account.",
+      takeaway: "A model of the beetle alone shows its habitat growing by about 180,000 to 310,000 km² by 2100. Adding the heat and cold limits of its two fungi suggests outbreak range may contract in parts of the US Rockies and western boreal Alberta.",
+      numbers: [{ value: "0.72-0.79", label: "mean true skill statistic on validation data" }, { value: "~180,000 km²", label: "more beetle habitat by 2100 under SSP2-4.5" }, { value: "~310,000 km²", label: "more beetle habitat by 2100 under SSP5-8.5" }],
       image: "assets/media/figs/mpb-holobiont-cover.jpg",
       metric: { value: "Beetle + 2 fungi", label: "thermal limits combined" },
       challenge: "Mountain pine beetle outbreaks depend on two fungi that the beetle carries from tree to tree and that feed its developing brood. The fungi tolerate heat and cold differently from the beetle and from each other, so a model that maps the beetle alone can overstate where outbreaks will be possible as the climate warms.",
@@ -157,6 +167,7 @@ window.SITE = {
       role: "Designer and lead developer",
       with: "BC Ministry of Forests, Office of the Chief Forester",
       summary: "A province-wide platform that brings machine-learning outbreak risk to forest planners and licensees.",
+      takeaway: "Machine-learning outbreak risk reached district planners and licensees across B.C. through one data hub, a public portal and field survey apps.",
       metric: { value: "Province-wide", label: "forest health platform" },
       challenge: "Bark beetle outbreaks affect B.C.'s timber supply across the province, but the people planning at district and landscape scale did not have up-to-date risk information.",
       did: [
@@ -180,6 +191,8 @@ window.SITE = {
       role: "Research climatologist and data analyst",
       with: "BC Ministry of Forests · University of British Columbia",
       summary: "Early-warning and climate-change forecasts of forest pest outbreaks for provincial forest health planning.",
+      takeaway: "Planners got an early-warning model that classifies pest outbreaks with 99% accuracy, and climate range forecasts for five or more forest insects for B.C.'s Forest Health Action Plans.",
+      numbers: [{ value: "5+", label: "forest insect species forecast" }, { value: "4", label: "disturbances whose interactions were measured" }],
       metric: { value: "99%", label: "classification accuracy" },
       challenge: "Forest health planners need warning before an outbreak, not after, and an idea of how climate change will move the threats.",
       did: [
@@ -204,6 +217,7 @@ window.SITE = {
       role: "Lead author",
       with: "Agriculture and Agri-Food Canada",
       summary: "The first national estimate of the total cost of Prairie crop insect pests to Canada.",
+      takeaway: "Crop insect pests cost Canada about $204 million a year. It is the first national figure, and it is now used to set research funding priorities.",
       metric: { value: "~$204M", label: "per year, national estimate" },
       challenge: "Research funding for crop pests was set without a national figure for what those pests actually cost, and economic thresholds were calculated in inconsistent ways.",
       did: [
@@ -226,6 +240,8 @@ window.SITE = {
       role: "Co-principal investigator · modelling lead",
       with: "Agriculture and Agri-Food Canada · University of Saskatchewan · Western Grains Research Foundation",
       summary: "Ensemble species distribution models for new and emerging pests of canola, cereals and pulses.",
+      takeaway: "The work mapped where cabbage stem flea beetle and pollen beetle could establish in North American canola, and how far a newly invasive cereal aphid could spread. It is published in three journals.",
+      numbers: [{ value: "4", label: "pest species modelled" }, { value: "3", label: "papers published" }],
       metric: { value: "$253K", label: "WGRF research grant" },
       challenge: "New pests are arriving in North American canola and cereal regions. Growers need to know where they could establish before they do.",
       did: [
@@ -249,6 +265,8 @@ window.SITE = {
       role: "Principal investigator · lead author",
       with: "University of British Columbia · fRI Research (Federal-Provincial Mountain Pine Beetle Research Program)",
       summary: "Models that track where insect outbreaks will be, year by year, as well as where a species could live.",
+      takeaway: "The first landscape-scale model of its kind for an irruptive folivore, the western spruce budworm, predicts where outbreaks will be year by year, not only where the insect could live.",
+      numbers: [{ value: "2", label: "species modelled" }, { value: "2", label: "papers in Ecological Modelling" }],
       metric: { value: "First", label: "DODM for an irruptive folivore" },
       challenge: "Standard species distribution models show where a species could live. Managers dealing with outbreak insects need to know where outbreaks will happen next.",
       did: [
@@ -272,6 +290,7 @@ window.SITE = {
       role: "GIS and Python data processing lead",
       with: "University of British Columbia, with the BC Ministry of Forests",
       summary: "Large-scale vector data cleaning and reconciliation for B.C.'s ancient rainforest and old-growth deferral analysis.",
+      takeaway: "More than 1.35 million spatial features were cleaned and reconciled into validated layers for the Ministry's old-growth deferral work.",
       metric: { value: "1.35M+", label: "features reconciled" },
       challenge: "Old-growth deferral decisions rest on very large spatial datasets that have to agree with each other before anyone can rely on them.",
       did: [
@@ -293,6 +312,7 @@ window.SITE = {
       role: "Doctoral researcher",
       with: "University of British Columbia · INRIA (France) · Mitacs",
       summary: "Invasion risk maps for major forest invasive insects at regional, national and global scales: doctoral research in a national biosurveillance programme.",
+      takeaway: "Invasion risk maps for major forest invaders such as the Asian gypsy moth, from global to regional scale, are published in four journals. The dissertation was nominated for the Governor General's Gold Medal.",
       metric: { value: "Global", label: "to regional invasion risk maps" },
       challenge: "Canada's forests face invaders like the Asian gypsy moth (now spongy moth). Biosurveillance needs to know where they could arrive, establish and spread.",
       did: [
