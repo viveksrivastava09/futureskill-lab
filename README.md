@@ -18,6 +18,7 @@ It is a static site: plain HTML, CSS and JavaScript with no framework and no ser
 website/
 ├── index.html              the home page
 ├── projects/<slug>/        one page per project (built by tools/build_pages.py)
+├── digital-forestry/       digital forest twin service page (built by tools/build_pages.py, text in digital_page())
 ├── data/                   open data catalogue page (built by tools/build_pages.py from tools/open_data.py)
 ├── 404.html                "page not found" page (built by tools/build_pages.py)
 ├── CNAME                   the site's domain for GitHub Pages (www.futureskilllab.ca)
@@ -92,6 +93,7 @@ This is already set up and needs no changes.
 - "What I bring": six skill tiles with small figures, tools and links to the projects that used them.
 - **Try the tools**, one tab per sector, all on synthetic data: a forest disturbance classifier, a watershed canopy explorer and farm pest decision tools.
 - 12 projects with their own pages: the challenge, the work, outcomes, tools, research funding, papers with DOI links, figures and related projects, each with its own search engine metadata.
+- A digital forestry page (`/digital-forestry/`) offering digital forest twins: inventory, growth and yield, disturbance, climate and carbon layers, questions a twin can test, how a project starts and the projects it builds on. It cites the Natural Resources Canada release of October 14, 2026 on the New Brunswick Strategic Innovation Centre in Digital Forestry and states that FutureSkill Lab is not part of that centre. Its lists and the source link are at the top of `digital_page()` in `tools/build_pages.py`.
 - An open data catalogue of 29 free public datasets for forests, watersheds, agriculture and climate in Canada.
 - An interactive species distribution model, all publications (searchable), a funding chart with a table view, and figures from published open-access papers.
 - About, career timeline, ways to work together and a contact form that opens a pre-filled email. No form data is stored.

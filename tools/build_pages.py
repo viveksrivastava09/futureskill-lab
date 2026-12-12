@@ -26,7 +26,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "16"  # keep in step with the ?v= number in index.html
+ASSET_V = "17"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"]
@@ -429,7 +429,7 @@ def footer(base, projects):
     <div class="container footer-inner">
       <a class="brand" href="{base}"><img src="{base}assets/img/logo.svg" alt="" width="28" height="28"><span>FutureSkill<b>Lab</b></span></a>
       <p>Spatial intelligence for forests, watersheds and agriculture.</p>
-      <p class="small"><a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
+      <p class="small"><a href="{base}digital-forestry/">Digital forestry</a> · <a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
     </div>
   </footer>
   <script data-goatcounter="https://futureskilllab.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
@@ -832,9 +832,184 @@ def data_page(site):
            footer=footer(base, ORDERED), v=ASSET_V)
 
 
+DF_SOURCE = ("https://www.canada.ca/en/natural-resources-canada/news/2026/10/"
+             "canada-to-invest-in-cutting-edge-technology-to-modernize-canadian-forest-sector.html")
+DF_PROJECTS = ["sof", "mpbecon", "bbhub", "watershed", "dodm", "forecast"]
+DF_LAYERS = [
+    ("Forest inventory", 'Provincial inventory, airborne LiDAR and satellite forest attributes, checked against ground plots. Many inputs are free: see the <a href="{base}data/">open data catalogue</a>.'),
+    ("Growth and yield", "Stand growth projections under each harvest, planting and silviculture plan, using the growth and yield models your province already relies on."),
+    ("Disturbance", "Wildfire, bark beetle and defoliator outbreaks, from 40 years of Landsat and Sentinel-2 records and outbreak models."),
+    ("Climate", "Future climate scenarios that shift growth, fire weather and where pests can establish."),
+    ("Carbon", "Forest carbon stocks and change for each plan, for reporting and carbon project feasibility."),
+    ("Decision portal", "A web portal, dashboards and plain-language reports, updated as new data come in."),
+]
+DF_QUESTIONS = [
+    "What will this unit's timber supply look like in 20, 50 and 80 years under each harvest plan?",
+    "Which reforestation plan recovers volume and carbon fastest after a wildfire?",
+    "Where should fuel treatments go first to protect communities and drinking water?",
+    "Is treating a bark beetle outbreak worth the cost, and where?",
+    "How do pests, fire and a changing climate change the answer?",
+]
+DF_STEPS = [
+    ("Free 30-minute call.", "We agree on the area, the decisions the twin should inform and the data you already hold."),
+    ("Pilot.", "A working twin for one management unit, watershed or tenure, with two or three plans compared side by side."),
+    ("Scale up.", "Extend it to a region or province, and connect it to your inventory and monitoring updates."),
+    ("Handover.", "Documented, reproducible workflows and training, so your team can run new scenarios on its own."),
+]
+
+
+def digital_page(site):
+    base = "../"
+    url = SITE_URL + "digital-forestry/"
+    booking = site["contact"].get("bookingUrl", "")
+    booking = booking if booking.startswith("https://") else ""
+    title = "Digital forest twins for provinces, regions and forest managers"
+    h1 = "Test forest plans in a model before you try them on the ground"
+    desc = ("Test harvest, reforestation, wildfire and pest plans in a model first. Digital forest twins with inventory, "
+            "growth and yield, disturbance and carbon, built in British Columbia.")
+    byid = {p["id"]: p for p in site["projects"]}
+    missing = [i for i in DF_PROJECTS if i not in byid]
+    if missing:
+        sys.exit("digital_page: unknown project ids %s" % missing)
+    cards = "".join(card(byid[i], "%sprojects/%s/" % (base, byid[i]["slug"]), base) for i in DF_PROJECTS)
+    layers = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(n), t.format(base=base)) for n, t in DF_LAYERS)
+    questions = "".join("<li>%s</li>" % esc(q) for q in DF_QUESTIONS)
+    steps = "".join("<li><b>%s</b> %s</li>" % (esc(a), esc(b)) for a, b in DF_STEPS)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": "Digital forestry", "item": url}]},
+        {"@type": "Service", "name": "Digital forest twins", "url": url, "description": desc,
+         "serviceType": "Digital forest twin, growth and yield and forest scenario modelling",
+         "areaServed": {"@type": "Country", "name": "Canada"},
+         "provider": {"@type": "Organization", "name": "FutureSkill Lab Ltd.", "url": SITE_URL}}]}
+    ld_json = json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    book_btn = ('<a class="btn" href="%s" target="_blank" rel="noopener">Book a free 30-min call</a>' % esc(booking)
+                if booking else '<a class="btn" href="%s#contact">Book a free 30-min call</a>' % base)
+    return """<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} | FutureSkill Lab</title>
+  <meta name="description" content="{desc}">
+  <meta name="author" content="Dr. Vivek Srivastava">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FutureSkill Lab">
+  <meta property="og:url" content="{url}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:image" content="{site}assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+{icons}
+  <script type="application/ld+json">
+{ld}
+  </script>
+</head>
+<body class="pp">
+{header}
+  <main id="main">
+    <section class="pp-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol><li><a href="{base}">Home</a></li><li><span aria-current="page">Digital forestry</span></li></ol>
+        </nav>
+        <div class="pp-hero-grid">
+          <div class="pp-intro">
+            <p class="kicker">Digital forestry</p>
+            <h1>{h1}</h1>
+            <p class="lead">A digital forest twin is a working model of a forest: what grows where, how it will grow, and what harvest, fire and pests will do to it. I build them for a management unit, watershed, tenure or whole region, so foresters and decision makers can compare plans before acting.</p>
+            <div class="pp-cta">
+              {book_btn}
+              <a class="btn btn-ghost" href="#work">See the work it builds on</a>
+            </div>
+          </div>
+          <figure class="pp-card df-fig">
+            <img src="{base}assets/media/sector-forests.jpg" alt="Sentinel-2 shortwave infrared image of burned forest, shown in pink, next to unburned green forest" width="960" height="540">
+            <figcaption>One layer of a twin: burned forest a year after the 2017 Elephant Hill wildfire near Loon Lake, BC, from Sentinel-2 shortwave infrared. Contains modified Copernicus Sentinel data 2018.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="container df-body">
+      <section class="pp-sec df-why" aria-labelledby="why-h">
+        <div>
+          <h2 id="why-h">Canada is investing in digital forestry</h2>
+          <p>In October 2026, Natural Resources Canada announced federal support for the New Brunswick Strategic Innovation Centre in Digital Forestry, and presented it as a model for other regions.</p>
+          <p>Other provinces, regions and forest managers do not need a new centre to start. A twin for one management unit or watershed can be built from public inventory, satellite and climate data, then grown as it proves useful.</p>
+          <p class="df-source">Source: <a href="{source}" target="_blank" rel="noopener">Natural Resources Canada news release</a>, October 14, 2026. FutureSkill Lab is not part of that centre.</p>
+        </div>
+        <dl class="df-facts">
+          <div><dt>Federal investment</dt><dd>Up to $50 million, conditional on project approval and final due diligence</dd></div>
+          <div><dt>Total value</dt><dd>About $86 million</dd></div>
+          <div><dt>Led by</dt><dd>Northern Hardwoods Research Institute, with ResearchNB</dd></div>
+          <div><dt>Announced</dt><dd>October 14, 2026, Fredericton</dd></div>
+        </dl>
+      </section>
+
+      <section class="pp-sec" aria-labelledby="layers-h">
+        <h2 id="layers-h">What goes into a twin</h2>
+        <ul class="df-layers">{layers}</ul>
+      </section>
+
+      <div class="df-two">
+      <section class="pp-sec" aria-labelledby="q-h">
+        <h2 id="q-h">Questions you can test first</h2>
+        <ul class="pp-outcomes">{questions}</ul>
+      </section>
+
+      <section class="pp-sec" aria-labelledby="steps-h">
+        <h2 id="steps-h">How it starts</h2>
+        <ol class="pp-steps">{steps}</ol>
+      </section>
+      </div>
+
+      <section class="pp-sec" aria-labelledby="who-h">
+        <h2 id="who-h">Who it is for</h2>
+        <p>Provincial and territorial forest agencies, regional districts and municipalities, First Nations and tenure holders, forest companies and research institutes. If you are applying for federal or provincial digital forestry funding, I can also help shape the technical plan and the proposal.</p>
+      </section>
+    </div>
+
+    <section class="section section-alt pp-related" id="work" aria-labelledby="work-h">
+      <div class="container">
+        <h2 id="work-h">Work it builds on</h2>
+        <p class="df-work-lead">Parts of a twin I have already delivered: reporting platforms, data hubs, outbreak models and treatment economics.</p>
+        <div class="projects-grid">{cards}</div>
+        <p class="pp-note">Work done in university or government positions was delivered by those organizations and is listed as experience.</p>
+      </div>
+    </section>
+
+    <section class="pp-contact" aria-labelledby="contact-h">
+      <div class="container pp-contact-inner">
+        <div>
+          <h2 id="contact-h">Want to try a plan in a model first?</h2>
+          <p>Tell me the area and the decision you are facing. The first call is free.</p>
+        </div>
+        <div class="pp-contact-cta">
+          {book_btn}
+        </div>
+      </div>
+    </section>
+  </main>
+
+{footer}
+  <script src="{base}assets/js/covers.js?v={v}"></script>
+  <script src="{base}assets/js/project.js?v={v}"></script>
+</body>
+</html>
+""".format(title=esc(title), h1=esc(h1), desc=esc(desc), url=esc(url), site=SITE_URL, icons=ICONS.format(base=base, v=ASSET_V),
+           ld=ld_json, header=header(base, booking, active="digital"), base=base, book_btn=book_btn, source=esc(DF_SOURCE),
+           layers=layers, questions=questions, steps=steps, cards=cards, footer=footer(base, ORDERED), v=ASSET_V)
+
+
 def sitemap(projects):
     today = datetime.date.today().isoformat()
-    urls = [SITE_URL, SITE_URL + "data/"] + [SITE_URL + "projects/%s/" % p["slug"] for p in projects]
+    urls = [SITE_URL, SITE_URL + "digital-forestry/", SITE_URL + "data/"] + [SITE_URL + "projects/%s/" % p["slug"] for p in projects]
     body = "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, today) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body
 
@@ -892,8 +1067,9 @@ def main():
         if bad:
             sys.exit("Data catalogue links that did not answer:\n" + "\n".join("  %s  (%s)" % b for b in bad))
     write("data/index.html", data_page(site))
+    write("digital-forestry/index.html", digital_page(site))
     refresh_index_footer(ORDERED)
-    print("Built %d project pages, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(open_data.DATASETS)))
+    print("Built %d project pages, the digital forestry page, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(open_data.DATASETS)))
 
 
 ORDERED = []
