@@ -16,15 +16,20 @@ It is a static site: plain HTML, CSS and JavaScript with no framework and no ser
 
 ```
 website/
-├── index.html              the home page
-├── projects/<slug>/        one page per project (built by tools/build_pages.py)
+├── index.html              the home page: six services, one live model, six featured projects
+├── demos/                  the sector demos (built by tools/build_pages.py from tools/pages/demos.html)
+├── research/               funding, publications, figures, career path and partners
+│                           (built from tools/pages/research.html and tools/pages/career.html)
+├── projects/               all projects (projects/index.html) and one page per project in projects/<slug>/
+│                           (all built by tools/build_pages.py)
 ├── digital-forestry/       digital forest twin service page (built by tools/build_pages.py, text in digital_page())
 ├── data/                   open data catalogue page (built by tools/build_pages.py from tools/open_data.py)
 ├── 404.html                "page not found" page (built by tools/build_pages.py)
 ├── CNAME                   the site's domain for GitHub Pages (www.futureskilllab.ca)
 ├── robots.txt, sitemap.xml help search engines find the site (sitemap built by tools/build_pages.py)
 ├── .nojekyll               tells GitHub Pages to serve files as they are
-├── tools/build_pages.py    rebuilds the project pages, data catalogue, sitemap, 404 page and footer project links
+├── tools/build_pages.py    rebuilds the project, tools, research and catalogue pages, sitemap, 404 page and footer project links
+├── tools/pages/            page bodies for /demos/ and /research/ (edit here, then rebuild; paths are written for a page one folder down)
 ├── tools/open_data.py      the open data catalogue: dataset list and page parts
 ├── tools/sentinel_hero.py  rebuilds the satellite hero images from Sentinel-2 (needs GDAL)
 ├── tools/sector_cards.py   rebuilds the three sector-card images from Sentinel-2 (needs GDAL)
@@ -32,13 +37,14 @@ website/
 ├── assets/
 │   ├── css/style.css       all styling
 │   ├── js/data.js          ALL CONTENT: projects, publications, grants, timeline, contact details
-│   ├── js/main.js          home page interactions (menu, climate model, filters, funding chart, publications)
+│   ├── js/main.js          menu, reveal, videos and contact form on every main page; home projects and climate model;
+│                           funding chart, publications and career path on the research page
 │   ├── js/atlas.js         satellite hero: true colour / NDVI swipe, scale bar, NDVI readout
 │   ├── js/covers.js        project covers: photo map with credits, then drawn illustrations (home and project pages)
 │   ├── js/project.js       project pages: menu, "on this page" highlight, share and copy-citation buttons
 │   ├── js/catalogue.js     open data catalogue: sector filters and search
-│   ├── js/agri.js          farm tools: spray calculator, field-report hex map, degree-day forecast
-│   ├── js/tools.js         sector tabs, forest disturbance classifier, watershed canopy explorer
+│   ├── js/agri.js          tools page farm demos: spray calculator, field-report hex map, degree-day forecast
+│   ├── js/tools.js         tools page: sector tabs, forest disturbance classifier, watershed canopy explorer
 │   ├── js/twin.js          digital forest twin on the digital forestry page (model, 3D and map views, charts)
 │   ├── img/                logo, favicon, og-image.png (link preview), vivek.jpg (About photo)
 │   └── media/              satellite images, sector-card scenes, banner photos, watershed video,
@@ -52,7 +58,8 @@ website/
 Everything you would normally change is in **`assets/js/data.js`**, written as plain lists:
 
 - **Add a project:** copy an existing `{ ... }` block in `projects`, change the text, give it its own `id` and `slug` (the page address, lowercase words joined by hyphens), and set `status` to `"current"` or `"completed"`. `sectors` controls which filter buttons show it. Optional: `image`, a crop of a real study figure used as the cover instead of the illustration. Then rebuild.
-- **Featured projects:** the six cards shown before "Show all" are set by `PROJECT_FIRST` in `assets/js/main.js` and `ORDER_FIRST` in `tools/build_pages.py`. Keep the two lists the same.
+- **Featured projects:** the six cards on the home page are set by `PROJECT_FIRST` in `assets/js/main.js`; `ORDER_FIRST` in `tools/build_pages.py` puts the same six first on the projects page. Keep the two lists the same.
+- **Tools and research pages:** the sector demos, their service lists and the "About these demos" note are in `tools/pages/demos.html`; the research figures and press list in `tools/pages/research.html`; teaching, service and partners in `tools/pages/career.html`. Grants, papers and the career path still come from `assets/js/data.js`. Rebuild after editing. Old home page links such as `/#watersheds` and `/#research` forward to the new pages.
 - **Papers, grants and demos on project pages** are paired in the lists at the top of `tools/build_pages.py`. Project-page figures are listed in `FIGURES` there.
 - **Add a paper:** add a line to `publications`. Wrap species names in underscores to italicise them: `_Pinus contorta_`.
 - **Grants and timeline:** the same pattern.

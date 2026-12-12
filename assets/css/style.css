@@ -1356,3 +1356,19 @@ section.sectors { padding: 36px 0 60px; }
   .cine-hero .vid-toggle, .film .vid-toggle { display: none !important; }
   .film { height: auto; min-height: 0; }
 }
+
+/* ==========================================================================
+   Shorter home page: the sector demos, all projects and the research record
+   have their own pages (/demos/, /projects/, /research/)
+   ========================================================================== */
+.tools-lab { margin-top: 64px; }
+.lab-head { max-width: 62ch; margin-bottom: 24px; }
+.lab-head h3 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.75rem); font-weight: 500; line-height: 1.25; margin: 0 0 10px; }
+.lab-head p { color: var(--muted); margin: 0; }
+.projects-all, .about-more { margin: 32px auto 0; text-align: center; }
+.pj-list h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); margin: 0 0 24px; }
+.pj-list .projects-grid + h2 { margin-top: 64px; }
+.pj-n { font-family: var(--font-body); font-size: 1rem; font-weight: 400; color: var(--muted); }
+.career-sec .timeline-title { margin-top: 0; }
+.pp-hero + .section { padding-top: clamp(40px, 5vw, 64px); }
+.tools-also { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }

@@ -221,6 +221,8 @@
     var s = svg(id);
     if (s) slots[i].insertAdjacentHTML("afterbegin", s);
   }
-  var grid = cardIds.length && document.querySelector(".pp-related .projects-grid");
+  // One credit line under the last card grid (related projects, or the full projects list)
+  var grids = document.querySelectorAll(".pp-related .projects-grid, .pj-list .projects-grid");
+  var grid = cardIds.length && grids.length && grids[grids.length - 1];
   if (grid) grid.insertAdjacentHTML("afterend", '<p class="pp-related-credit">Card photos are illustrative: ' + cardIds.map(credit).join("; ") + ".</p>");
 })();

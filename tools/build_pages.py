@@ -26,7 +26,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "20"  # keep in step with the ?v= number in index.html
+ASSET_V = "21"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"]
@@ -52,14 +52,15 @@ GRANTS = {
     "biosafe": ["Computer-assisted risk models for forest invaders"],
 }
 
-# Homepage demos that show the method a project used. Every demo runs on
-# synthetic data, and the page says so next to the link.
+# Demos that show the method a project used: the sector demos on /demos/ and the
+# climate model on the home page (#lab). Every demo runs on synthetic data, and
+# the page says so next to the link.
 DEMOS = {
-    "forecast": ("#forests", "Disturbance detective",
+    "forecast": ("demos/#forests", "Disturbance detective",
                  "Sort synthetic satellite records into bark beetle, fire and harvest with time-series k-nearest-neighbour classification, the method family behind this project's early-warning model."),
-    "watershed": ("#watersheds", "Canopy change explorer",
+    "watershed": ("demos/#watersheds", "Canopy change explorer",
                   "Play a synthetic watershed from 1986 to 2025, see where canopy cover changed and build a ranked field watch list."),
-    "cost": ("#agriculture", "Spray decision calculator",
+    "cost": ("demos/#agriculture", "Spray decision calculator",
              "Work through an economic injury level and action threshold with example values: the kind of threshold this project reviewed."),
     "cropsdm": ("#lab", "Climate range-shift model",
                 "Warm a synthetic landscape and watch a species' suitable range move north and uphill: the logic behind species distribution models."),
@@ -398,8 +399,16 @@ ICONS = """  <link rel="icon" href="{base}assets/img/favicon.svg" type="image/sv
 
 
 def header(base, booking, active="projects"):
+    """`active` names the menu item to mark: "projects" on a project page, or "<item>-page"
+    (projects, tools, research, data) on the page that item opens, which also gets
+    aria-current. Anything else marks nothing."""
     book = ('<a class="btn btn-small" href="%s" target="_blank" rel="noopener">Book a free call</a>' % esc(booking)
             if booking else '<a class="btn btn-small" href="%s#contact">Book a free call</a>' % base)
+
+    def mark(item):
+        if active == item + "-page":
+            return ' class="is-active" aria-current="page"'
+        return ' class="is-active"' if active == item else ""
     return """  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header is-scrolled" id="top">
     <nav class="nav container" aria-label="Main">
@@ -412,18 +421,18 @@ def header(base, booking, active="projects"):
       </button>
       <ul class="nav-links" id="navLinks">
         <li><a href="{base}#services">Services</a></li>
-        <li><a href="{base}#tools">Tools</a></li>
-        <li><a{proj_cls} href="{base}#projects">Projects</a></li>
+        <li><a{tools_cls} href="{base}demos/">Tools</a></li>
+        <li><a{proj_cls} href="{base}projects/">Projects</a></li>
         <li><a href="{base}#engage">Ways to work</a></li>
         <li><a href="{base}#about">About</a></li>
-        <li><a href="{base}#research">Research</a></li>
+        <li><a{research_cls} href="{base}research/">Research</a></li>
         <li><a{data_cls} href="{base}data/">Open data</a></li>
         <li>{book}</li>
       </ul>
     </nav>
   </header>
-""".format(base=base, book=book, proj_cls=' class="is-active"' if active == "projects" else "",
-           data_cls=' class="is-active" aria-current="page"' if active == "data" else "")
+""".format(base=base, book=book, tools_cls=mark("tools"), proj_cls=mark("projects"),
+           research_cls=mark("research"), data_cls=mark("data"))
 
 
 def project_links(projects, prefix):
@@ -462,7 +471,8 @@ def page(site, p, prev_p, next_p, related):
         "@graph": [
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "FutureSkill Lab", "item": SITE_URL},
-                {"@type": "ListItem", "position": 2, "name": title, "item": url}]},
+                {"@type": "ListItem", "position": 2, "name": "Projects", "item": SITE_URL + "projects/"},
+                {"@type": "ListItem", "position": 3, "name": title, "item": url}]},
             {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc,
              "inLanguage": "en-CA",
              "isPartOf": {"@type": "WebSite", "name": "FutureSkill Lab", "url": SITE_URL},
@@ -606,7 +616,7 @@ def page(site, p, prev_p, next_p, related):
     <section class="pp-hero">
       <div class="container">
         <nav class="crumbs" aria-label="Breadcrumb">
-          <ol><li><a href="{base}">Home</a></li><li><a href="{base}#projects">Projects</a></li><li><span aria-current="page">{title_h}</span></li></ol>
+          <ol><li><a href="{base}">Home</a></li><li><a href="{base}projects/">Projects</a></li><li><span aria-current="page">{title_h}</span></li></ol>
         </nav>
         <div class="pp-hero-grid">
           <div class="pp-intro">
@@ -631,7 +641,7 @@ def page(site, p, prev_p, next_p, related):
       <nav class="pp-toc" aria-label="On this page">
         <p>On this page</p>
         <ol>{toc}</ol>
-        <a class="pp-toc-back" href="{base}#projects">← All projects</a>
+        <a class="pp-toc-back" href="{base}projects/">← All projects</a>
       </nav>
       <article class="pp-article">
         <section class="pp-sec" id="challenge" aria-labelledby="challenge-h">
@@ -662,7 +672,7 @@ def page(site, p, prev_p, next_p, related):
       <div class="container">
         <h2 id="related-h">Related projects</h2>
         <div class="projects-grid">{related}</div>
-        <p class="pp-all"><a class="btn btn-ghost" href="{base}#projects">See all projects</a></p>
+        <p class="pp-all"><a class="btn btn-ghost" href="{base}projects/">See all projects</a></p>
       </div>
     </section>
 
@@ -834,11 +844,163 @@ def data_page(site):
 </body>
 </html>
 """.format(title=esc(title), desc=esc(desc), url=esc(url), site=SITE_URL, icons=ICONS.format(base=base, v=ASSET_V), ld=ld_json,
-           header=header(base, booking, active="data"), base=base, n=n, filters=open_data.filters_html(),
+           header=header(base, booking, active="data-page"), base=base, n=n, filters=open_data.filters_html(),
            body=open_data.body_html(), more=open_data.more_html(), checked=open_data.CHECKED,
            book_btn=('<a class="btn" href="%s" target="_blank" rel="noopener">Book a free 30-min call</a>' % esc(booking)
                      if booking else '<a class="btn" href="%s#contact">Book a free 30-min call</a>' % base),
            footer=footer(base, ORDERED), v=ASSET_V)
+
+
+def read_fragment(name):
+    """Body HTML kept in tools/pages/<name>, without its leading <!-- note -->."""
+    with open(os.path.join(ROOT, "tools", "pages", name), encoding="utf-8") as f:
+        text = f.read()
+    if text.startswith("<!--"):
+        text = text[text.index("-->") + 3:].lstrip("\n")
+    return text.rstrip("\n")
+
+
+def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, contact_h, contact_p, scripts, ld_type="CollectionPage"):
+    """A page one folder down with the shared header, hero, contact strip and footer."""
+    base = "../"
+    url = SITE_URL + slug
+    booking = site["contact"].get("bookingUrl", "")
+    booking = booking if booking.startswith("https://") else ""
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]},
+        {"@type": ld_type, "name": title, "url": url, "description": desc, "inLanguage": "en-CA",
+         "publisher": {"@type": "Organization", "name": "FutureSkill Lab Ltd.", "url": SITE_URL}}]}
+    ld_json = json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    book_btn = ('<a class="btn" href="%s" target="_blank" rel="noopener">Book a free 30-min call</a>' % esc(booking)
+                if booking else '<a class="btn" href="%s#contact">Book a free 30-min call</a>' % base)
+    script_tags = "\n".join('  <script src="%sassets/js/%s?v=%s"></script>' % (base, s, ASSET_V) for s in scripts)
+    return """<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} | FutureSkill Lab</title>
+  <meta name="description" content="{desc}">
+  <meta name="author" content="Dr. Vivek Srivastava">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FutureSkill Lab">
+  <meta property="og:url" content="{url}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:image" content="{site}assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+{icons}
+  <script type="application/ld+json">
+{ld}
+  </script>
+</head>
+<body class="pp">
+{header}
+  <main id="main">
+    <section class="pp-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol><li><a href="{base}">Home</a></li><li><span aria-current="page">{crumb}</span></li></ol>
+        </nav>
+        <p class="kicker">{kicker}</p>
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+      </div>
+    </section>
+
+{body}
+
+    <section class="pp-contact" aria-labelledby="contact-h">
+      <div class="container pp-contact-inner">
+        <div>
+          <h2 id="contact-h">{contact_h}</h2>
+          <p>{contact_p}</p>
+        </div>
+        <div class="pp-contact-cta">
+          {book_btn}
+        </div>
+      </div>
+    </section>
+  </main>
+
+{footer}
+{scripts}
+</body>
+</html>
+""".format(title=esc(title), desc=esc(desc), url=esc(url), site=SITE_URL, icons=ICONS.format(base=base, v=ASSET_V), ld=ld_json,
+           header=header(base, booking, active=active), base=base, crumb=esc(crumb), kicker=esc(kicker), lead=lead, body=body,
+           contact_h=esc(contact_h), contact_p=esc(contact_p), book_btn=book_btn, footer=footer(base, ORDERED), scripts=script_tags)
+
+
+def projects_page(site):
+    """All projects, current then completed, as the same cards the home page shows."""
+    groups = [("current", "Current"), ("completed", "Completed")]
+    parts = []
+    for status, name in groups:
+        ps = [p for p in ORDERED if p["status"] == status]
+        if not ps:
+            continue
+        parts.append('        <h2 id="pj-%s-h">%s <span class="pj-n">%d %s</span></h2>\n'
+                     '        <div class="projects-grid">%s</div>'
+                     % (status, name, len(ps), "project" if len(ps) == 1 else "projects",
+                        "".join(card(p, p["slug"] + "/", base="../") for p in ps)))
+    body = ('    <section class="section section-alt pj-list" aria-label="All projects">\n      <div class="container">\n'
+            + "\n".join(parts) + "\n      </div>\n    </section>")
+    n = len(ORDERED)
+    return section_page(
+        site, "projects/", "Projects", "projects-page", "Projects: current and completed",
+        "All %d projects by FutureSkill Lab and Dr. Vivek Srivastava: forest health platforms, watershed monitoring, "
+        "crop pest risk, outbreak models and invasion risk maps, current and completed." % n,
+        "Selected work",
+        "Open any project for the full story: the challenge, what was done, the results and any published papers. "
+        "Work done in university or government positions was delivered by those organizations and is listed as experience.",
+        body, "Have a project like these?",
+        "Tell me what decision you're trying to make, and I'll say how I'd approach it. The first call is free.",
+        ["covers.js", "project.js"])
+
+
+def demos_page(site):
+    body = ('    <section class="section agri" id="tools" aria-labelledby="tools-h">\n'
+            '      <h2 class="sr-only" id="tools-h">Tools by sector</h2>\n'
+            '      <div class="container">\n' + read_fragment("demos.html") + "\n      </div>\n    </section>")
+    return section_page(
+        site, "demos/", "Tools", "tools-page", "Decision tools for forests, watersheds and farms",
+        "Working demos for forests, watersheds and farms: a satellite disturbance classifier, a watershed canopy-change "
+        "explorer, a spray decision calculator, a field-report risk map and a degree-day forecast, on synthetic data.",
+        "Try the tools",
+        "Pick your sector. Each one has working demos of the kind of tool I build for clients, running on synthetic data right "
+        "in your browser. They are simplified on purpose: client tools run on real data, with many more inputs, and are "
+        "calibrated and tested before anyone relies on them.",
+        body, "Want a tool like this on your own data?",
+        "I build portals, dashboards, field apps and calculators on real data, and hand them over with training. The first call is free.",
+        ["main.js", "agri.js", "tools.js"], ld_type="WebPage")
+
+
+def research_page(site):
+    pubs = site.get("publications", [])
+    published = sum(1 for p in pubs if isinstance(p.get("year"), int))
+    body = ('    <section class="section" id="research" aria-labelledby="research-h">\n'
+            '      <h2 class="sr-only" id="research-h">Funding, publications and figures</h2>\n'
+            '      <div class="container">\n' + read_fragment("research.html") + "\n      </div>\n    </section>\n\n"
+            '    <section class="section section-alt career-sec" id="career" aria-labelledby="career-h">\n'
+            '      <h2 class="sr-only" id="career-h">Career path, teaching and partners</h2>\n'
+            + read_fragment("career.html") + "\n    </section>")
+    return section_page(
+        site, "research/", "Research", "research-page", "Research, funding and publications",
+        "Research by Dr. Vivek Srivastava on forest and crop pests, invasions and spatial methods: %d peer-reviewed papers, "
+        "competitive research funding, figures from published studies, career path and partners." % published,
+        "Evidence behind the work",
+        "Peer-reviewed methods, used in operational tools. About CAD $870,000 in competitive funding across six grants as "
+        "principal or co-investigator.",
+        body, "Need this kind of evidence behind a decision?",
+        "I turn published methods into risk maps, forecasts and tools your team can use. The first call is free.",
+        ["data.js", "main.js"])
 
 
 DF_SOURCE = ("https://www.canada.ca/en/natural-resources-canada/news/2026/10/"
@@ -1110,7 +1272,8 @@ def digital_page(site):
 
 def sitemap(projects):
     today = datetime.date.today().isoformat()
-    urls = [SITE_URL, SITE_URL + "digital-forestry/", SITE_URL + "data/"] + [SITE_URL + "projects/%s/" % p["slug"] for p in projects]
+    urls = ([SITE_URL, SITE_URL + "demos/", SITE_URL + "projects/", SITE_URL + "research/", SITE_URL + "digital-forestry/", SITE_URL + "data/"]
+            + [SITE_URL + "projects/%s/" % p["slug"] for p in projects])
     body = "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, today) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body
 
@@ -1169,8 +1332,11 @@ def main():
             sys.exit("Data catalogue links that did not answer:\n" + "\n".join("  %s  (%s)" % b for b in bad))
     write("data/index.html", data_page(site))
     write("digital-forestry/index.html", digital_page(site))
+    write("projects/index.html", projects_page(site))
+    write("demos/index.html", demos_page(site))
+    write("research/index.html", research_page(site))
     refresh_index_footer(ORDERED)
-    print("Built %d project pages, the digital forestry page, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(open_data.DATASETS)))
+    print("Built %d project pages, the projects list, the tools, research and digital forestry pages, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(open_data.DATASETS)))
 
 
 ORDERED = []

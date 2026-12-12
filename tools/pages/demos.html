@@ -1,0 +1,432 @@
+<!-- Body of the /demos/ page (sector tabs and demos). build_pages.py wraps it in the page.
+     Paths are relative to /demos/. Edit here, then run tools/build_pages.py. -->
+        <div class="sector-switch reveal" role="tablist" aria-label="Choose a sector">
+          <button class="sector" role="tab" id="sec-forests" aria-controls="forests" aria-selected="true" data-sector="forests">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z"/><path d="M12 20v2"/></svg>
+            <span><b>Forests</b><small>Agencies, licensees, First Nations</small></span>
+          </button>
+          <button class="sector" role="tab" id="sec-watersheds" aria-controls="watersheds" aria-selected="false" tabindex="-1" data-sector="watersheds">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
+            <span><b>Watersheds</b><small>Water utilities, regional districts</small></span>
+          </button>
+          <button class="sector" role="tab" id="sec-agriculture" aria-controls="agriculture" aria-selected="false" tabindex="-1" data-sector="agriculture">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2 0-3.5-1.5-3.5-4C10.5 5 12 6.5 12 9zM12 9c2 0 3.5-1.5 3.5-4-2 0-3.5 1.5-3.5 4z"/></svg>
+            <span><b>Agriculture</b><small>Commissions, agronomists, agri-retail</small></span>
+          </button>
+        </div>
+
+        <!-- ================================ FORESTS -->
+        <div class="sector-panel" role="tabpanel" id="forests" aria-labelledby="sec-forests">
+          <figure class="sector-banner">
+            <img src="../assets/media/banner-forests-1600.jpg" srcset="../assets/media/banner-forests-900.jpg 900w, ../assets/media/banner-forests-1600.jpg 1600w" sizes="(max-width: 1248px) calc(100vw - 36px), 1200px" width="1600" height="600" loading="lazy" alt="A mountain lake edged by pine forest with many red-needled trees">
+            <figcaption>Red-needled pine along Honeymoon Lake, Jasper National Park. Photo: <a href="https://commons.wikimedia.org/wiki/File:Honeymoon_Lake_-_Flickr_-_Bernd_Thaller.jpg" target="_blank" rel="noopener">Bernd Thaller</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption>
+          </figure>
+          <ul class="who" aria-label="Who I build for in forestry">
+            <li>Provincial &amp; federal forest agencies</li>
+            <li>Forest licensees &amp; timber sales</li>
+            <li>First Nations &amp; community forests</li>
+            <li>Forest health specialists</li>
+            <li>Carbon project developers</li>
+            <li>Parks &amp; protected areas</li>
+            <li>Research programs</li>
+          </ul>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 4-7 5 6"/><path d="M3 21h18"/></svg>
+              <b>What changed this forest?</b><span class="mono">Satellite time series · k-nearest neighbours</span>
+            </div>
+            <div class="tool-body">
+              <div class="tool-intro">
+                <div class="demo-info">
+                  <h3>Disturbance detective</h3>
+                  <p class="q">“Was it bark beetles, fire or logging, and when?”</p>
+                  <p>Each forest stand leaves a 36-year record in Landsat imagery. This model compares a stand's Normalized Burn Ratio (NBR) record with a library of stands whose cause is known, and the closest matches vote. That is time-series k-nearest-neighbour classification, the method behind my 99%-accurate provincial pest early-warning model, applied here to synthetic satellite records. Closeness is measured with dynamic time warping, so two stands still match when the same disturbance started a year or two apart.</p>
+                  <p>Click a stand to see its record and the neighbours that voted. Then add haze and cloud and watch the accuracy fall: cleaning the imagery matters as much as the model.</p>
+                </div>
+                <div class="demo-info">
+                  <h4>In a real engagement</h4>
+                  <ul class="ticks">
+                    <li>Cloud-masked Landsat and Sentinel-2 records from Google Earth Engine</li>
+                    <li>A reference library from aerial overview surveys, fire perimeters and harvest records</li>
+                    <li>Accuracy reported by cause, and maps planners open in ArcGIS</li>
+                    <li>Early-warning flags when a stand starts to look like an outbreak</li>
+                  </ul>
+                  <p class="demo-note">Synthetic landscape and records. Accuracy is measured against the synthetic truth, not real data.</p>
+                </div>
+              </div>
+              <div class="demo-app" id="knnApp">
+                <div class="tool-controls">
+                  <div class="ctl"><span class="ctl-l">Neighbours that vote (k)</span>
+                    <div class="seg-row small" role="radiogroup" aria-label="Number of neighbours that vote">
+                      <button type="button" class="seg-btn" data-k="1" role="radio" aria-checked="false">1</button>
+                      <button type="button" class="seg-btn" data-k="3" role="radio" aria-checked="false">3</button>
+                      <button type="button" class="seg-btn is-on" data-k="5" role="radio" aria-checked="true">5</button>
+                      <button type="button" class="seg-btn" data-k="9" role="radio" aria-checked="false">9</button>
+                    </div>
+                  </div>
+                  <div class="ctl"><span class="ctl-l">Image quality</span>
+                    <div class="seg-row small" role="radiogroup" aria-label="Image quality">
+                      <button type="button" class="seg-btn is-on" data-noise="0" role="radio" aria-checked="true">Clear</button>
+                      <button type="button" class="seg-btn" data-noise="1" role="radio" aria-checked="false">Some haze</button>
+                      <button type="button" class="seg-btn" data-noise="2" role="radio" aria-checked="false">Cloudy</button>
+                    </div>
+                  </div>
+                  <div class="ctl"><span class="ctl-l">Map shows</span>
+                    <div class="seg-row small" role="radiogroup" aria-label="Map view">
+                      <button type="button" class="seg-btn is-on" data-view="pred" role="radio" aria-checked="true">Model's answer</button>
+                      <button type="button" class="seg-btn" data-view="truth" role="radio" aria-checked="false">True cause</button>
+                      <button type="button" class="seg-btn" data-view="err" role="radio" aria-checked="false">Mistakes</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="split-2">
+                  <div class="col">
+                    <div class="acc-row">
+                      <div class="acc"><span>Accuracy</span><b id="knnAcc">-</b></div>
+                      <p class="acc-note" id="knnAccNote">&nbsp;</p>
+                    </div>
+                    <div class="gridmap-box"><svg id="knnMap" role="img" aria-label="Grid map of a synthetic forest landscape. Each square is a stand, coloured by the selected view. Use the arrow keys to move and Enter to choose a stand."></svg></div>
+                    <div class="hex-legend" id="knnLegend"></div>
+                  </div>
+                  <div class="col">
+                    <div class="hex-info" id="knnInfo" aria-live="polite">Click or tap a stand to see why the model chose its cause.</div>
+                    <figure class="mini-chart knn-chart">
+                      <figcaption>NBR record of the selected stand and the neighbours that voted, 1990-2025</figcaption>
+                      <div class="fig" id="knnFig"></div>
+                    </figure>
+                    <details class="table-view">
+                      <summary>View as table</summary>
+                      <div class="table-wrap"><table id="knnTable"><thead><tr><th scope="col">Year</th><th scope="col" class="num">Selected stand (NBR)</th></tr></thead><tbody></tbody></table></div>
+                    </details>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="agri-services">
+            <article class="asvc reveal"><h3>Digital forest twins &amp; growth and yield</h3><p>Test harvest, reforestation, wildfire and pest plans in a model first, with growth and yield projections for each. <a href="../digital-forestry/">How it works</a></p></article>
+            <article class="asvc reveal"><h3>Outbreak early warning &amp; risk indices</h3><p>Machine-learning risk for bark beetles and defoliators, delivered to the planners who act on it.</p></article>
+            <article class="asvc reveal"><h3>Wildfire risk &amp; burn severity</h3><p>Fuel and fire-risk maps before the season, and burn severity (dNBR) maps after it, to plan salvage, recovery and replanting.</p></article>
+            <article class="asvc reveal"><h3>Forest carbon &amp; biomass</h3><p>Biomass and carbon maps from inventory plots, LiDAR and satellite data, to support carbon project baselines and monitoring. Analysis, not third-party verification.</p></article>
+            <article class="asvc reveal"><h3>Disturbance &amp; change mapping</h3><p>What changed, where and when: beetles, fire, harvest and drought, from 40 years of satellite records.</p></article>
+            <article class="asvc reveal"><h3>LiDAR forest inventory</h3><p>Tree height, canopy cover, basal area and volume from airborne LiDAR, calibrated with ground plots.</p></article>
+            <article class="asvc reveal"><h3>Climate range shifts &amp; invasive species</h3><p>Where forest pests and invaders could establish under future climate scenarios.</p></article>
+            <article class="asvc reveal"><h3>Forest health data hubs &amp; field apps</h3><p>Hubs, portals and Survey123 apps that join legacy records with new data streams.</p></article>
+            <article class="asvc reveal"><h3>Old-growth &amp; inventory analytics</h3><p>Very large spatial datasets cleaned and analysed with reproducible Python pipelines.</p></article>
+            <article class="asvc reveal"><h3>Cumulative effects &amp; reporting</h3><p>How beetles, fire, drought and defoliators interact, written up for provincial reporting.</p></article>
+          </div>
+
+          <div class="proof reveal">
+            <p class="proof-lead">Track record in British Columbia's forests</p>
+            <div class="proof-grid">
+              <div><b>Province-wide</b><span>BC Bark Beetle Data Hub, portal and field apps, designed and built for the Ministry of Forests</span></div>
+              <div><b>99%</b><span>classification accuracy of a forest pest early-warning model</span></div>
+              <div><b>$290K</b><span>in forest pest research grants as principal or co-investigator (fRI Research, BC Ministry of Forests)</span></div>
+            </div>
+            <a class="btn btn-magnet" href="../#contact" data-topic="A forest health, pest or disturbance tool">Talk about your forest <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- ================================ WATERSHEDS -->
+        <div class="sector-panel" role="tabpanel" id="watersheds" aria-labelledby="sec-watersheds" hidden>
+          <figure class="sector-banner">
+            <div class="vid-wrap">
+              <video class="auto-video" muted loop playsinline preload="none" poster="../assets/media/river-flyover.jpg" aria-label="Drone footage moving along a rocky river through forest" width="1280" height="720">
+                <source src="../assets/media/river-flyover.mp4" type="video/mp4">
+              </video>
+              <button class="vid-toggle" type="button" aria-label="Pause video" hidden><span aria-hidden="true">❚❚</span></button>
+            </div>
+            <figcaption>Drone footage of a forested river, Molalla River, Oregon. Video: Greg Shine, <a href="https://commons.wikimedia.org/wiki/File:Molalla_River_in_autumn_(44505440464).webm" target="_blank" rel="noopener">US Bureau of Land Management</a>, public domain.</figcaption>
+          </figure>
+          <ul class="who" aria-label="Who I build for in watersheds">
+            <li>Water utilities &amp; regional districts</li>
+            <li>Municipalities</li>
+            <li>Watershed &amp; stewardship groups</li>
+            <li>Conservation &amp; land trusts</li>
+            <li>Provincial agencies</li>
+            <li>Engineering &amp; environmental firms</li>
+          </ul>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+              <b>Canopy change explorer</b><span class="mono">Landsat record since 1986 · field watch list</span>
+            </div>
+            <div class="tool-body">
+              <div class="tool-intro">
+                <div class="demo-info">
+                  <h3>Forest health around your water supply</h3>
+                  <p class="q">“Where is the forest changing, and where should crews look first?”</p>
+                  <p>Forests protect drinking water by holding soil and shading streams. This tool maps canopy cover change in every cell of a watershed against a 1986 satellite baseline. Drag through the years or press play to watch harvest, fire, defoliation and drought come and go, and old cutblocks grow back.</p>
+                  <p>Then build a field watch list: cells with the biggest canopy loss, ranked higher when the loss happened in the last five years or sits close to the reservoir and its streams.</p>
+                </div>
+                <div class="demo-info">
+                  <h4>In a real engagement</h4>
+                  <ul class="ticks">
+                    <li>NDVI, EVI and NBR from Landsat and Sentinel-2 in Google Earth Engine</li>
+                    <li>Crown-browning hotspots from aerial imagery, checked against forest health surveys</li>
+                    <li>Terrain stability and distance to water in the watch list</li>
+                    <li>A portal and an annual update your staff can run</li>
+                  </ul>
+                  <p class="demo-note">Synthetic watershed and events, for illustration. Not data from any real watershed.</p>
+                </div>
+              </div>
+              <div class="demo-app" id="wsApp">
+                <div class="tool-controls ws-controls">
+                  <label class="mini-range ws-year"><span>Year <output id="wsYearOut">2025</output></span><input type="range" id="wsYear" min="1987" max="2025" step="1" value="2025"></label>
+                  <button type="button" class="btn btn-ghost btn-small" id="wsPlay">▶ Play 1986 → 2025</button>
+                  <button type="button" class="btn btn-small" id="wsWatch" aria-pressed="false">Build watch list</button>
+                </div>
+                <div class="calc-stats ws-stats">
+                  <div><span>Forest with canopy loss</span><b id="wsLoss">-</b><small>10+ points below 1986</small></div>
+                  <div><span>Forest with canopy gain</span><b id="wsGain">-</b><small>10+ points above 1986</small></div>
+                  <div><span>Mean canopy cover</span><b id="wsMean">-</b><small id="wsMeanNote">&nbsp;</small></div>
+                </div>
+                <div class="split-2">
+                  <div class="col">
+                    <div class="gridmap-box"><svg id="wsMap" role="img" aria-label="Map of a synthetic watershed. Each cell is coloured by canopy cover change since 1986. Use the arrow keys to move and Enter to choose a cell."></svg></div>
+                    <div class="hex-legend" id="wsLegend"></div>
+                  </div>
+                  <div class="col">
+                    <div class="hex-info" id="wsInfo" aria-live="polite">Click or tap a cell for its canopy record.</div>
+                    <figure class="mini-chart ws-chart">
+                      <figcaption>Share of the watershed's forest with 10+ points of canopy loss since 1986</figcaption>
+                      <div class="fig" id="wsFig"></div>
+                    </figure>
+                    <figure class="mini-chart ws-bars">
+                      <figcaption id="wsBarsCap">Canopy loss by sub-basin, 2025</figcaption>
+                      <div id="wsBars" class="hbars"></div>
+                    </figure>
+                    <details class="table-view">
+                      <summary>View as table</summary>
+                      <div class="table-wrap"><table id="wsTable"><thead><tr><th scope="col">Year</th><th scope="col" class="num">Forest with loss (%)</th><th scope="col" class="num">Forest with gain (%)</th><th scope="col" class="num">Mean canopy (%)</th></tr></thead><tbody></tbody></table></div>
+                    </details>
+                  </div>
+                </div>
+                <div class="watch" id="wsWatchBox" hidden>
+                  <h4>Field watch list, <span id="wsWatchYear">2025</span></h4>
+                  <ol id="wsWatchList"></ol>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="agri-services">
+            <article class="asvc reveal"><h3>Canopy &amp; forest health monitoring</h3><p>Annual satellite indices and change maps, back to 1986.</p></article>
+            <article class="asvc reveal"><h3>Disturbance risk to source water</h3><p>Fire, drought and insect risk mapped against intakes, reservoirs and streams.</p></article>
+            <article class="asvc reveal"><h3>Urban &amp; community tree canopy</h3><p>Canopy cover and change from LiDAR and high-resolution imagery, by neighbourhood, to track urban forest targets.</p></article>
+            <article class="asvc reveal"><h3>Hotspots &amp; field watch lists</h3><p>Canopy loss and crown browning ranked by terrain and distance to water, so crews go where it matters.</p></article>
+            <article class="asvc reveal"><h3>Forest health portals for water managers</h3><p>Decades of records in one portal that staff use without GIS software.</p></article>
+            <article class="asvc reveal"><h3>Species-at-risk habitat</h3><p>Habitat suitability models and maps for species at risk, for environmental assessments and recovery planning.</p></article>
+            <article class="asvc reveal"><h3>Invasive plant early detection</h3><p>Risk maps that tell field crews where to survey first, along roads, streams and shorelines, before new invaders spread.</p></article>
+            <article class="asvc reveal"><h3>Repeatable annual updates</h3><p>Tested Python pipelines and manuals, so your team can run the update every year.</p></article>
+            <article class="asvc reveal"><h3>Reporting for boards &amp; the public</h3><p>Plain-language summaries, story maps and briefings.</p></article>
+          </div>
+
+          <div class="proof reveal">
+            <p class="proof-lead">Track record in drinking-water watersheds</p>
+            <div class="proof-grid">
+              <div><b>Since 1986</b><span>satellite canopy-change record for a regional drinking-water watershed</span></div>
+              <div><b>3 indices</b><span>NDVI, EVI and NBR from Landsat and Sentinel-2, computed by a tested Python tool</span></div>
+              <div><b>Every year</b><span>update designed so in-house staff can repeat it</span></div>
+            </div>
+            <a class="btn btn-magnet" href="../#contact" data-topic="Watershed or canopy monitoring">Talk about your watershed <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- ================================ AGRICULTURE -->
+        <div class="sector-panel" role="tabpanel" id="agriculture" aria-labelledby="sec-agriculture" hidden>
+          <figure class="sector-banner">
+            <img src="../assets/media/banner-agriculture-1600.jpg" srcset="../assets/media/banner-agriculture-900.jpg 900w, ../assets/media/banner-agriculture-1600.jpg 1600w" sizes="(max-width: 1248px) calc(100vw - 36px), 1200px" width="1600" height="600" loading="lazy" alt="A flowering canola field under a cloudy evening sky">
+            <figcaption>Canola under a prairie sky. Photo: <a href="https://commons.wikimedia.org/wiki/File:Canola_Sky_(29620758675).jpg" target="_blank" rel="noopener">Cory Denton</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption>
+          </figure>
+        <ul class="who" aria-label="Who I build for in agriculture">
+          <li>Commodity commissions &amp; grower groups</li>
+          <li>Growers &amp; farm managers</li>
+          <li>Agronomists &amp; agri-retail</li>
+          <li>Crop protection &amp; seed companies</li>
+          <li>Crop insurers &amp; ag lenders</li>
+          <li>Government &amp; regulators</li>
+          <li>Research programs</li>
+        </ul>
+
+        <div class="agri-demo reveal">
+          <div class="tabs" role="tablist" aria-label="Agriculture tools">
+            <button class="tab" role="tab" id="tab-spray" aria-controls="panel-spray" aria-selected="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20V10M12 20V4M17 20v-7"/></svg>Should I spray?</button>
+            <button class="tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="2.5"/></svg><span>Field reports<span class="tab-more"> → live risk map</span></span></button>
+            <button class="tab" role="tab" id="tab-dd" aria-controls="panel-dd" aria-selected="false" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>When to scout</button>
+          </div>
+
+          <!-- Tool 1: spray decision -->
+          <div class="tabpanel" role="tabpanel" id="panel-spray" aria-labelledby="tab-spray">
+            <div class="demo-grid">
+              <div class="demo-info">
+                <h3>Spray decision calculator</h3>
+                <p class="q">“I counted pests this morning. Does spraying pay?”</p>
+                <p>It applies the economic injury level (EIL): the pest count at which the value of crop saved by spraying equals the cost of spraying. Below it, spraying costs more than it saves and harms beneficial insects without need. The action threshold sits below the EIL so there is time to act before losses pay for a spray.</p>
+                <h4>In a real engagement</h4>
+                <ul class="ticks">
+                  <li>Published, crop- and pest-specific yield-loss values and thresholds</li>
+                  <li>Live crop prices and your product and application costs</li>
+                  <li>Built into your scouting app, website or dashboard, alongside provincial guidelines</li>
+                </ul>
+                <p class="demo-note">Example values only, including the yield loss per pest. Not agronomic advice: use provincial guidelines and your agronomist.</p>
+              </div>
+              <div class="demo-app calc" id="calc">
+                <div class="seg-row" role="radiogroup" aria-label="Crop preset">
+                  <button type="button" class="seg-btn is-on" data-preset="canola" role="radio" aria-checked="true">Canola</button>
+                  <button type="button" class="seg-btn" data-preset="wheat" role="radio" aria-checked="false">Wheat</button>
+                  <button type="button" class="seg-btn" data-preset="peas" role="radio" aria-checked="false">Field peas</button>
+                </div>
+                <div class="calc-inputs">
+                  <label class="num"><span>Crop price <small>$/bu</small></span><input type="number" id="cPrice" min="1" max="60" step="0.25"></label>
+                  <label class="num"><span>Spray cost <small>$/ac, product + application</small></span><input type="number" id="cCost" min="1" max="150" step="1"></label>
+                  <label class="num"><span>Yield loss per pest <small>bu/ac, per pest per sample</small></span><input type="number" id="cLoss" min="0.01" max="5" step="0.01"></label>
+                  <label class="num"><span>Control efficacy <small>%</small></span><input type="number" id="cEff" min="10" max="100" step="1"></label>
+                  <label class="num"><span>Field size <small>acres</small></span><input type="number" id="cAcres" min="1" max="20000" step="10"></label>
+                </div>
+                <label class="count-label" for="cCount">Pests counted per sample: <output id="cCountOut">3.0</output></label>
+                <input type="range" id="cCount" min="0" max="20" step="0.5" value="3">
+                <div class="gauge" aria-hidden="true">
+                  <div class="gauge-zones"><i class="gz-ok"></i><i class="gz-warn"></i><i class="gz-bad"></i></div>
+                  <span class="gauge-mark" id="gET"><b>Action threshold</b></span>
+                  <span class="gauge-mark eil" id="gEIL"><b>EIL</b></span>
+                  <span class="gauge-needle" id="gNeedle"></span>
+                </div>
+                <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+                <div class="calc-stats">
+                  <div><span>Economic injury level</span><b id="oEIL">-</b><small>pests per sample</small></div>
+                  <div><span>Action threshold</span><b id="oET">-</b><small>set at 80% of EIL in this demo</small></div>
+                  <div><span>Net return of spraying</span><b id="oNet">-</b><small id="oNetField">&nbsp;</small></div>
+                </div>
+                <figure class="mini-chart">
+                  <figcaption>Net return from spraying ($/ac) by pest count</figcaption>
+                  <div class="fig" id="netFig"></div>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 2: field reports + hex map -->
+          <div class="tabpanel" role="tabpanel" id="panel-map" aria-labelledby="tab-map" hidden>
+            <div class="demo-grid map-grid">
+              <div class="phone" aria-label="Example field report app">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <form class="phone-screen" id="reportForm">
+                  <div class="phone-head"><img src="../assets/img/logo.svg" alt="" width="22" height="22"><b>Field report</b><span class="mono">DEMO</span></div>
+                  <label class="pf"><span>Pest seen</span>
+                    <select id="rPest">
+                      <option>Flea beetles</option><option>Grasshoppers</option><option>Aphids</option><option>Wheat midge</option><option>Lygus bugs</option>
+                    </select>
+                  </label>
+                  <fieldset class="pf"><legend>How many?</legend>
+                    <div class="pill-row">
+                      <label><input type="radio" name="rDen" value="1"><span>Low</span></label>
+                      <label><input type="radio" name="rDen" value="2" checked><span>Moderate</span></label>
+                      <label><input type="radio" name="rDen" value="3"><span>High</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="pf"><legend>Beneficial insects seen</legend>
+                    <div class="pill-row wrap">
+                      <label><input type="checkbox" name="rBen" value="Lady beetles"><span>Lady beetles</span></label>
+                      <label><input type="checkbox" name="rBen" value="Hoverflies"><span>Hoverflies</span></label>
+                      <label><input type="checkbox" name="rBen" value="Lacewings"><span>Lacewings</span></label>
+                      <label><input type="checkbox" name="rBen" value="Parasitoid wasps"><span>Parasitoid wasps</span></label>
+                    </div>
+                  </fieldset>
+                  <div class="pf loc"><span>Location</span><b id="rLoc">Tap a hexagon on the map</b></div>
+                  <button class="btn btn-small phone-send" type="submit" id="rSend">Send report</button>
+                  <p class="phone-msg" id="rMsg" role="status" aria-live="polite"></p>
+                </form>
+              </div>
+              <div class="hexwrap">
+                <div class="hex-top">
+                  <div class="seg-row small" role="radiogroup" aria-label="Map layer">
+                    <button type="button" class="seg-btn is-on" data-layer="pest" role="radio" aria-checked="true">Pest pressure</button>
+                    <button type="button" class="seg-btn" data-layer="ben" role="radio" aria-checked="false">Beneficials</button>
+                    <button type="button" class="seg-btn" data-layer="zone" role="radio" aria-checked="false">Management zones</button>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-small" id="simSeason">+ Simulate 25 reports</button>
+                </div>
+                <div class="hexmap-box">
+                  <svg id="hexMap" role="img" aria-label="Hexagon map of an example farming region, coloured by the selected layer"></svg>
+                </div>
+                <div class="hex-legend" id="hexLegend"></div>
+                <div class="hex-info" id="hexInfo" aria-live="polite">Hover or tap a hexagon for details. Reports are pooled into hexagons, so no individual farm is ever shown.</div>
+                <p class="demo-note">Synthetic region and reports. For simplicity the pest layer combines all pests into one score; a real map gives each pest its own layer and threshold. The privacy design (GPS optional, reports pooled to hexagons) follows good practice for farmer-reported data, the same practice used in the IRIS research project.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 3: degree days -->
+          <div class="tabpanel" role="tabpanel" id="panel-dd" aria-labelledby="tab-dd" hidden>
+            <div class="demo-grid">
+              <div class="demo-info">
+                <h3>Pest timing forecast</h3>
+                <p class="q">“When should we start scouting this year?”</p>
+                <p>Insects develop with accumulated heat, measured in degree-days. Add up each day's mean temperature above a pest's base temperature (the simple-average method) and you can forecast when it will emerge, and how far ahead of or behind a normal year it is.</p>
+                <h4>In a real engagement</h4>
+                <ul class="ticks">
+                  <li>Published base temperatures and thresholds for each pest</li>
+                  <li>Daily weather-station and gridded climate data</li>
+                  <li>Maps, alerts and a grower-facing page for the crops, pests or regions existing forecasts don't cover</li>
+                </ul>
+                <p class="demo-note">Example weather and parameters, for illustration only.</p>
+              </div>
+              <div class="demo-app">
+                <div class="dd-controls">
+                  <div class="seg-row small" role="radiogroup" aria-label="Season">
+                    <button type="button" class="seg-btn" data-season="cool" role="radio" aria-checked="false">Cool spring</button>
+                    <button type="button" class="seg-btn is-on" data-season="normal" role="radio" aria-checked="true">Average</button>
+                    <button type="button" class="seg-btn" data-season="warm" role="radio" aria-checked="false">Warm spring</button>
+                  </div>
+                  <label class="mini-range"><span>Base temperature <output id="ddBaseOut">5.0 °C</output></span><input type="range" id="ddBase" min="0" max="12" step="0.5" value="5"></label>
+                  <label class="mini-range"><span>Emergence threshold <output id="ddThrOut">600 DD</output></span><input type="range" id="ddThr" min="150" max="1500" step="25" value="600"></label>
+                </div>
+                <div class="calc-stats dd-stats">
+                  <div><span>Predicted emergence</span><b id="ddDate">-</b><small id="ddDiff">&nbsp;</small></div>
+                  <div><span>Start scouting by</span><b id="ddScout">-</b><small>a week before emergence</small></div>
+                  <div><span>Average year</span><b id="ddNormal">-</b><small>same threshold</small></div>
+                </div>
+                <figure class="dd-chart">
+                  <figcaption>Cumulative degree-days from April 1, this season vs an average year</figcaption>
+                  <div class="fig" id="ddFig"></div>
+                </figure>
+                <details class="table-view">
+                  <summary>View as table</summary>
+                  <div class="table-wrap"><table id="ddTable"><thead><tr><th scope="col">Date</th><th scope="col" class="num">This season (DD)</th><th scope="col" class="num">Average year (DD)</th></tr></thead><tbody></tbody></table></div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="agri-services">
+          <article class="asvc reveal"><h3>Pest risk &amp; range-expansion forecasts</h3><p>Which pests could reach your growing region, and when, under today's and future climates.</p></article>
+          <article class="asvc reveal"><h3>Drone crop health analysis</h3><p>Multispectral drone imagery turned into crop vigour and stress maps (NDVI, NDRE), from your own drone or a certified operator's flights.</p></article>
+          <article class="asvc reveal"><h3>Precision-ag management zones</h3><p>In-field zones from multi-year satellite vegetation, yield and soil data, ready for variable-rate plans with your agronomist.</p></article>
+          <article class="asvc reveal"><h3>Thresholds &amp; spray decision tools</h3><p>Economic thresholds built into tools agronomists use at the field edge.</p></article>
+          <article class="asvc reveal"><h3>Field scouting apps &amp; live dashboards</h3><p>Bilingual Survey123 apps with privacy built in, feeding maps that update as reports arrive.</p></article>
+          <article class="asvc reveal"><h3>Crop &amp; climate risk mapping</h3><p>Where heat, drought and pest pressure are building across your acres, for growers, insurers and lenders.</p></article>
+          <article class="asvc reveal"><h3>Beneficial insect &amp; biocontrol mapping</h3><p>Where natural enemies already keep pests in check, and where habitat is worth protecting.</p></article>
+          <article class="asvc reveal"><h3>Economic impact &amp; research ROI</h3><p>What pests cost, and where research and extension dollars return the most.</p></article>
+          <article class="asvc reveal"><h3>Evidence for regulatory reviews</h3><p>Spatial evidence on pest pressure and alternatives, prepared for regulators and decision-makers.</p></article>
+        </div>
+
+        <div class="proof reveal">
+          <p class="proof-lead">Track record on the Canadian Prairies</p>
+          <div class="proof-grid">
+            <div><b>~$204M</b><span>a year: first national estimate of what Prairie crop insect pests cost</span></div>
+            <div><b>22</b><span>pest and beneficial insect taxa in scope for IRIS, the Prairie pest risk research project I co-lead</span></div>
+            <div><b>$573K</b><span>in agricultural pest research grants as co-principal investigator (ADF, WGRF)</span></div>
+          </div>
+          <a class="btn btn-magnet" href="../#contact" data-topic="A farm decision tool (spray, scouting or risk map)">Build a tool for your growers <span aria-hidden="true">→</span></a>
+        </div>
+        </div>
+
+        <p class="tools-note reveal"><b>About these demos.</b> They are small, simplified versions of tools that are far more complex in real projects. They run entirely in your browser on synthetic data, to show methods I use. They are not outputs of, and are not endorsed by, any research project, funder or agency I have worked with. Research tools such as IRIS are delivered through their own projects, and research grants are named on this site for transparency only.</p>

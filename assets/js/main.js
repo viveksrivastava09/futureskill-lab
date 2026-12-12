@@ -24,6 +24,13 @@
   function plain(s) { return String(s).replace(/_/g, ""); }
 
   /* ---------------------------------------------------------------- basics */
+  // Old home page links to sections that now have their own pages
+  if ($("#hero")) {
+    var moved = { forests: "demos/#forests", watersheds: "demos/#watersheds", agriculture: "demos/#agriculture", research: "research/" };
+    var hashId = (location.hash || "").slice(1);
+    if (moved[hashId] && !document.getElementById(hashId)) { location.replace(moved[hashId]); return; }
+  }
+
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -101,8 +108,6 @@
   /* -------------------------------------------------------------- projects */
   var projects = SITE.projects || [];
   var grid = $("#projectsGrid");
-  var countEl = $("#projectCount");
-  var currentFilter = "all";
 
   // Cover art lives in covers.js (shared with the project pages).
   var cover = (window.FSLCovers && window.FSLCovers.cover) || function () { return ""; };
@@ -121,44 +126,19 @@
       '<span class="more">Read the full project <span aria-hidden="true">→</span></span>' +
       '</a>';
   }
-  // Strongest work first: consulting projects, then the best-known results.
-  // Under "All", only the first PROJECT_LIMIT show until "Show all" is pressed.
+  // The home page shows the strongest six: consulting projects, then the best-known
+  // results. Keep PROJECT_FIRST the same as ORDER_FIRST in tools/build_pages.py,
+  // which orders the full list on /projects/.
   var PROJECT_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"];
   var PROJECT_LIMIT = 6;
-  var expanded = false;
-  var moreBtn = $("#projectsMore");
   if (grid) {
     var ordered = PROJECT_FIRST.map(function (id) { return projects.filter(function (p) { return p.id === id; })[0]; })
       .filter(Boolean)
       .concat(projects.filter(function (p) { return PROJECT_FIRST.indexOf(p.id) === -1; }));
-    grid.innerHTML = ordered.map(projectCard).join("");
+    grid.innerHTML = ordered.slice(0, PROJECT_LIMIT).map(projectCard).join("");
+    var allLink = $("#projectsAll");
+    if (allLink && projects.length > PROJECT_LIMIT) allLink.innerHTML = "See all " + projects.length + ' projects <span aria-hidden="true">→</span>';
   }
-  function visibleProjects() {
-    return $$(".project", grid).filter(function (el) { return !el.classList.contains("is-hidden"); });
-  }
-  function applyFilter(f, initial) {
-    currentFilter = f;
-    var matched = 0;
-    $$(".project", grid).forEach(function (el) {
-      var match = f === "all" || el.getAttribute("data-status") === f || el.getAttribute("data-sectors").split(" ").indexOf(f) !== -1;
-      var show = match && (f !== "all" || expanded || matched < PROJECT_LIMIT);
-      if (match) matched++;
-      el.classList.toggle("is-hidden", !show);
-      if (show && !initial) { el.style.transitionDelay = "0ms"; el.classList.add("is-in"); }
-    });
-    var n = visibleProjects().length;
-    countEl.textContent = "Showing " + n + " of " + projects.length + " projects";
-    if (moreBtn) {
-      moreBtn.hidden = !(f === "all" && !expanded && projects.length > PROJECT_LIMIT);
-      moreBtn.textContent = "Show all " + projects.length + " projects";
-    }
-  }
-  if (moreBtn) moreBtn.addEventListener("click", function () {
-    expanded = true;
-    applyFilter("all");
-    var next = $$(".project", grid)[PROJECT_LIMIT];
-    if (next) next.focus();
-  });
 
   // Sector service lists: the strongest three show, the rest fold away
   $$(".agri-services").forEach(function (list) {
@@ -178,14 +158,6 @@
       b.textContent = open ? "Show all " + cards.length + " services" : "Show fewer services";
     });
   });
-  $$("#projects .chip").forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      $$("#projects .chip").forEach(function (c) { c.classList.remove("is-on"); c.setAttribute("aria-pressed", "false"); });
-      chip.classList.add("is-on"); chip.setAttribute("aria-pressed", "true");
-      applyFilter(chip.getAttribute("data-filter"));
-    });
-  });
-  if (grid) applyFilter("all", true);
 
 
   /* --------------------------------------------------- SDM interactive lab */
@@ -548,6 +520,25 @@
       var bookRow = $("#bookRow"), bookLink = $("#bookLink");
       if (bookRow && bookLink) { bookLink.href = c.bookingUrl; bookRow.hidden = false; }
     }
+
+    // "Talk about your forest" style links pre-select the contact form topic, on this
+    // page or, through sessionStorage, on the home page they lead to
+    function pickTopic(want) {
+      var sel = $("#fTopic");
+      if (!sel || !want) return;
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === want) { sel.selectedIndex = i; break; }
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-topic]");
+      if (!a) return;
+      var want = a.getAttribute("data-topic");
+      if ($("#fTopic")) pickTopic(want);
+      else { try { sessionStorage.setItem("fslTopic", want); } catch (err) { /* private mode: no topic carried */ } }
+    });
+    try {
+      var carried = sessionStorage.getItem("fslTopic");
+      if (carried && $("#fTopic")) { pickTopic(carried); sessionStorage.removeItem("fslTopic"); }
+    } catch (err) { /* storage blocked */ }
 
     var form = $("#contactForm");
     if (!form) return;

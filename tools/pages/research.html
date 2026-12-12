@@ -1,0 +1,148 @@
+<!-- Body of the /research/ page: funding, publications and figures. build_pages.py wraps it.
+     Paths are relative to /research/. Grants, papers and roles come from assets/js/data.js. -->
+        <div class="research-grid">
+          <figure class="card chart-card reveal" aria-labelledby="grantsTitle">
+            <figcaption>
+              <h3 id="grantsTitle">Competitive research funding by grant, as principal or co-investigator (CAD)</h3>
+              <p class="mono small">2018-2028 · total ≈ $870K</p>
+            </figcaption>
+            <div class="bars" id="grantBars"></div>
+            <details class="table-view">
+              <summary>View as table</summary>
+              <div class="table-wrap"><table id="grantTable"><thead><tr><th scope="col">Years</th><th scope="col">Funder</th><th scope="col">Project</th><th scope="col" class="num">CAD</th></tr></thead><tbody></tbody></table></div>
+            </details>
+          </figure>
+
+          <div class="card pubs reveal">
+            <div class="pubs-head">
+              <h3>Peer-reviewed publications</h3>
+              <label class="search"><span class="sr-only">Search publications</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <input type="search" id="pubSearch" placeholder="Search title, journal, co-author…" autocomplete="off">
+              </label>
+            </div>
+            <div class="filters filters-small" role="group" aria-label="Filter publications by topic">
+              <button class="chip is-on" data-topic="all" aria-pressed="true">All</button>
+              <button class="chip" data-topic="forest" aria-pressed="false">Forest pests</button>
+              <button class="chip" data-topic="agriculture" aria-pressed="false">Crop pests</button>
+              <button class="chip" data-topic="invasion" aria-pressed="false">Invasions</button>
+              <button class="chip" data-topic="methods" aria-pressed="false">Methods</button>
+              <button class="chip" data-topic="ecology" aria-pressed="false">Ecology</button>
+            </div>
+            <p class="filter-count" id="pubCount" aria-live="polite"></p>
+            <ol class="pub-list" id="pubList"></ol>
+            <p class="mono small pub-foot">Titles open each paper through its DOI. Full record on <a href="https://scholar.google.com/citations?user=W2EetFYAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://www.researchgate.net/profile/Vivek-Srivastava-9" target="_blank" rel="noopener">ResearchGate</a>.</p>
+          </div>
+        </div>
+
+        <section class="figs" aria-labelledby="figsTitle">
+          <div class="figs-head reveal">
+            <h3 id="figsTitle">Figures from published studies</h3>
+            <p>Maps and charts from open-access papers I co-authored, reproduced under their CC BY 4.0 licence (resized only). Each image opens the paper.</p>
+          </div>
+          <div class="figs-grid">
+            <figure class="fig-card reveal">
+              <a class="fig-img" href="https://doi.org/10.1093/jee/toaf071" target="_blank" rel="noopener"><img src="../assets/media/figs/wertman2025-canola-pests.jpg" alt="Maps of North America showing current and 2041-2070 habitat suitability for the cabbage stem flea beetle and the pollen beetle, with close-ups of the Prairies and northern Plains" width="736" height="537" loading="lazy"></a>
+              <figcaption>
+                <b>Risk maps for two canola pests</b>
+                <p>The cabbage stem flea beetle and the pollen beetle damage oilseed rape in Europe and threaten canola in North America, where the pollen beetle is already present in the northeast. Ensemble species distribution models map where each could establish under today's climate (1981-2010) and in 2041-2070 under a high-emissions scenario (SSP3-7.0). For both, habitat in northern North America becomes more suitable over time.</p>
+                <p class="fig-cite">Wertman, Srivastava &amp; Wist (2025), <i>Journal of Economic Entomology</i> · <a href="https://doi.org/10.1093/jee/toaf071" target="_blank" rel="noopener">doi.org/10.1093/jee/toaf071</a> · Graphical abstract, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+              </figcaption>
+            </figure>
+            <figure class="fig-card reveal">
+              <a class="fig-img" href="https://doi.org/10.1016/j.ecochg.2024.100084" target="_blank" rel="noopener"><img src="../assets/media/figs/hartl2024-pea-aphid-global.jpg" alt="World map of modelled habitat suitability for the pea aphid under current climate, with close-ups of North America and the Eastern Hemisphere; red marks the most suitable areas" width="1100" height="707" loading="lazy"></a>
+              <figcaption>
+                <b>Pea aphid habitat, worldwide</b>
+                <p>Modelled habitat suitability for the pea aphid, a major pest of pea and other legume crops, under current climate. Red marks the areas most suitable for establishment, blue the least. The study then projects how suitability changes under three climate scenarios.</p>
+                <p class="fig-cite">Hartl, Srivastava, Prager &amp; Wist (2024), <i>Climate Change Ecology</i> · <a href="https://doi.org/10.1016/j.ecochg.2024.100084" target="_blank" rel="noopener">doi.org/10.1016/j.ecochg.2024.100084</a> · Figure 2, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+              </figcaption>
+            </figure>
+            <figure class="fig-card reveal">
+              <a class="fig-img" href="https://doi.org/10.1038/s41598-019-57020-7" target="_blank" rel="noopener"><img src="../assets/media/figs/srivastava2020-asian-gypsy-moth-canada.jpg" alt="Four maps comparing GARP and MaxEnt suitability for the Asian gypsy moth in British Columbia and in the Maritime provinces, classed from very low to high" width="758" height="486" loading="lazy"></a>
+              <figcaption>
+                <b>Asian gypsy moth risk in Canada, two ways <span class="pub-tag">First author</span></b>
+                <p>Two modelling methods, GARP and MaxEnt, map where the Asian gypsy moth could establish in British Columbia (top) and the Maritime provinces (bottom), from very low to high suitability. Showing both side by side makes clear where the methods agree and where the risk call depends on the model.</p>
+                <p class="fig-cite">Srivastava, Griess &amp; Keena (2020), <i>Scientific Reports</i> · <a href="https://doi.org/10.1038/s41598-019-57020-7" target="_blank" rel="noopener">doi.org/10.1038/s41598-019-57020-7</a> · Figure 2, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+              </figcaption>
+            </figure>
+            <figure class="fig-card reveal">
+              <a class="fig-img" href="https://doi.org/10.3390/insects11080479" target="_blank" rel="noopener"><img src="../assets/media/figs/srivastava2020-forest-invaders-niche.jpg" alt="Four world maps of occurrence records for Sirex woodwasp, sudden oak death, Asian longhorned beetle and Dutch elm disease, with native ranges circled in green" width="771" height="578" loading="lazy"></a>
+              <figcaption>
+                <b>Four forest invaders, at home and abroad <span class="pub-tag">First author</span></b>
+                <p>Records of Sirex woodwasp, Asian longhorned beetle, sudden oak death and Dutch elm disease, with native ranges circled in green. The study compared the climate each species occupies at home with the climate where it has invaded, to test whether invaders shift their niche. The origin of Dutch elm disease is uncertain; the study treats Asia as its native range.</p>
+                <p class="fig-cite">Srivastava, Liang, Keena, Roe, Hamelin &amp; Griess (2020), <i>Insects</i> · <a href="https://doi.org/10.3390/insects11080479" target="_blank" rel="noopener">doi.org/10.3390/insects11080479</a> · Figure 1, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+              </figcaption>
+            </figure>
+            <figure class="fig-card fig-wide reveal">
+              <a class="fig-img" href="https://doi.org/10.1139/cjps-2025-0020" target="_blank" rel="noopener"><img src="../assets/media/figs/srivastava2025-prairie-pest-impact.jpg" alt="Bar charts of impact scores for 20 Prairie insect pests from 2015 to 2024, for Alberta, Manitoba, Saskatchewan and all three provinces; flea beetles, grasshoppers, cutworms and lygus bugs score highest overall" width="780" height="818" loading="lazy"></a>
+              <figcaption>
+                <b>Which insect pests cost Prairie farmers most <span class="pub-tag">First author</span></b>
+                <p>Each pest's impact score in an average year, from the Western Committee on Crop Pests reports for 2015 to 2024, for Alberta, Manitoba and Saskatchewan and for all three together. Flea beetles, grasshoppers, cutworms and lygus bugs lead.</p>
+                <p>Together with the other pests, they cost Prairie farmers about $204 million in an average year. The paper also sets out which records would make the next estimate better: standard pest reports, the area treated and what the control cost.</p>
+                <p class="fig-cite">Srivastava, Wist &amp; Cárcamo (2025), <i>Canadian Journal of Plant Science</i> · <a href="https://doi.org/10.1139/cjps-2025-0020" target="_blank" rel="noopener">doi.org/10.1139/cjps-2025-0020</a> · Figure 1, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="figs figs-wip" aria-labelledby="wipTitle">
+          <div class="figs-head reveal">
+            <h3 id="wipTitle">From current projects</h3>
+            <p>Recent figures from work that is still under way and not yet peer reviewed, one from each sector. Select an image to open it at full size.</p>
+          </div>
+          <div class="wip-list">
+            <figure class="fig-card wip-card reveal">
+              <a class="fig-img" href="../assets/media/figs/mpb-holobiont-range-change-2071-2100.jpg" target="_blank" rel="noopener"><img src="../assets/media/figs/mpb-holobiont-range-change-2071-2100.jpg" alt="Two maps of North America comparing today with 2071-2100 under SSP2-4.5 and SSP5-8.5: mountain pine beetle habitat expands in the Yukon and Northwest Territories and contracts in the US Rockies and western Alberta, with blue lines marking the fungal cold limit and yellow lines the heat limit" width="1400" height="950" loading="lazy"></a>
+              <figcaption>
+                <div>
+                  <span class="wip-sector">Forests</span>
+                  <b>Where mountain pine beetle outbreaks may go by 2100</b>
+                  <p>Colours show the change in habitat suitable for outbreak populations of the beetle between today (1991-2020) and 2071-2100, under a middle (SSP2-4.5, left) and a high (SSP5-8.5, right) emissions scenario. Red is expansion, mostly in the Yukon and Northwest Territories; green is contraction, mainly in the US Rockies and western Alberta; dark grey is no change. Blue lines enclose areas with at least 7 winter days below -20°C, beyond the cold tolerance of <i>Ophiostoma montium</i>; yellow lines enclose areas with at least 5 growing-season days above 32°C, beyond the heat tolerance of <i>Grosmannia clavigera</i>. Where the beetle's habitat persists inside a fungal limit, outbreaks may be held back by the missing partner.</p>
+                </div>
+                <div class="wip-meta">
+                  <p><b>Work in progress.</b> Not yet peer reviewed. Figure 3 of Srivastava, Sambaraju &amp; Carroll, manuscript in preparation (University of British Columbia and the Canadian Forest Service).</p>
+                  <a href="../projects/bark-beetle-holobiont-climate/">Project: Climate and the bark beetle holobiont →</a>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="fig-card wip-card reveal">
+              <a class="fig-img" href="../assets/media/figs/watershed-edge-cut-2026.jpg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../assets/media/figs/watershed-edge-cut-2026-tall.jpg" width="768" height="912"><img src="../assets/media/figs/watershed-edge-cut-2026.jpg" alt="Line chart of one forest stand's Landsat NDVI and NBR from 1984 to 2026: values rise and hold steady, then fall sharply in 2026. Beside it, two Sentinel-2 images from 16 October 2026 show cleared ground inside the stand outline" width="1440" height="552" loading="lazy"></picture></a>
+              <figcaption>
+                <div>
+                  <span class="wip-sector">Watersheds</span>
+                  <b>A 2026 cut, caught by satellite</b>
+                  <p>One forest stand on land next to a drinking-water watershed. Its Landsat record shows four decades of regrowth and stable canopy. Then, in 2026, the normalized burn ratio (NBR) falls from 0.78 to 0.31 and NDVI from 0.87 to 0.51. Sentinel-2 images from October show the cleared ground. The portal keeps this record for every stand in and around the watershed, so a change like this shows up in the next annual update.</p>
+                </div>
+                <div class="wip-meta">
+                  <p><b>Work in progress.</b> Forest health portal for the Capital Regional District (Greater Victoria Water Supply Area).</p>
+                  <p>Landsat data courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2026.</p>
+                  <a href="../projects/drinking-water-watershed-forest-health-hub/">Project: Forest health data hub for a drinking-water watershed →</a>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="fig-card wip-card wip-chart reveal">
+              <a class="fig-img" href="../assets/media/figs/iris-prairie-suitability-2050s.jpg" target="_blank" rel="noopener"><img src="../assets/media/figs/iris-prairie-suitability-2050s.jpg" alt="Dot chart of the percentage of the Prairie agricultural zone climatically suitable for 13 crop pests and 9 groups of beneficial insects, for 1970-2000 and for the 2050s under SSP2-4.5" width="1200" height="900" loading="lazy"></a>
+              <figcaption>
+                <div>
+                  <span class="wip-sector">Agriculture</span>
+                  <b>Prairie insects in the 2050s: preliminary IRIS models</b>
+                  <p>The share of the Prairie agricultural zone with a suitable climate for 13 crop pests and 9 groups of beneficial insects: today (1970-2000, grey dots) and in the 2050s under a middle emissions scenario (SSP2-4.5). Two cereal aphids and the tarnished plant bug gain ground, and the striped flea beetle loses some. Natural enemies such as the convergent lady beetle and minute pirate bugs gain too. Starred taxa are low confidence.</p>
+                </div>
+                <div class="wip-meta">
+                  <p><b>Preliminary results, December 2026.</b> Each model is reviewed species by species in 2027. Not an official Government of Canada product.</p>
+                  <p>IRIS project of Agriculture and Agri-Food Canada and the University of British Columbia, funded by the Saskatchewan Agriculture Development Fund. IRIS tools are delivered through the project, not by FutureSkill Lab.</p>
+                  <a href="../projects/insect-risk-intelligence-system/">Project: IRIS, the Insect Risk Intelligence System →</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <div class="press reveal">
+          <h3 class="mono">Also in</h3>
+          <ul>
+            <li><b>BC Forest Professional</b><span>How the BC Bark Beetle Portal, Data Hub and Tools help inform landscape-level planning (2025)</span></li>
+            <li><b>BC Forest Professional</b><span>Predicting forest insect outbreaks: insights for proactive forest management (2023)</span></li>
+            <li><b>Esri User Conference</b><span>BC Bark Beetle Hub: informing landscape planning under climate change, San Diego (2024)</span></li>
+            <li><b>The Western Producer · Top Crop Manager</b><span>Coverage of the national estimate of what Prairie crop pests cost Canada</span></li>
+          </ul>
+        </div>
