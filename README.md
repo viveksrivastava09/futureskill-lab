@@ -65,7 +65,7 @@ Keep the commas between blocks. If the page goes blank after an edit, a comma or
 
 ## Content rules
 
-- **Demos** use synthetic data and say so. They are not outputs of any funded project, and funders are named for transparency only.
+- **Demos** use synthetic data and say so, and say they are simplified versions of much larger client tools. They are not outputs of any funded project, and funders are named for transparency only.
 - **Money:** consulting contract values are not shown. Competitive research grants are shown, because they are public.
 - **Published figures** come only from papers under CC BY 4.0, each credited with its DOI and licence. Papers under NC or ND licences, or behind a paywall, cannot be used on a business site.
 - **Work-in-progress figures** are labelled preliminary, and IRIS figures carry the "not an official Government of Canada product" line. No AI-generated images.

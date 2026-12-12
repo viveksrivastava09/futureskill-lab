@@ -26,7 +26,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "18"  # keep in step with the ?v= number in index.html
+ASSET_V = "19"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"]
@@ -385,7 +385,7 @@ ICONS = """  <link rel="icon" href="{base}assets/img/favicon.svg" type="image/sv
   <link rel="apple-touch-icon" href="{base}assets/img/logo-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{base}assets/css/style.css?v={v}">"""
 
 
@@ -956,6 +956,7 @@ def digital_page(site):
         <div class="twin-intro">
           <h2 id="twin-h">Try a small twin</h2>
           <p>A synthetic 26,940 ha management unit, run forward 100 years under two plans. Both plans face the same fires and the same beetle outbreak, so the differences you see come from the plans.</p>
+          <p>This is a deliberately small version. A twin built for a real forest is a much larger system, run on inventory plots, provincial growth and yield models, calibrated fire and insect models and the full set of management rules.</p>
         </div>
         <div class="tool-card twin-card">
           <div class="tool-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><b>Forest twin: compare two plans</b><span class="mono">Synthetic data, illustrative parameters</span></div>
