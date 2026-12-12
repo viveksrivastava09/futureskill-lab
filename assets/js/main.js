@@ -63,8 +63,8 @@
     var secObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        // Back at the top: no section is "current"
-        if (en.target.classList.contains("hero") || en.target.classList.contains("atlas")) {
+        // Back at the top, or on the satellite scene or a film band: no section is "current"
+        if (en.target.classList.contains("hero") || en.target.classList.contains("atlas") || en.target.classList.contains("film")) {
           Object.keys(navMap).forEach(function (k) { navMap[k].classList.remove("is-active"); });
         } else if (navMap[en.target.id]) {
           Object.keys(navMap).forEach(function (k) { navMap[k].classList.remove("is-active"); });
@@ -73,8 +73,7 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(navMap).forEach(function (id) { var s = document.getElementById(id); if (s) secObs.observe(s); });
-    var heroSec = $(".hero, .atlas");
-    if (heroSec) secObs.observe(heroSec);
+    $$(".hero, .atlas, .film").forEach(function (s) { secObs.observe(s); });
   }
 
   /* ---------------------------------------------------------------- reveal */

@@ -34,7 +34,7 @@ website/
 │   ├── js/data.js          ALL CONTENT: projects, publications, grants, timeline, contact details
 │   ├── js/main.js          home page interactions (menu, climate model, filters, funding chart, publications)
 │   ├── js/atlas.js         satellite hero: true colour / NDVI swipe, scale bar, NDVI readout
-│   ├── js/covers.js        project cover illustrations (home page and project pages)
+│   ├── js/covers.js        project covers: photo map with credits, then drawn illustrations (home and project pages)
 │   ├── js/project.js       project pages: menu, "on this page" highlight, share and copy-citation buttons
 │   ├── js/catalogue.js     open data catalogue: sector filters and search
 │   ├── js/agri.js          farm tools: spray calculator, field-report hex map, degree-day forecast
@@ -42,7 +42,8 @@ website/
 │   ├── js/twin.js          digital forest twin on the digital forestry page (model, 3D and map views, charts)
 │   ├── img/                logo, favicon, og-image.png (link preview), vivek.jpg (About photo)
 │   └── media/              satellite images, sector-card scenes, banner photos, watershed video,
-│                           figs/ (published CC BY figures and work-in-progress figures)
+│                           figs/ (published CC BY figures and work-in-progress figures),
+│                           cine/ (opening film, three film bands, service photos, covers/ project photos)
 └── README.md
 ```
 
@@ -72,6 +73,8 @@ Keep the commas between blocks. If the page goes blank after an edit, a comma or
 - **No logos** of clients or government (the Government of Canada signature cannot suggest endorsement). Name individual collaborators only with their permission.
 - **Satellite images** are Copernicus Sentinel-2 data processed by `tools/sentinel_hero.py` and `tools/sector_cards.py`, which reproduce the files exactly. The Copernicus credits must stay on the page.
 - **Photos and video** are public domain or Creative Commons and credited in the footer ("Image credits"). To use your own field photos, put them in `assets/media/`, swap the file names in `index.html` and remove that image's credit line.
+- **Films** in `assets/media/cine/` each come in a full and a `-960` phone version with a `.jpg` poster. They play only while on screen, have a pause button, and stay as still posters for visitors who ask for reduced motion or data saving.
+- **Project card photos** are listed in the `photos` map in `assets/js/covers.js` (caption, author, source, licence) and the same project ids in `PHOTO_COVERS` in `tools/build_pages.py`. Keep the two in step, and keep the footer credit list in `index.html` matching. A project with a study figure (`image`) uses the figure; one with neither gets a drawn illustration. Every photo is labelled illustrative, not from the project.
 
 ## Visitor statistics
 

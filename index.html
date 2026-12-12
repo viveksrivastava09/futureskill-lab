@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FutureSkill Lab | Forestry, watershed &amp; agriculture analytics | Dr. Vivek Srivastava</title>
-  <meta name="claude:search" content="A consulting company website for a forestry, watershed and agriculture geospatial analytics practice. Visitors pick a sector and try working demos: a satellite time-series classifier that tells bark beetle, wildfire and harvest apart; a watershed canopy-change explorer with a field watch list; and farm tools (a spray-decision calculator, a field-report app feeding a hexagon risk map, a degree-day pest timing forecast). Also a page for each project, a climate range-shift model, a publication search and figures from published studies. The hero is a real Sentinel-2 satellite scene of the Fraser Valley with a drag-to-compare NDVI layer and a live NDVI readout. Light, print-like design on warm paper with deep forest-green bands; a portfolio or company homepage.">
+  <meta name="claude:search" content="A consulting company website for a forestry, watershed and agriculture geospatial analytics practice. Visitors pick a sector and try working demos: a satellite time-series classifier that tells bark beetle, wildfire and harvest apart; a watershed canopy-change explorer with a field watch list; and farm tools (a spray-decision calculator, a field-report app feeding a hexagon risk map, a degree-day pest timing forecast). Also a page for each project, a climate range-shift model, a publication search and figures from published studies. The hero is a full-width aerial film of a braided river valley; below it, a real Sentinel-2 satellite scene of the Fraser Valley with a drag-to-compare NDVI layer and a live NDVI readout. Full-width film bands for forests, watersheds and farms divide the page. Light, print-like design on warm paper with deep forest-green bands; a portfolio or company homepage.">
   <meta name="description" content="FutureSkill Lab turns forest, watershed, crop, climate and satellite data into decisions: digital forest twins, pest and disturbance risk models, forest health and watershed monitoring, farm decision tools, wildfire, forest carbon and LiDAR mapping, drone and precision-ag analysis, GIS data hubs and remote sensing. Led by Dr. Vivek Srivastava, PhD, British Columbia.">
   <meta name="author" content="Dr. Vivek Srivastava">
   <meta name="theme-color" content="#f6f4ee">
@@ -23,7 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=19">
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
+  <link rel="preload" as="image" href="assets/media/cine/hero-river-valley.jpg" fetchpriority="high">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -72,12 +73,34 @@
 
   <main id="main">
 
-    <!-- =================================================== HERO -->
-    <section class="atlas" id="hero" aria-labelledby="hero-title">
+    <!-- =================================================== HERO (film) -->
+    <section class="hero cine-hero" id="hero" aria-labelledby="hero-title">
+      <div class="vid-wrap cine-media">
+        <video class="auto-video" muted loop playsinline preload="none" poster="assets/media/cine/hero-river-valley.jpg" aria-label="Aerial film rising over a braided glacial river between forested banks" width="1920" height="1080">
+          <source src="assets/media/cine/hero-river-valley-960.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="assets/media/cine/hero-river-valley.mp4" type="video/mp4">
+        </video>
+        <button class="vid-toggle" type="button" aria-label="Pause video" hidden><span aria-hidden="true">❚❚</span></button>
+      </div>
+      <div class="cine-scrim" aria-hidden="true"></div>
+      <div class="container cine-inner">
+        <h1 id="hero-title">Forests, watersheds and farms share one landscape</h1>
+        <p class="cine-lead">FutureSkill Lab maps the risks that cross it, from bark beetle outbreaks and canopy loss to crop pests, and builds the forecasts, monitoring portals and field tools that governments, industry and growers use.</p>
+        <div class="cine-cta">
+          <a class="btn btn-light" href="#tools">Try the tools <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light" href="#contact" data-topic="A free 30-minute discovery call">Book a free 30-min call</a>
+        </div>
+        <p class="cine-proof">Featured in <i>BC Forest Professional</i> · Presented at the Esri User Conference, San Diego (2024)</p>
+      </div>
+      <p class="container cine-credit">Braided river on Alaska's south-central coast. Film: <a href="https://commons.wikimedia.org/wiki/File:Summer_Solstice_Alaska_2019_4K_Creative_Commons_Epic.webm" target="_blank" rel="noopener">OpenEarth</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, cut and graded.</p>
+    </section>
+
+    <!-- =================================================== SATELLITE SCENE -->
+    <section class="atlas atlas-sec" id="atlas" aria-labelledby="atlas-title">
       <div class="atlas-map" id="atlasMap" style="--split: 62%">
         <picture>
           <source media="(max-width: 900px)" srcset="assets/media/fraser-truecolor-1200.jpg">
-          <img class="atlas-tc" src="assets/media/fraser-truecolor-2000.jpg" alt="Sentinel-2 satellite image of the Fraser Valley near Agassiz, British Columbia: forested mountains, the braided Fraser River, the Harrison River and a patchwork of farm fields" width="2000" height="1207" fetchpriority="high">
+          <img class="atlas-tc" src="assets/media/fraser-truecolor-2000.jpg" alt="Sentinel-2 satellite image of the Fraser Valley near Agassiz, British Columbia: forested mountains, the braided Fraser River, the Harrison River and a patchwork of farm fields" width="2000" height="1207" >
         </picture>
         <picture>
           <source media="(max-width: 900px)" srcset="assets/media/fraser-ndvi-1200.jpg">
@@ -93,13 +116,9 @@
       <div class="atlas-scrim" aria-hidden="true"></div>
 
       <div class="container atlas-inner">
-        <h1 id="hero-title">Forests, watersheds and farms share one landscape</h1>
-        <p class="atlas-lead">FutureSkill Lab maps the risks that cross it, from bark beetle outbreaks and canopy loss to crop pests, and builds the forecasts, monitoring portals and field tools that governments, industry and growers use.</p>
-        <div class="atlas-cta">
-          <a class="btn btn-light" href="#tools">Try the tools <span aria-hidden="true">→</span></a>
-          <a class="btn btn-outline-light" href="#contact" data-topic="A free 30-minute discovery call">Book a free 30-min call</a>
-        </div>
-        <p class="atlas-proof">Featured in <i>BC Forest Professional</i> · Presented at the Esri User Conference, San Diego (2024)</p>
+        <p class="atlas-kicker">Satellite view</p>
+        <h2 id="atlas-title">One valley, two ways of seeing it</h2>
+        <p class="atlas-lead">Most projects start with satellite data. This is the Fraser Valley in July 2023, in true colour and as a vegetation index.</p>
       </div>
 
       <div class="container atlas-foot">
@@ -174,7 +193,7 @@
         </header>
         <div class="methods">
           <article class="method reveal">
-            <div class="m-fig"><svg viewBox="0 0 320 140" role="img" aria-label="Illustration: a habitat suitability map with today's range and a shifted 2050s range"><rect x="8" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="36" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="50" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="64" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="78" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="92" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="106" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="120" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="134" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="148" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="162" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="176" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="190" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="204" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="218" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="232" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="6" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="36" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="50" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="64" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="78" y="18" width="13" height="11" fill="#e8c993"/><rect x="92" y="18" width="13" height="11" fill="#e8c993"/><rect x="106" y="18" width="13" height="11" fill="#e8c993"/><rect x="120" y="18" width="13" height="11" fill="#e8c993"/><rect x="134" y="18" width="13" height="11" fill="#e8c993"/><rect x="148" y="18" width="13" height="11" fill="#e8c993"/><rect x="162" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="176" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="190" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="204" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="218" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="232" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="18" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="36" y="30" width="13" height="11" fill="#e8c993"/><rect x="50" y="30" width="13" height="11" fill="#e8c993"/><rect x="64" y="30" width="13" height="11" fill="#e8c993"/><rect x="78" y="30" width="13" height="11" fill="#e8c993"/><rect x="92" y="30" width="13" height="11" fill="#e8c993"/><rect x="106" y="30" width="13" height="11" fill="#d6a35c"/><rect x="120" y="30" width="13" height="11" fill="#e8c993"/><rect x="134" y="30" width="13" height="11" fill="#e8c993"/><rect x="148" y="30" width="13" height="11" fill="#e8c993"/><rect x="162" y="30" width="13" height="11" fill="#e8c993"/><rect x="176" y="30" width="13" height="11" fill="#e8c993"/><rect x="190" y="30" width="13" height="11" fill="#e8c993"/><rect x="204" y="30" width="13" height="11" fill="#e8c993"/><rect x="218" y="30" width="13" height="11" fill="#e8c993"/><rect x="232" y="30" width="13" height="11" fill="#e8c993"/><rect x="246" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="30" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="42" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="42" width="13" height="11" fill="#e8c993"/><rect x="36" y="42" width="13" height="11" fill="#e8c993"/><rect x="50" y="42" width="13" height="11" fill="#d6a35c"/><rect x="64" y="42" width="13" height="11" fill="#d6a35c"/><rect x="78" y="42" width="13" height="11" fill="#d6a35c"/><rect x="92" y="42" width="13" height="11" fill="#d6a35c"/><rect x="106" y="42" width="13" height="11" fill="#b97a2f"/><rect x="120" y="42" width="13" height="11" fill="#d6a35c"/><rect x="134" y="42" width="13" height="11" fill="#d6a35c"/><rect x="148" y="42" width="13" height="11" fill="#d6a35c"/><rect x="162" y="42" width="13" height="11" fill="#d6a35c"/><rect x="176" y="42" width="13" height="11" fill="#d6a35c"/><rect x="190" y="42" width="13" height="11" fill="#d6a35c"/><rect x="204" y="42" width="13" height="11" fill="#d6a35c"/><rect x="218" y="42" width="13" height="11" fill="#e8c993"/><rect x="232" y="42" width="13" height="11" fill="#e8c993"/><rect x="246" y="42" width="13" height="11" fill="#e8c993"/><rect x="260" y="42" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="42" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="42" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="42" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="54" width="13" height="11" fill="#e8c993"/><rect x="22" y="54" width="13" height="11" fill="#e8c993"/><rect x="36" y="54" width="13" height="11" fill="#d6a35c"/><rect x="50" y="54" width="13" height="11" fill="#d6a35c"/><rect x="64" y="54" width="13" height="11" fill="#b97a2f"/><rect x="78" y="54" width="13" height="11" fill="#b97a2f"/><rect x="92" y="54" width="13" height="11" fill="#b97a2f"/><rect x="106" y="54" width="13" height="11" fill="#b97a2f"/><rect x="120" y="54" width="13" height="11" fill="#b97a2f"/><rect x="134" y="54" width="13" height="11" fill="#b97a2f"/><rect x="148" y="54" width="13" height="11" fill="#b97a2f"/><rect x="162" y="54" width="13" height="11" fill="#d6a35c"/><rect x="176" y="54" width="13" height="11" fill="#d6a35c"/><rect x="190" y="54" width="13" height="11" fill="#d6a35c"/><rect x="204" y="54" width="13" height="11" fill="#d6a35c"/><rect x="218" y="54" width="13" height="11" fill="#e8c993"/><rect x="232" y="54" width="13" height="11" fill="#e8c993"/><rect x="246" y="54" width="13" height="11" fill="#e8c993"/><rect x="260" y="54" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="54" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="54" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="54" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="66" width="13" height="11" fill="#e8c993"/><rect x="22" y="66" width="13" height="11" fill="#d6a35c"/><rect x="36" y="66" width="13" height="11" fill="#d6a35c"/><rect x="50" y="66" width="13" height="11" fill="#b97a2f"/><rect x="64" y="66" width="13" height="11" fill="#b97a2f"/><rect x="78" y="66" width="13" height="11" fill="#9a5410"/><rect x="92" y="66" width="13" height="11" fill="#9a5410"/><rect x="106" y="66" width="13" height="11" fill="#9a5410"/><rect x="120" y="66" width="13" height="11" fill="#9a5410"/><rect x="134" y="66" width="13" height="11" fill="#9a5410"/><rect x="148" y="66" width="13" height="11" fill="#b97a2f"/><rect x="162" y="66" width="13" height="11" fill="#b97a2f"/><rect x="176" y="66" width="13" height="11" fill="#d6a35c"/><rect x="190" y="66" width="13" height="11" fill="#d6a35c"/><rect x="204" y="66" width="13" height="11" fill="#d6a35c"/><rect x="218" y="66" width="13" height="11" fill="#e8c993"/><rect x="232" y="66" width="13" height="11" fill="#e8c993"/><rect x="246" y="66" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="66" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="66" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="66" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="66" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="78" width="13" height="11" fill="#e8c993"/><rect x="22" y="78" width="13" height="11" fill="#d6a35c"/><rect x="36" y="78" width="13" height="11" fill="#d6a35c"/><rect x="50" y="78" width="13" height="11" fill="#b97a2f"/><rect x="64" y="78" width="13" height="11" fill="#9a5410"/><rect x="78" y="78" width="13" height="11" fill="#9a5410"/><rect x="92" y="78" width="13" height="11" fill="#9a5410"/><rect x="106" y="78" width="13" height="11" fill="#9a5410"/><rect x="120" y="78" width="13" height="11" fill="#9a5410"/><rect x="134" y="78" width="13" height="11" fill="#9a5410"/><rect x="148" y="78" width="13" height="11" fill="#9a5410"/><rect x="162" y="78" width="13" height="11" fill="#b97a2f"/><rect x="176" y="78" width="13" height="11" fill="#d6a35c"/><rect x="190" y="78" width="13" height="11" fill="#d6a35c"/><rect x="204" y="78" width="13" height="11" fill="#e8c993"/><rect x="218" y="78" width="13" height="11" fill="#e8c993"/><rect x="232" y="78" width="13" height="11" fill="#e8c993"/><rect x="246" y="78" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="78" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="78" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="78" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="78" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="90" width="13" height="11" fill="#e8c993"/><rect x="22" y="90" width="13" height="11" fill="#d6a35c"/><rect x="36" y="90" width="13" height="11" fill="#d6a35c"/><rect x="50" y="90" width="13" height="11" fill="#b97a2f"/><rect x="64" y="90" width="13" height="11" fill="#b97a2f"/><rect x="78" y="90" width="13" height="11" fill="#9a5410"/><rect x="92" y="90" width="13" height="11" fill="#9a5410"/><rect x="106" y="90" width="13" height="11" fill="#9a5410"/><rect x="120" y="90" width="13" height="11" fill="#9a5410"/><rect x="134" y="90" width="13" height="11" fill="#9a5410"/><rect x="148" y="90" width="13" height="11" fill="#b97a2f"/><rect x="162" y="90" width="13" height="11" fill="#b97a2f"/><rect x="176" y="90" width="13" height="11" fill="#d6a35c"/><rect x="190" y="90" width="13" height="11" fill="#d6a35c"/><rect x="204" y="90" width="13" height="11" fill="#e8c993"/><rect x="218" y="90" width="13" height="11" fill="#e8c993"/><rect x="232" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="90" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="102" width="13" height="11" fill="#e8c993"/><rect x="22" y="102" width="13" height="11" fill="#e8c993"/><rect x="36" y="102" width="13" height="11" fill="#d6a35c"/><rect x="50" y="102" width="13" height="11" fill="#d6a35c"/><rect x="64" y="102" width="13" height="11" fill="#b97a2f"/><rect x="78" y="102" width="13" height="11" fill="#b97a2f"/><rect x="92" y="102" width="13" height="11" fill="#b97a2f"/><rect x="106" y="102" width="13" height="11" fill="#b97a2f"/><rect x="120" y="102" width="13" height="11" fill="#b97a2f"/><rect x="134" y="102" width="13" height="11" fill="#b97a2f"/><rect x="148" y="102" width="13" height="11" fill="#b97a2f"/><rect x="162" y="102" width="13" height="11" fill="#d6a35c"/><rect x="176" y="102" width="13" height="11" fill="#d6a35c"/><rect x="190" y="102" width="13" height="11" fill="#e8c993"/><rect x="204" y="102" width="13" height="11" fill="#e8c993"/><rect x="218" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="232" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="102" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="114" width="13" height="11" fill="#e8c993"/><rect x="36" y="114" width="13" height="11" fill="#e8c993"/><rect x="50" y="114" width="13" height="11" fill="#d6a35c"/><rect x="64" y="114" width="13" height="11" fill="#d6a35c"/><rect x="78" y="114" width="13" height="11" fill="#d6a35c"/><rect x="92" y="114" width="13" height="11" fill="#d6a35c"/><rect x="106" y="114" width="13" height="11" fill="#b97a2f"/><rect x="120" y="114" width="13" height="11" fill="#d6a35c"/><rect x="134" y="114" width="13" height="11" fill="#d6a35c"/><rect x="148" y="114" width="13" height="11" fill="#d6a35c"/><rect x="162" y="114" width="13" height="11" fill="#d6a35c"/><rect x="176" y="114" width="13" height="11" fill="#e8c993"/><rect x="190" y="114" width="13" height="11" fill="#e8c993"/><rect x="204" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="218" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="232" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="114" width="13" height="11" fill="#f2e6cf"/><rect x="8" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="22" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="36" y="126" width="13" height="11" fill="#e8c993"/><rect x="50" y="126" width="13" height="11" fill="#e8c993"/><rect x="64" y="126" width="13" height="11" fill="#e8c993"/><rect x="78" y="126" width="13" height="11" fill="#e8c993"/><rect x="92" y="126" width="13" height="11" fill="#e8c993"/><rect x="106" y="126" width="13" height="11" fill="#d6a35c"/><rect x="120" y="126" width="13" height="11" fill="#e8c993"/><rect x="134" y="126" width="13" height="11" fill="#e8c993"/><rect x="148" y="126" width="13" height="11" fill="#e8c993"/><rect x="162" y="126" width="13" height="11" fill="#e8c993"/><rect x="176" y="126" width="13" height="11" fill="#e8c993"/><rect x="190" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="204" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="218" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="232" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="246" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="260" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="274" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="288" y="126" width="13" height="11" fill="#f2e6cf"/><rect x="302" y="126" width="13" height="11" fill="#f2e6cf"/><path d="M60 118 C40 92 52 40 96 30 C140 20 180 44 176 78 C172 112 120 132 60 118Z" fill="none" stroke="#1d2622" stroke-width="2"/><path d="M112 108 C92 80 110 30 160 22 C210 14 250 40 244 72 C238 104 180 124 112 108Z" fill="none" stroke="#2c6a8c" stroke-width="2" stroke-dasharray="6 4"/><rect x="190" y="104" width="122" height="30" rx="4" fill="#fff" fill-opacity=".92"/><line x1="198" y1="114" x2="214" y2="114" stroke="#1d2622" stroke-width="2"/><text x="220" y="118" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">today</text><line x1="256" y1="114" x2="272" y2="114" stroke="#2c6a8c" stroke-width="2" stroke-dasharray="6 4"/><text x="278" y="118" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">2050s</text></svg></div>
+            <div class="m-fig"><img src="assets/media/cine/svc-sdm.jpg" alt="An emerald ash borer, an invasive beetle, photographed against black" width="960" height="420" loading="lazy"></div>
             <div class="m-body">
               <h3>Species distribution &amp; pest risk modelling</h3>
               <p>Where a pest, pathogen or invader can establish, and how climate change will move it.</p>
@@ -210,7 +229,7 @@
             </div>
           </article>
           <article class="method reveal">
-            <div class="m-fig"><svg viewBox="0 0 320 140" role="img" aria-label="Illustration: LiDAR, imagery and inventory data flowing through a pipeline to a portal, dashboards and reports"><rect x="8" y="12" width="70" height="28" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="43.0" y="30.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">LiDAR</text><path d="M78 26 C96 26 100 70 112 70" fill="none" stroke="#1d2622" stroke-width="1.5"/><rect x="8" y="52" width="70" height="28" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="43.0" y="70.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">Imagery</text><path d="M78 66 C96 66 100 70 112 70" fill="none" stroke="#1d2622" stroke-width="1.5"/><rect x="8" y="92" width="70" height="28" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="43.0" y="110.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">Inventory</text><path d="M78 106 C96 106 100 70 112 70" fill="none" stroke="#1d2622" stroke-width="1.5"/><rect x="114" y="54" width="82" height="32" rx="5" fill="#e6efe9" stroke="#2f6b4f"/><text x="155.0" y="74.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#2f6b4f">Pipeline</text><path d="M196 70 H214" stroke="#1d2622" stroke-width="1.5"/><path d="M210 66 l5 4 -5 4" fill="none" stroke="#1d2622" stroke-width="1.5"/><rect x="218" y="18" width="94" height="30" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="265.0" y="37.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">Portal</text><rect x="218" y="56" width="94" height="30" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="265.0" y="75.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">Dashboards</text><rect x="218" y="94" width="94" height="30" rx="5" fill="#fff" stroke="rgba(29,38,34,.22)"/><text x="265.0" y="113.5" text-anchor="middle" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="13" fill="#3f4a44">Reports</text><path d="M206 70 V33 H216 M206 70 V109 H216" fill="none" stroke="#1d2622" stroke-width="1.5"/></svg></div>
+            <div class="m-fig"><img src="assets/media/cine/svc-data.jpg" alt="A satellite view of British Columbia with wildfire smoke spreading east across the mountains" width="960" height="420" loading="lazy"></div>
             <div class="m-body">
               <h3>Data architecture &amp; feasibility</h3>
               <p>For public-sector data platforms: what to build, where it runs, who owns each step and what it will cost.</p>
@@ -239,6 +258,23 @@
           <p class="approach-note"><span class="pill">Built in</span> QA/QC at every step · open, reproducible code · privacy by design · plain language</p>
         </div>
       </div>
+    </section>
+
+    <!-- =================================================== FILM BAND: FORESTS -->
+    <section class="film" aria-label="Forests">
+      <div class="vid-wrap film-media">
+        <video class="auto-video" muted loop playsinline preload="none" poster="assets/media/cine/band-forest-fog.jpg" aria-label="Aerial film of freezing fog drifting over conifer forest" width="1600" height="900">
+          <source src="assets/media/cine/band-forest-fog-960.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="assets/media/cine/band-forest-fog.mp4" type="video/mp4">
+        </video>
+        <button class="vid-toggle" type="button" aria-label="Pause video" hidden><span aria-hidden="true">❚❚</span></button>
+      </div>
+      <div class="container film-inner reveal">
+        <p class="film-tag">Forests</p>
+        <p class="film-q">Where will the next outbreak hit, and what will it cost?</p>
+        <a class="film-go" href="#forests">Forest tools <i aria-hidden="true">→</i></a>
+      </div>
+      <p class="container film-cap">Freezing fog over conifer forest, Okanagan Highlands near Kelowna, BC. Film: <a href="https://commons.wikimedia.org/wiki/File:Aerial_View_of_freezing_fog_in_the_Okanagan_Highlands.webm" target="_blank" rel="noopener">Extemporalist</a>, CC0, cut and graded.</p>
     </section>
 
     <!-- =================================================== TOOLS (by sector) -->
@@ -745,6 +781,23 @@
       </div>
     </section>
 
+    <!-- =================================================== FILM BAND: WATERSHEDS -->
+    <section class="film" aria-label="Watersheds">
+      <div class="vid-wrap film-media">
+        <video class="auto-video" muted loop playsinline preload="none" poster="assets/media/cine/band-wetland.jpg" aria-label="Aerial film over wetland pools and forest below snow-capped mountains" width="1600" height="900">
+          <source src="assets/media/cine/band-wetland-960.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="assets/media/cine/band-wetland.mp4" type="video/mp4">
+        </video>
+        <button class="vid-toggle" type="button" aria-label="Pause video" hidden><span aria-hidden="true">❚❚</span></button>
+      </div>
+      <div class="container film-inner reveal">
+        <p class="film-tag">Watersheds</p>
+        <p class="film-q">Is the forest that protects our water still there?</p>
+        <a class="film-go" href="#watersheds">Watershed tools <i aria-hidden="true">→</i></a>
+      </div>
+      <p class="container film-cap">Wetlands below coastal mountains, south-central Alaska. Film: <a href="https://commons.wikimedia.org/wiki/File:Summer_Solstice_Alaska_2019_4K_Creative_Commons_Epic.webm" target="_blank" rel="noopener">OpenEarth</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, cut and graded.</p>
+    </section>
+
     <!-- =================================================== ENGAGEMENTS -->
     <section class="section engage" id="engage" aria-labelledby="engage-title">
       <div class="container">
@@ -1049,6 +1102,23 @@
       </div>
     </section>
 
+    <!-- =================================================== FILM BAND: AGRICULTURE -->
+    <section class="film" aria-label="Agriculture">
+      <div class="vid-wrap film-media">
+        <video class="auto-video" muted loop playsinline preload="none" poster="assets/media/cine/band-wheat-harvest.jpg" aria-label="Film of a combine harvesting a golden wheat field" width="1600" height="900">
+          <source src="assets/media/cine/band-wheat-harvest-960.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="assets/media/cine/band-wheat-harvest.mp4" type="video/mp4">
+        </video>
+        <button class="vid-toggle" type="button" aria-label="Pause video" hidden><span aria-hidden="true">❚❚</span></button>
+      </div>
+      <div class="container film-inner reveal">
+        <p class="film-tag">Agriculture</p>
+        <p class="film-q">When should we spray, and is it worth the cost?</p>
+        <a class="film-go" href="#agriculture">Farm tools <i aria-hidden="true">→</i></a>
+      </div>
+      <p class="container film-cap">Wheat harvest near Lewiston, Idaho. Film: Kirsten Strough, <a href="https://commons.wikimedia.org/wiki/File:Harvest_(20180715-FPAC-KLS-0003).webm" target="_blank" rel="noopener">US Department of Agriculture</a>, public domain, cut and graded.</p>
+    </section>
+
     <!-- =================================================== OPEN DATA -->
     <section class="data-band" aria-labelledby="data-band-h">
       <div class="container data-band-inner reveal">
@@ -1125,11 +1195,14 @@
     </div>
     <details class="container credits">
       <summary>Image credits</summary>
-      <p>Landscape photos and video are illustrative and are not from FutureSkill Lab projects. The satellite images are real data processed for this site, not from client projects.</p>
+      <p>Landscape photos, films and project card photos are illustrative and are not from FutureSkill Lab projects. The satellite images are real data processed for this site, not from client projects.</p>
       <ul>
         <li>Research figures carry their own source and licence next to each image.</li>
+        <li>Films (top of page and the three full-width bands): braided river and wetlands, south-central Alaska, by <a href="https://commons.wikimedia.org/wiki/File:Summer_Solstice_Alaska_2019_4K_Creative_Commons_Epic.webm" target="_blank" rel="noopener">OpenEarth</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; freezing fog, Okanagan Highlands, BC, by <a href="https://commons.wikimedia.org/wiki/File:Aerial_View_of_freezing_fog_in_the_Okanagan_Highlands.webm" target="_blank" rel="noopener">Extemporalist</a>, CC0; wheat harvest near Lewiston, Idaho, by Kirsten Strough, <a href="https://commons.wikimedia.org/wiki/File:Harvest_(20180715-FPAC-KLS-0003).webm" target="_blank" rel="noopener">US Department of Agriculture</a>, public domain. All cut, looped and colour graded.</li>
+        <li>What I bring: emerald ash borer by <a href="https://commons.wikimedia.org/wiki/File:Agrilus_planipennis_-_Emerald_Ash_Borer_(14413937741).jpg" target="_blank" rel="noopener">Benjamin Smith</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; smoke and fires in British Columbia, 27 July 2017, by Jeff Schmaltz, <a href="https://commons.wikimedia.org/wiki/File:Smoke_and_fires_in_British_Columbia_(MODIS_2017-07-27).jpg" target="_blank" rel="noopener">NASA MODIS Land Rapid Response Team</a>, public domain. Cropped.</li>
+        <li>Project card photos (illustrative, not from the projects): red-legged grasshopper, <a href="https://commons.wikimedia.org/wiki/File:Grasshoppers_and_Mormon_Crickets_in_Western_States_(20120106-OC-AMW-0710).jpg" target="_blank" rel="noopener">USDA</a>, public domain; morning cloud over a North Vancouver valley by <a href="https://commons.wikimedia.org/wiki/File:Morning_Clouds_Over_North_Van_Mountain_Valley_(1).jpg" target="_blank" rel="noopener">David Zhang</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>; mountain pine beetle red attack, Interior BC, by Matthew Brown, <a href="https://commons.wikimedia.org/wiki/File:Mountain_Pine_Beetle_attacked_forest_(28371273132).jpg" target="_blank" rel="noopener">UBC Micrometeorology</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; Shields Lake near Sooke, BC, by <a href="https://commons.wikimedia.org/wiki/File:Shields_Lake.jpg" target="_blank" rel="noopener">Jacob Aulenback</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; insect galleries under pine bark by <a href="https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%BE%D0%B2%D0%B1%D1%83%D1%80%D0%BE%D0%B2%D1%96_%D1%88%D0%BA%D1%96%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D1%81%D0%BE%D1%81%D0%BD%D0%B8.jpg" target="_blank" rel="noopener">Tomchenko Olha</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; western spruce budworm defoliation, Washington, 1989, <a href="https://commons.wikimedia.org/wiki/File:1989._Western_spruce_budworm_defoliation._Yakima_Indian_Reservation,_Washington._(35965536130).jpg" target="_blank" rel="noopener">USDA Forest Service</a>, public domain; wheat near Saskatoon by <a href="https://commons.wikimedia.org/wiki/File:Common_wheat_(Triticum_aestivum)_-_Saskatoon.jpg" target="_blank" rel="noopener">Ryan Hodnett</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; canola field by <a href="https://commons.wikimedia.org/wiki/File:Canola_field.jpg" target="_blank" rel="noopener">Nas2</a>, CC0; spruce beetle tree mortality, Wallowa-Whitman National Forest, Oregon, 1989, <a href="https://commons.wikimedia.org/wiki/File:1989._Tree_mortality_caused_by_spruce_beetle._Wallowa-Whitman_National_Forest,_Oregon._(36225506531).jpg" target="_blank" rel="noopener">USDA Forest Service</a>, public domain; Cathedral Grove, MacMillan Provincial Park, BC, by <a href="https://commons.wikimedia.org/wiki/File:Cathedral_Grove_-_MacMillan_Provincial_Park,_Regional_District_of_Nanaimo,_British_Columbia,_Canada_-_July_1990_02.jpg" target="_blank" rel="noopener">Giorgio Galeotti</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; Asian longhorned beetle by <a href="https://commons.wikimedia.org/wiki/File:Anoplophora_glabripennis_Enschede2008_b652.jpg" target="_blank" rel="noopener">Pudding4brains</a>, CC0. Cropped and lightly graded.</li>
         <li>Research partner photos: Debra Wertman from the UBC Forest Insect Disturbance Ecology Lab website, Enes Satir supplied by him. Cropped.</li>
-        <li>Satellite scene (top of page and the remote sensing figure under What I bring): Sentinel-2, 19 July 2023, true colour and NDVI processed by FutureSkill Lab. Contains modified Copernicus Sentinel data 2023.</li>
+        <li>Satellite scene (below the opening film, and the remote sensing figure under What I bring): Sentinel-2, 19 July 2023, true colour and NDVI processed by FutureSkill Lab. Contains modified Copernicus Sentinel data 2023.</li>
         <li>Sector cards: Sentinel-2, 15 July 2018 (Elephant Hill burn, shortwave infrared), 13 July 2024 (Sooke Lake Reservoir) and 21 July 2024 (Alberta farmland), processed by FutureSkill Lab. Contains modified Copernicus Sentinel data 2018 and 2024.</li>
         <li>River drone footage (Watersheds tools): Molalla River, Oregon, by Greg Shine, <a href="https://commons.wikimedia.org/wiki/File:Molalla_River_in_autumn_(44505440464).webm" target="_blank" rel="noopener">US Bureau of Land Management</a>, public domain.</li>
         <li>Honeymoon Lake, Jasper National Park (Forests tools): <a href="https://commons.wikimedia.org/wiki/File:Honeymoon_Lake_-_Flickr_-_Bernd_Thaller.jpg" target="_blank" rel="noopener">Bernd Thaller</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</li>
@@ -1142,12 +1215,12 @@
     <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" id="toTopRing" cx="24" cy="24" r="21"/><path d="M24 31V17M18 23l6-6 6 6"/></svg>
   </a>
 
-  <script src="assets/js/data.js?v=19"></script>
-  <script src="assets/js/covers.js?v=19"></script>
-  <script src="assets/js/main.js?v=19"></script>
-  <script src="assets/js/atlas.js?v=19"></script>
-  <script src="assets/js/agri.js?v=19"></script>
-  <script src="assets/js/tools.js?v=19"></script>
+  <script src="assets/js/data.js?v=20"></script>
+  <script src="assets/js/covers.js?v=20"></script>
+  <script src="assets/js/main.js?v=20"></script>
+  <script src="assets/js/atlas.js?v=20"></script>
+  <script src="assets/js/agri.js?v=20"></script>
+  <script src="assets/js/tools.js?v=20"></script>
   <script data-goatcounter="https://futureskilllab.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
 </body>
 </html>

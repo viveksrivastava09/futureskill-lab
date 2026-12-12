@@ -152,20 +152,75 @@
     if (!draw) return "";
     return '<svg viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + draw(rng(id)) + "</svg>";
   }
+  // Illustrative photos (Wikimedia Commons, free licences). They show the kind of
+  // place or pest a project deals with, never the project's own site or data.
+  // Files: assets/media/cine/covers/<id>-800.jpg and -1600.jpg.
+  var C = "https://commons.wikimedia.org/wiki/File:";
+  var L = {
+    by2: ["https://creativecommons.org/licenses/by/2.0/", "CC BY 2.0"],
+    by4: ["https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"],
+    bysa2: ["https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 2.0"],
+    bysa4: ["https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0"],
+    cc0: [null, "CC0"], pd: [null, "public domain"]
+  };
+  var photos = {
+    iris: ["Red-legged grasshopper on a crop plant", "USDA", C + "Grasshoppers_and_Mormon_Crickets_in_Western_States_(20120106-OC-AMW-0710).jpg", "pd"],
+    sof: ["Morning cloud over a forested valley, North Vancouver, BC", "David Zhang", C + "Morning_Clouds_Over_North_Van_Mountain_Valley_(1).jpg", "bysa2"],
+    mpbecon: ["Mountain pine beetle red attack, Interior BC", "Matthew Brown, UBC Micrometeorology", C + "Mountain_Pine_Beetle_attacked_forest_(28371273132).jpg", "by2"],
+    watershed: ["Shields Lake near Sooke, BC", "Jacob Aulenback", C + "Shields_Lake.jpg", "bysa4"],
+    bbhub: ["Insect galleries under pine bark", "Tomchenko Olha", C + "%D0%A1%D1%82%D0%BE%D0%B2%D0%B1%D1%83%D1%80%D0%BE%D0%B2%D1%96_%D1%88%D0%BA%D1%96%D0%B4%D0%BD%D0%B8%D0%BA%D0%B8_%D1%81%D0%BE%D1%81%D0%BD%D0%B8.jpg", "by4"],
+    forecast: ["Western spruce budworm defoliation, Washington, 1989", "USDA Forest Service", C + "1989._Western_spruce_budworm_defoliation._Yakima_Indian_Reservation,_Washington._(35965536130).jpg", "pd"],
+    cost: ["Wheat near Saskatoon, Saskatchewan", "Ryan Hodnett", C + "Common_wheat_(Triticum_aestivum)_-_Saskatoon.jpg", "bysa4"],
+    cropsdm: ["Canola field under a storm sky", "Nas2", C + "Canola_field.jpg", "cc0"],
+    dodm: ["Spruce beetle tree mortality, Wallowa-Whitman National Forest, Oregon, 1989", "USDA Forest Service", C + "1989._Tree_mortality_caused_by_spruce_beetle._Wallowa-Whitman_National_Forest,_Oregon._(36225506531).jpg", "pd"],
+    oldgrowth: ["Cathedral Grove, MacMillan Provincial Park, BC", "Giorgio Galeotti", C + "Cathedral_Grove_-_MacMillan_Provincial_Park,_Regional_District_of_Nanaimo,_British_Columbia,_Canada_-_July_1990_02.jpg", "bysa4"],
+    biosafe: ["Asian longhorned beetle", "Pudding4brains", C + "Anoplophora_glabripennis_Enschede2008_b652.jpg", "cc0"]
+  };
+  // Folder of the photos, worked out from this script's own address so it
+  // works from the home page, from project pages and from a local file.
+  var here = document.currentScript && document.currentScript.src;
+  var dir = here ? here.replace(/js\/covers\.js.*$/, "media/cine/covers/") : "assets/media/cine/covers/";
+
+  function photoImg(id, sizes) {
+    return '<img src="' + dir + id + '-800.jpg" srcset="' + dir + id + "-800.jpg 800w, " + dir + id + '-1600.jpg 1600w" sizes="' + sizes + '" alt="" loading="lazy" decoding="async">';
+  }
+  function credit(id) {
+    var f = photos[id], lic = L[f[3]];
+    return esc(f[0]) + ', <a href="' + f[2] + '" target="_blank" rel="noopener">' + esc(f[1]) + "</a>, " +
+      (lic[0] ? '<a href="' + lic[0] + '" target="_blank" rel="noopener">' + lic[1] + "</a>" : lic[1]);
+  }
+
   // A card cover. A project with an `image` field in data.js shows that picture
-  // (a crop of a real study figure) instead of the illustration.
+  // (a crop of a real study figure); otherwise the illustrative photo, then the drawing.
   function cover(p) {
     if (p.image) return '<span class="pcover" aria-hidden="true"><img src="' + esc(p.image) + '" alt="" loading="lazy"><span class="pcover-tag">Study figure</span></span>';
+    if (photos[p.id]) return '<span class="pcover pcover-photo" aria-hidden="true">' + photoImg(p.id, "(max-width: 640px) 100vw, 400px") + '<span class="pcover-tag">Illustrative photo</span></span>';
     var s = svg(p.id);
     if (!s) return "";
     return '<span class="pcover" aria-hidden="true">' + s + '<span class="pcover-tag">Illustration</span></span>';
   }
   window.FSLCovers = { svg: svg, cover: cover };
 
-  // Project pages: fill every [data-cover="id"] placeholder.
+  // Project pages: fill every [data-cover="id"] placeholder. The page's own
+  // cover gets a credit line under it; related-project cards are links, so
+  // their credits go in one line under the card grid instead.
   var slots = document.querySelectorAll("[data-cover]");
+  var cardIds = [];
   for (var i = 0; i < slots.length; i++) {
-    var s = svg(slots[i].getAttribute("data-cover"));
+    var id = slots[i].getAttribute("data-cover");
+    if (photos[id]) {
+      var own = slots[i].classList.contains("pp-cover");
+      slots[i].classList.add(own ? "pp-cover-photo" : "pcover-photo");
+      slots[i].insertAdjacentHTML("afterbegin", photoImg(id, own ? "(max-width: 900px) 100vw, 420px" : "(max-width: 640px) 100vw, 400px"));
+      var tag = slots[i].querySelector(".pcover-tag");
+      if (tag) tag.textContent = "Illustrative photo";
+      if (own) slots[i].insertAdjacentHTML("afterend", '<p class="pp-cover-credit">Illustrative photo: ' + credit(id) + ".</p>");
+      else if (cardIds.indexOf(id) === -1) cardIds.push(id);
+      continue;
+    }
+    var s = svg(id);
     if (s) slots[i].insertAdjacentHTML("afterbegin", s);
   }
+  var grid = cardIds.length && document.querySelector(".pp-related .projects-grid");
+  if (grid) grid.insertAdjacentHTML("afterend", '<p class="pp-related-credit">Card photos are illustrative: ' + cardIds.map(credit).join("; ") + ".</p>");
 })();

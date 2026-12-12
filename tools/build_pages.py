@@ -26,7 +26,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "19"  # keep in step with the ?v= number in index.html
+ASSET_V = "20"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"]
@@ -356,14 +356,22 @@ def badge(p):
     return '<span class="badge completed">Completed</span>'
 
 
+# Projects whose cover is an illustrative photo (assets/media/cine/covers/<id>-800.jpg and
+# -1600.jpg). Keep in step with the `photos` list in assets/js/covers.js, which places the
+# photo and writes its credit.
+PHOTO_COVERS = {"iris", "sof", "mpbecon", "watershed", "bbhub", "forecast", "cost", "cropsdm", "dodm", "oldgrowth", "biosafe"}
+
+
 def cover_html(p, base, cls, tag):
     """A project's cover: its `image` (a crop of a real study figure) if it has
-    one, otherwise a slot that covers.js fills with the illustration."""
+    one, otherwise a slot that covers.js fills with the illustrative photo or,
+    failing that, the drawing."""
     if p.get("image"):
         return ('<%s class="%s" aria-hidden="true"><img src="%s%s" alt="" loading="lazy">'
                 '<span class="pcover-tag">Study figure</span></%s>' % (tag, cls, base, esc(p["image"]), tag))
-    return ('<%s class="%s" aria-hidden="true" data-cover="%s"><span class="pcover-tag">Illustration</span></%s>'
-            % (tag, cls, esc(p["id"]), tag))
+    label = "Illustrative photo" if p["id"] in PHOTO_COVERS else "Illustration"
+    return ('<%s class="%s" aria-hidden="true" data-cover="%s"><span class="pcover-tag">%s</span></%s>'
+            % (tag, cls, esc(p["id"]), label, tag))
 
 
 def card(p, href, base="../../"):
@@ -683,6 +691,7 @@ def page(site, p, prev_p, next_p, related):
         badge=badge(p), years=esc(p["years"]), sectors=sectors, summary=rich(p["summary"]),
         book_btn=book_btn, pid=esc(pid), cover=cover_html(p, base, "pp-cover", "div"),
         cover_note=("The cover image is a crop of a figure from this project's work." if p.get("image")
+                    else "The cover photo is illustrative and is not from the project." if p["id"] in PHOTO_COVERS
                     else "The cover image is an illustration, not project data."),
         mval=esc(p["metric"]["value"]), mlabel=esc(p["metric"]["label"]),
         facts=facts_html, toc=toc_html, challenge=rich(p["challenge"]),
