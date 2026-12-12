@@ -28,6 +28,7 @@ website/
 ├── tools/open_data.py      the open data catalogue: dataset list and page parts
 ├── tools/sentinel_hero.py  rebuilds the satellite hero images from Sentinel-2 (needs GDAL)
 ├── tools/sector_cards.py   rebuilds the three sector-card images from Sentinel-2 (needs GDAL)
+├── tools/twin_ref.py       reference copy of the forest twin model in Python (twin.js must give the same numbers)
 ├── assets/
 │   ├── css/style.css       all styling
 │   ├── js/data.js          ALL CONTENT: projects, publications, grants, timeline, contact details
@@ -38,6 +39,7 @@ website/
 │   ├── js/catalogue.js     open data catalogue: sector filters and search
 │   ├── js/agri.js          farm tools: spray calculator, field-report hex map, degree-day forecast
 │   ├── js/tools.js         sector tabs, forest disturbance classifier, watershed canopy explorer
+│   ├── js/twin.js          digital forest twin on the digital forestry page (model, 3D and map views, charts)
 │   ├── img/                logo, favicon, og-image.png (link preview), vivek.jpg (About photo)
 │   └── media/              satellite images, sector-card scenes, banner photos, watershed video,
 │                           figs/ (published CC BY figures and work-in-progress figures)
@@ -58,6 +60,8 @@ Everything you would normally change is in **`assets/js/data.js`**, written as p
 Keep the commas between blocks. If the page goes blank after an edit, a comma or quote is usually missing: undo the last change.
 
 **Open data catalogue:** to add a dataset, copy an entry in `tools/open_data.py`, keep the official title, publisher and licence, and rebuild. The build first checks that every catalogue link still answers; if one fails it stops and names it (fix the link, or run with `--no-link-check`).
+
+**Forest twin:** the model lives in `assets/js/twin.js` and the page text, including "How the model works", in `digital_page()` in `tools/build_pages.py`. If you change a model number (growth curve, fire, beetle, salvage, carbon), make the same change in `tools/twin_ref.py`, run `python tools/twin_ref.py` and check the totals match what the page shows for the same settings, then update the method text. Every number is illustrative and the landscape is synthetic; the page says so and must keep saying so.
 
 ## Content rules
 

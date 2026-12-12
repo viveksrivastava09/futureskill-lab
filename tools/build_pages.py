@@ -26,7 +26,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "17"  # keep in step with the ?v= number in index.html
+ASSET_V = "18"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"]
@@ -925,7 +925,7 @@ def digital_page(site):
             <p class="lead">A digital forest twin is a working model of a forest: what grows where, how it will grow, and what harvest, fire and pests will do to it. I build them for a management unit, watershed, tenure or whole region, so foresters and decision makers can compare plans before acting.</p>
             <div class="pp-cta">
               {book_btn}
-              <a class="btn btn-ghost" href="#work">See the work it builds on</a>
+              <a class="btn btn-ghost" href="#twin">Try the twin</a>
             </div>
           </div>
           <figure class="pp-card df-fig">
@@ -950,6 +950,96 @@ def digital_page(site):
           <div><dt>Led by</dt><dd>Northern Hardwoods Research Institute, with ResearchNB</dd></div>
           <div><dt>Announced</dt><dd>October 14, 2026, Fredericton</dd></div>
         </dl>
+      </section>
+
+      <section class="pp-sec twin" id="twin" aria-labelledby="twin-h">
+        <div class="twin-intro">
+          <h2 id="twin-h">Try a small twin</h2>
+          <p>A synthetic 26,940 ha management unit, run forward 100 years under two plans. Both plans face the same fires and the same beetle outbreak, so the differences you see come from the plans.</p>
+        </div>
+        <div class="tool-card twin-card">
+          <div class="tool-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><b>Forest twin: compare two plans</b><span class="mono">Synthetic data, illustrative parameters</span></div>
+          <div class="tool-body">
+            <div class="twin-controls">
+          <fieldset class="twin-box">
+            <legend>Plan A</legend>
+            <label class="ctl"><span class="ctl-l">Rotation age</span><select id="twARot"><option value="60">60 years</option><option value="80" selected>80 years</option><option value="100">100 years</option><option value="120">120 years</option></select></label>
+            <label class="ctl"><span class="ctl-l">After harvest</span><select id="twARegen"><option value="plant" selected>Plant within a year</option><option value="natural">Natural regeneration, about 6 years</option></select></label>
+            <label class="twin-check"><input type="checkbox" id="twASalv"> Salvage beetle-killed pine</label>
+          </fieldset>
+          <fieldset class="twin-box">
+            <legend>Plan B</legend>
+            <label class="ctl"><span class="ctl-l">Rotation age</span><select id="twBRot"><option value="60">60 years</option><option value="80" selected>80 years</option><option value="100">100 years</option><option value="120">120 years</option></select></label>
+            <label class="ctl"><span class="ctl-l">After harvest</span><select id="twBRegen"><option value="plant" selected>Plant within a year</option><option value="natural">Natural regeneration, about 6 years</option></select></label>
+            <label class="twin-check"><input type="checkbox" id="twBSalv" checked> Salvage beetle-killed pine</label>
+          </fieldset>
+          <fieldset class="twin-box">
+            <legend>Same for both plans</legend>
+            <label class="ctl"><span class="ctl-l">Wildfire</span><select id="twFire"><option value="0">No fire</option><option value="300" selected>Fire cycle of 300 years</option><option value="150">Fire cycle of 150 years</option><option value="75">Fire cycle of 75 years</option></select></label>
+            <label class="twin-check"><input type="checkbox" id="twBeetle" checked> Mountain pine beetle outbreak in years 10 to 19</label>
+          </fieldset>
+            </div>
+            <div class="twin-main">
+              <div class="twin-viewer">
+                <div class="twin-bar">
+                  <div class="seg-row small" id="twShow" role="radiogroup" aria-label="Plan shown"><button type="button" class="seg-btn is-on" data-v="A" role="radio" aria-checked="true">Plan A</button><button type="button" class="seg-btn" data-v="B" role="radio" aria-checked="false">Plan B</button></div>
+                  <div class="seg-row small" id="twView" role="radiogroup" aria-label="View"><button type="button" class="seg-btn is-on" data-v="3d" role="radio" aria-checked="true">3D</button><button type="button" class="seg-btn" data-v="map" role="radio" aria-checked="false">Map</button></div>
+                </div>
+                <div class="twin-canvas" id="twWrap"><canvas id="twCanvas" tabindex="0" aria-label="Forest twin view of 1,440 cells of 20 ha. Use the arrow keys to move between stands; the description below the legend updates." aria-describedby="twRead"></canvas></div>
+                <div class="twin-time">
+                  <button type="button" class="btn btn-small" id="twPlay" aria-pressed="false">Play 100 years</button>
+                  <label class="sr-only" for="twYear">Year</label>
+                  <input type="range" id="twYear" min="0" max="100" step="1" value="15">
+                  <output id="twYearOut" for="twYear">Year 15</output>
+                </div>
+                <div class="twin-legend" id="twLegend"></div>
+                <p class="twin-read" id="twRead" aria-live="polite"></p>
+              </div>
+              <div class="twin-side">
+                <table class="twin-stats">
+                  <caption class="sr-only">Results after 100 years</caption>
+                  <thead><tr><th scope="col"><span class="sr-only">Measure</span></th><th scope="col">Plan A</th><th scope="col">Plan B</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Timber harvested over 100 years, million m³</th><td id="twSAtot"></td><td id="twSBtot"></td></tr>
+                    <tr><th scope="row">Average harvest in years 91-100, thousand m³ a year</th><td id="twSAlast"></td><td id="twSBlast"></td></tr>
+                    <tr><th scope="row">Growing stock in year 100, million m³</th><td id="twSAstock"></td><td id="twSBstock"></td></tr>
+                    <tr><th scope="row">Carbon in trees above ground in year 100, million tonnes</th><td id="twSAcarbon"></td><td id="twSBcarbon"></td></tr>
+                    <tr><th scope="row">Area burned over 100 years, ha</th><td id="twSAburn"></td><td id="twSBburn"></td></tr>
+                    <tr><th scope="row">Pine killed by beetle, ha</th><td id="twSAbeetle"></td><td id="twSBbeetle"></td></tr>
+                  </tbody>
+                </table>
+                <p class="twin-sum" id="twSum" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="twin-charts">
+              <div class="twin-key"><span class="lg-item"><i class="tw-key-a"></i>Plan A</span><span class="lg-item"><i class="tw-key-b"></i>Plan B</span></div>
+              <figure class="mini-chart"><figcaption>Growing stock by year, million m³</figcaption><div class="fig tw-fig" id="twStock"></div></figure>
+              <figure class="mini-chart"><figcaption>Average annual harvest by decade, thousand m³</figcaption><div class="fig tw-fig" id="twHarv"></div></figure>
+            </div>
+            <details class="table-view" id="twTable">
+              <summary>View the results as a table</summary>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Years</th><th scope="col" class="num">Harvest A, thousand m³ a year</th><th scope="col" class="num">Harvest B, thousand m³ a year</th><th scope="col" class="num">Growing stock A at end, million m³</th><th scope="col" class="num">Growing stock B at end, million m³</th><th scope="col" class="num">Burned, ha</th><th scope="col" class="num">Beetle-killed A, ha</th><th scope="col" class="num">Beetle-killed B, ha</th></tr></thead>
+                <tbody></tbody>
+              </table></div>
+            </details>
+            <details class="twin-method">
+              <summary>How the model works</summary>
+              <ul>
+                <li><b>Landscape.</b> 1,440 cells of 20 ha: 1,347 forest stands (26,940 ha) plus a lake and a creek. Stand ages, species and site quality are synthetic.</li>
+                <li><b>Growth and yield.</b> Chapman-Richards yield curves, volume = A(1 &minus; e<sup>&minus;0.028&thinsp;t</sup>)<sup>3.2</sup> m³/ha at age t, with A = 260, 380 and 480 m³/ha on poor, medium and good sites. Mean annual increment peaks at 72 years.</li>
+                <li><b>Harvest.</b> Area control: each year a plan harvests the forest area divided by its rotation age (17 stands a year at an 80-year rotation), oldest stands first, and only stands at or past rotation age. When too few stands are old enough, the harvest falls.</li>
+                <li><b>Regeneration.</b> Planted stands start growing after 1 year, natural regeneration after about 6. Salvaged stands follow the plan, like harvested stands. Burned stands, and beetle-killed stands left unsalvaged, regenerate naturally.</li>
+                <li><b>Wildfire.</b> Stand-replacing fires that spread in patches. The area burned each year is drawn at random so that, on average, an area equal to the whole unit burns once per fire cycle (the fire cycle of Van Wagner 1978, <i>Canadian Journal of Forest Research</i>).</li>
+                <li><b>Mountain pine beetle.</b> In years 10 to 19, each pine stand aged 60 or more has a 12% chance a year of being killed.</li>
+                <li><b>Salvage.</b> Beetle-killed stands can be harvested within 5 years of death, recovering 70% of their volume. Salvage counts toward the year's harvest area.</li>
+                <li><b>Carbon.</b> Tree volume &times; 0.4 t/m³ wood density &times; 1.3 for branches and foliage &times; 0.5 carbon fraction. Illustrative factors.</li>
+                <li><b>Same disturbance for both plans.</b> Fires and the outbreak come from fixed random numbers, so both plans burn in the same places and years. Only the plans differ.</li>
+              </ul>
+            </details>
+            <p class="twin-note">Synthetic landscape and illustrative parameters. This shows how a twin compares plans. It is not a provincial yield table, a timber supply review or a forecast.</p>
+          </div>
+        </div>
       </section>
 
       <section class="pp-sec" aria-labelledby="layers-h">
@@ -1000,6 +1090,7 @@ def digital_page(site):
 {footer}
   <script src="{base}assets/js/covers.js?v={v}"></script>
   <script src="{base}assets/js/project.js?v={v}"></script>
+  <script src="{base}assets/js/twin.js?v={v}"></script>
 </body>
 </html>
 """.format(title=esc(title), h1=esc(h1), desc=esc(desc), url=esc(url), site=SITE_URL, icons=ICONS.format(base=base, v=ASSET_V),
