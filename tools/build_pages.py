@@ -26,7 +26,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "15"  # keep in step with the ?v= number in index.html
+ASSET_V = "16"  # keep in step with the ?v= number in index.html
 
 # Same order as the homepage project grid (main.js PROJECT_FIRST, then the rest).
 ORDER_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"]

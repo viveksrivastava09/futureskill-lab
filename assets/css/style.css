@@ -1116,8 +1116,8 @@ section.sectors { padding: 36px 0 60px; }
 .wip-chart .fig-img img { max-height: 780px; }
 .wip-meta a { margin-top: 4px; font-size: .88rem; font-weight: 600; }
 .people-block { margin-top: 28px; }
-.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.person { display: flex; flex-direction: column; gap: 16px; padding: 24px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; }
+.people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.person { display: flex; flex-direction: row; align-items: flex-start; gap: 20px; padding: 24px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; }
 .person img { flex: none; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
 .person-body { display: flex; flex-direction: column; flex: 1; }
 .person-role { margin: 0 0 4px; font-size: .8125rem; font-weight: 600; color: var(--accent); }
@@ -1127,7 +1127,7 @@ section.sectors { padding: 36px 0 60px; }
 .person-link { margin-top: auto; font-size: .88rem; font-weight: 600; }
 @media (max-width: 900px) {
   .people { grid-template-columns: minmax(0, 1fr); }
-  .person { flex-direction: row; align-items: flex-start; }
+  .person { gap: 16px; }
   .person img { width: 80px; height: 80px; }
 }
 
