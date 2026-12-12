@@ -46,7 +46,7 @@ website/
 │   ├── js/agri.js          tools page farm demos: spray calculator, field-report hex map, degree-day forecast
 │   ├── js/tools.js         tools page: sector tabs, forest disturbance classifier, watershed canopy explorer
 │   ├── js/twin.js          digital forest twin on the digital forestry page (model, 3D and map views, charts)
-│   ├── img/                logo, favicon, og-image.png (link preview), vivek.jpg (About photo)
+│   ├── img/                logo, favicon, og-image.png (link preview; when you replace it, raise the ?v= on the og:image tags so LinkedIn fetches the new one), vivek.jpg (About photo)
 │   └── media/              satellite images, sector-card scenes, banner photos, watershed video,
 │                           figs/ (published CC BY figures and work-in-progress figures),
 │                           cine/ (opening film, three film bands, service photos, covers/ project photos)

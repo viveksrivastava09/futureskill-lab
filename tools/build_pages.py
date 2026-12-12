@@ -610,7 +610,7 @@ def page(site, p, prev_p, next_p, related):
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="{site}assets/img/og-image.png">
+  <meta property="og:image" content="{site}assets/img/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -800,7 +800,7 @@ def data_page(site):
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="{site}assets/img/og-image.png">
+  <meta property="og:image" content="{site}assets/img/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -905,7 +905,7 @@ def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, con
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="{site}assets/img/og-image.png">
+  <meta property="og:image" content="{site}assets/img/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -1086,7 +1086,7 @@ def digital_page(site):
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="{site}assets/img/og-image.png">
+  <meta property="og:image" content="{site}assets/img/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
