@@ -191,9 +191,9 @@ window.SITE = {
       role: "Research climatologist and data analyst",
       with: "BC Ministry of Forests · University of British Columbia",
       summary: "Early-warning and climate-change forecasts of forest pest outbreaks for provincial forest health planning.",
-      takeaway: "Planners got an early-warning model that classifies pest outbreaks with 99% accuracy, and climate range forecasts for five or more forest insects for B.C.'s Forest Health Action Plans.",
+      takeaway: "Planners got an early-warning model for forest pest outbreaks, and climate range forecasts for five or more forest insects for B.C.'s Forest Health Action Plans.",
       numbers: [{ value: "5+", label: "forest insect species forecast" }, { value: "4", label: "disturbances whose interactions were measured" }],
-      metric: { value: "99%", label: "classification accuracy" },
+      metric: { value: "Early warning", label: "forest pest outbreak model" },
       challenge: "Forest health planners need warning before an outbreak, not after, and an idea of how climate change will move the threats.",
       did: [
         "Built a time-series k-nearest-neighbour model for forest pest outbreaks.",
@@ -202,7 +202,7 @@ window.SITE = {
         "Modelled western balsam bark beetle dynamics in a warming climate."
       ],
       outcome: [
-        "99% classification accuracy: a practical early-warning capability for provincial timber assets.",
+        "A practical early-warning capability for provincial timber assets.",
         "Supported by two BC Ministry of Forests grants (CAD $60,000 and $50,000)."
       ],
       tools: ["R", "Python", "k-nearest neighbours", "Climate scenarios", "Statistical modelling"]
@@ -375,7 +375,7 @@ window.SITE = {
     { years: "2025-present", title: "Principal Consultant", org: "FutureSkill Lab", text: "Spatial ecology and geospatial analytics for provincial and research clients.", kind: "lab" },
     { years: "2024-2025", title: "Adjunct Professor, Faculty of Forestry", org: "University of British Columbia", text: "Supervised a PhD candidate; assisted in Biotic Disturbances and Advanced Insect Ecology with special lectures.", kind: "academic" },
     { years: "2023-2025", title: "Postdoctoral Research Scientist (part-time)", org: "Agriculture and Agri-Food Canada", text: "Prairie pest risk models, the national pest-cost estimate and the start of IRIS.", kind: "gov" },
-    { years: "2022-2025", title: "Research Climatologist & Data Analyst", org: "BC Ministry of Forests, Office of the Chief Forester", text: "BC Bark Beetle Data Hub and the 99%-accurate early-warning model.", kind: "gov" },
+    { years: "2022-2025", title: "Research Climatologist & Data Analyst", org: "BC Ministry of Forests, Office of the Chief Forester", text: "BC Bark Beetle Data Hub and a forest pest early-warning model.", kind: "gov" },
     { years: "2020-2023", title: "Postdoctoral Researcher", org: "University of British Columbia", text: "Dynamic outbreak models for mountain pine beetle and western spruce budworm. Honorary Research Associate, 2023-2024.", kind: "academic" },
     { years: "2017-2020", title: "PhD, Forest Ecology & Applied Machine Learning", org: "University of British Columbia · bioSAFE", text: "Invasive forest pest risk models; visiting researcher at INRIA, France (2018).", kind: "academic" },
     { years: "2013-2016", title: "Instructor, School of Agriculture", org: "Lovely Professional University, India", text: "Forest inventory, silviculture, ecology, remote sensing and GIS.", kind: "academic" },
