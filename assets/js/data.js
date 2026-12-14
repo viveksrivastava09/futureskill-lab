@@ -379,7 +379,7 @@ window.SITE = {
     { years: "2020-2023", title: "Postdoctoral Researcher", org: "University of British Columbia", text: "Dynamic outbreak models for mountain pine beetle and western spruce budworm. Honorary Research Associate, 2023-2024.", kind: "academic" },
     { years: "2017-2020", title: "PhD, Forest Ecology & Applied Machine Learning", org: "University of British Columbia · bioSAFE", text: "Invasive forest pest risk models; visiting researcher at INRIA, France (2018).", kind: "academic" },
     { years: "2013-2016", title: "Instructor, School of Agriculture", org: "Lovely Professional University, India", text: "Forest inventory, silviculture, ecology, remote sensing and GIS.", kind: "academic" },
-    { years: "2011-2013", title: "MTech, Remote Sensing & GIS", org: "Indian Institute of Remote Sensing (ISRO)", text: "Graduated with distinction; ensemble invasion models in the eastern Himalayas.", kind: "academic" },
+    { years: "2011-2013", title: "MTech, Remote Sensing & GIS (Forestry and Ecology)", org: "Indian Institute of Remote Sensing (ISRO)", text: "Graduated with distinction; ensemble invasion models in the eastern Himalayas.", kind: "academic" },
     { years: "2007-2011", title: "BSc, Forestry", org: "H.N.B. Garhwal Central University, India", text: "First class.", kind: "academic" }
   ]
 };
