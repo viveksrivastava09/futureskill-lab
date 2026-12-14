@@ -1395,3 +1395,19 @@ section.sectors { padding: 36px 0 60px; }
 .pp-nums div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line-2); }
 .pp-nums dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 1.25rem + .9vw, 2rem); font-weight: 600; line-height: 1.1; color: var(--amber); font-variant-numeric: tabular-nums; }
 .pp-nums dt { color: var(--muted); font-size: .95rem; }
+
+/* Services pages: one page per service, plus the /services/ index */
+.svc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.svc-list a { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; height: 100%; padding: 24px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; color: var(--text); transition: border-color .2s ease, box-shadow .2s ease; }
+.svc-list a:hover { text-decoration: none; border-color: var(--accent); box-shadow: 0 14px 30px -18px rgba(29, 58, 46, .35); }
+.svc-list b { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.25; }
+.svc-list span { color: var(--muted); line-height: 1.55; }
+.svc-list i { font-style: normal; font-weight: 600; font-size: .94rem; color: var(--accent); }
+.svc-ways { margin-top: 28px; max-width: 72ch; color: var(--muted); }
+.svc-extra { margin-top: 16px; color: var(--muted); }
+.svc-others { padding-top: 48px; padding-bottom: 56px; }
+.svc-others h2 { font-size: 1.25rem; margin-bottom: 12px; }
+.svc-others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.m-more { margin-top: 10px; font-size: .94rem; font-weight: 600; }
+.svc-all { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; color: var(--muted); }
+@media (max-width: 700px) { .svc-list { grid-template-columns: minmax(0, 1fr); } }

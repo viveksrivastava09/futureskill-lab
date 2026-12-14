@@ -26,7 +26,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "22"  # keep in step with the ?v= number in index.html
+ASSET_V = "23"  # keep in step with the ?v= number in index.html
 # Says what the firm does, under the name in every header and footer. Keep in step with index.html.
 BRAND_TAG = "Forest, watershed and farm analytics"
 
@@ -402,7 +402,7 @@ ICONS = """  <link rel="icon" href="{base}assets/img/favicon.svg" type="image/sv
 
 def header(base, booking, active="projects"):
     """`active` names the menu item to mark: "projects" on a project page, or "<item>-page"
-    (projects, tools, research, data) on the page that item opens, which also gets
+    (services, projects, tools, research, data) on the page that item opens, which also gets
     aria-current. Anything else marks nothing."""
     book = ('<a class="btn btn-small" href="%s" target="_blank" rel="noopener">Book a free call</a>' % esc(booking)
             if booking else '<a class="btn btn-small" href="%s#contact">Book a free call</a>' % base)
@@ -422,7 +422,7 @@ def header(base, booking, active="projects"):
         <span class="sr-only">Menu</span><i></i><i></i><i></i>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="{base}#services">Services</a></li>
+        <li><a{svc_cls} href="{base}services/">Services</a></li>
         <li><a{tools_cls} href="{base}demos/">Tools</a></li>
         <li><a{proj_cls} href="{base}projects/">Projects</a></li>
         <li><a href="{base}#engage">Ways to work</a></li>
@@ -433,7 +433,7 @@ def header(base, booking, active="projects"):
       </ul>
     </nav>
   </header>
-""".format(base=base, book=book, tools_cls=mark("tools"), proj_cls=mark("projects"),
+""".format(base=base, book=book, svc_cls=mark("services"), tools_cls=mark("tools"), proj_cls=mark("projects"),
            research_cls=mark("research"), data_cls=mark("data"), tag=BRAND_TAG, tag_l=BRAND_TAG.lower())
 
 
@@ -448,7 +448,7 @@ def footer(base, projects):
     <div class="container footer-inner">
       <a class="brand" href="{base}"><img src="{base}assets/img/logo.svg" alt="" width="28" height="28"><span class="brand-txt"><span class="brand-name">FutureSkill<b>Lab</b></span><span class="brand-tag">{tag}</span></span></a>
       <p>Geospatial consulting for forests, watersheds and agriculture: risk models, monitoring portals and field tools.</p>
-      <p class="small"><a href="{base}digital-forestry/">Digital forestry</a> · <a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
+      <p class="small"><a href="{base}services/">Services</a> · <a href="{base}digital-forestry/">Digital forestry</a> · <a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
     </div>
   </footer>
   <script data-goatcounter="https://futureskilllab.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
@@ -1284,9 +1284,379 @@ def digital_page(site):
            layers=layers, questions=questions, steps=steps, cards=cards, footer=footer(base, ORDERED), v=ASSET_V)
 
 
+# ------------------------------------------------------------------ SERVICE PAGES
+# One page per service, so a search for the service finds a page about exactly that.
+# Every claim here must already be true on the site: the offers come from the sector
+# service lists on the tools page and the six services on the home page, and the
+# evidence is the linked projects. "html" fields may hold links; others are escaped.
+SERVICES = [
+    {
+        "slug": "forest-health-pest-risk",
+        "crumb": "Forest health and pest risk",
+        "title": "Forest health and pest risk consulting",
+        "kicker": "Forests",
+        "desc": "Bark beetle and defoliator risk models, outbreak early warning, disturbance and burn severity mapping, and forest health data hubs, in BC and across Canada.",
+        "summary": "Bark beetle and defoliator risk, outbreak early warning, disturbance and burn severity mapping, and forest health data hubs.",
+        "lead": "Where will bark beetles, defoliators and fire hit next, and what is it worth doing about it? I build the risk models, maps and data hubs that forest health teams, licensees and communities use to plan surveys, treatments and salvage. From 2022 to 2025 I built this kind of system at the BC Ministry of Forests.",
+        "offers": [
+            ("Outbreak early warning & risk indices", "Machine-learning risk for bark beetles and defoliators, delivered to the planners who act on it."),
+            ("Disturbance & change mapping", "What changed, where and when: beetles, fire, harvest and drought, from 40 years of satellite records."),
+            ("Wildfire risk & burn severity", "Fuel and fire-risk maps before the season, and burn severity (dNBR) maps after it, to plan salvage, recovery and replanting."),
+            ("Climate range shifts & invasive species", "Where forest pests and invaders could establish under future climate scenarios."),
+            ("Forest health data hubs & field apps", "Hubs, portals and Survey123 apps that join legacy records with new data streams."),
+            ("Cumulative effects & reporting", "How beetles, fire, drought and defoliators interact, written up for provincial reporting."),
+            ("LiDAR forest inventory", "Tree height, canopy cover, basal area and volume from airborne LiDAR, calibrated with ground plots."),
+            ("Forest carbon & biomass", "Biomass and carbon maps from inventory plots, LiDAR and satellite data, to support carbon project baselines and monitoring. Analysis, not third-party verification."),
+            ("Digital forest twins", 'Test harvest, reforestation, wildfire and pest plans in a model first. <a href="{base}digital-forestry/">How it works</a>'),
+        ],
+        "questions": [
+            "Which stands are most likely to be attacked next, and where should surveys go first?",
+            "How far could mountain pine beetle or western spruce budworm spread as the climate warms?",
+            "Is treating an outbreak worth the cost, and where?",
+            "What burned, how severely, and where should salvage and replanting go first?",
+            "How do beetles, fire, drought and defoliators add up across a landscape?",
+        ],
+        "who": "Provincial and territorial forest health programs, forest licensees, community forests and woodlot owners, First Nations forestry organizations, regional districts and research programs.",
+        "tools": ["R", "Python", "Machine learning", "k-nearest neighbours", "Ensemble SDMs", "BioSIM", "ClimateNA", "Landsat", "Sentinel-2", "Google Earth Engine", "ArcGIS Pro", "ArcGIS Hub", "Survey123"],
+        "demo": ("demos/#forests", "Disturbance detective", "Sort synthetic satellite records into bark beetle, fire and harvest, the way an early-warning model does."),
+        "projects": ["forecast", "bbhub", "mpbecon", "dodm", "holobiont", "sof"],
+    },
+    {
+        "slug": "watershed-forest-monitoring",
+        "crumb": "Watershed monitoring",
+        "title": "Watershed forest health and source water monitoring",
+        "kicker": "Watersheds",
+        "desc": "Canopy change back to 1986, forest health hotspots, field watch lists and portals for drinking-water suppliers and regional districts in BC and Canada.",
+        "summary": "Canopy change back to 1986, forest health hotspots, field watch lists and portals for drinking-water suppliers.",
+        "lead": "The forests that protect a drinking-water supply face insect outbreaks, drought, fire and disease. I turn satellite records, aerial photos and survey data into maps and watch lists that show watershed staff where forest health is changing and where to look next, in a portal they can use without GIS software.",
+        "offers": [
+            ("Canopy & forest health monitoring", "Annual satellite indices and change maps, back to 1986."),
+            ("Disturbance risk to source water", "Fire, drought and insect risk mapped against intakes, reservoirs and streams."),
+            ("Hotspots & field watch lists", "Canopy loss and crown browning ranked by terrain and distance to water, so crews go where it matters."),
+            ("Forest health portals for water managers", "Decades of records in one portal that staff use without GIS software."),
+            ("Urban & community tree canopy", "Canopy cover and change from LiDAR and high-resolution imagery, by neighbourhood, to track urban forest targets."),
+            ("Species-at-risk habitat", "Habitat suitability models and maps for species at risk, for environmental assessments and recovery planning."),
+            ("Invasive plant early detection", "Risk maps that tell field crews where to survey first, along roads, streams and shorelines, before new invaders spread."),
+            ("Repeatable annual updates", "Tested Python pipelines and manuals, so your team can run the update every year."),
+            ("Reporting for boards & the public", "Plain-language summaries, story maps and briefings."),
+        ],
+        "questions": [
+            "Where has canopy cover changed in our watershed since the 1980s?",
+            "Which stands are browning now, and which of those are close to water or on steep ground?",
+            "Where would a wildfire or insect outbreak put the water supply most at risk?",
+            "Can our own staff repeat the update every year?",
+        ],
+        "who": "Regional districts and municipalities that run drinking-water supply areas, water boards and utilities, and the agencies and consultants that support them.",
+        "tools": ["Python", "Google Earth Engine", "Landsat", "Sentinel-2", "NDVI, EVI, NBR", "Colour-infrared orthophotos", "ArcGIS Pro", "ArcGIS Online", "Dashboards"],
+        "demo": ("demos/#watersheds", "Canopy change explorer", "Play a synthetic watershed from 1986 to 2025, see where canopy cover changed and build a ranked field watch list."),
+        "projects": ["watershed", "bbhub", "sof"],
+    },
+    {
+        "slug": "crop-pest-risk",
+        "crumb": "Crop pest risk",
+        "title": "Crop pest risk mapping and farm decision tools",
+        "kicker": "Agriculture",
+        "desc": "Crop pest range forecasts, economic thresholds, spray decision tools, scouting apps and crop health maps for grower groups and agronomists across Canada.",
+        "summary": "Crop pest range forecasts, economic thresholds, spray decision tools, scouting apps and crop health maps.",
+        "lead": "Which pests could reach your growing region, when to scout, and when a spray pays for itself. I build pest risk maps, threshold calculators and field reporting apps for grower commissions, agronomists and governments, drawing on research with Agriculture and Agri-Food Canada and Prairie crop commissions.",
+        "offers": [
+            ("Pest risk & range-expansion forecasts", "Which pests could reach your growing region, and when, under today's and future climates."),
+            ("Thresholds & spray decision tools", "Economic thresholds built into tools agronomists use at the field edge."),
+            ("Field scouting apps & live dashboards", "Bilingual Survey123 apps with privacy built in, feeding maps that update as reports arrive."),
+            ("Drone crop health analysis", "Multispectral drone imagery turned into crop vigour and stress maps (NDVI, NDRE), from your own drone or a certified operator's flights."),
+            ("Precision-ag management zones", "In-field zones from multi-year satellite vegetation, yield and soil data, ready for variable-rate plans with your agronomist."),
+            ("Crop & climate risk mapping", "Where heat, drought and pest pressure are building across your acres, for growers, insurers and lenders."),
+            ("Beneficial insect & biocontrol mapping", "Where natural enemies already keep pests in check, and where habitat is worth protecting."),
+            ("Economic impact & research ROI", "What pests cost, and where research and extension dollars return the most."),
+            ("Evidence for regulatory reviews", "Spatial evidence on pest pressure and alternatives, prepared for regulators and decision-makers."),
+        ],
+        "questions": [
+            "Could a new pest establish in our growing region, and under which climate scenarios?",
+            "When will a pest reach the stage worth scouting for this season?",
+            "At this pest count, crop price and spray cost, does spraying pay?",
+            "What do insect pests cost our sector, and where does research return the most?",
+        ],
+        "who": "Grower commissions and research funders, agronomists and crop advisers, provincial agriculture ministries, and insurers and lenders who need field-level risk.",
+        "tools": ["R", "Ensemble SDMs", "ClimateNA", "Degree-day models", "Survey123", "ArcGIS Online", "Dashboards", "Sentinel-2", "Drone multispectral"],
+        "demo": ("demos/#agriculture", "Spray, scouting and timing", "A spray decision calculator, a field-report risk map and a degree-day pest timing forecast, on synthetic data."),
+        "projects": ["iris", "cost", "cropsdm"],
+    },
+    {
+        "slug": "species-distribution-modelling",
+        "crumb": "Species distribution modelling",
+        "title": "Species distribution modelling and invasion risk maps",
+        "kicker": "Modelling",
+        "desc": "Ensemble species distribution models for forest and crop pests, invasive species and species at risk, under future climate scenarios, with uncertainty mapped.",
+        "summary": "Ensemble models for pests, invaders and species at risk, under future climate scenarios, with uncertainty mapped.",
+        "lead": "Species distribution models show where a species can live and how climate change will move that range. I build ensemble models for pests, invaders and species at risk, test them on independent data, map the uncertainty and explain the results in plain language. This has been the core of my research since my master's work at the Indian Institute of Remote Sensing.",
+        "offers": [
+            ("Ensemble models", "GLM, GAM, MARS, boosted regression trees, random forest and MaxEnt, combined and checked on validation data."),
+            ("Climate range shifts", "Suitable range today and for 2011-2040, 2041-2070 and 2071-2100, under middle and high emissions scenarios."),
+            ("Invasion risk maps", "Where an invader could arrive, establish and spread, including spread along road networks."),
+            ("Niche shift tests", "Whether an invader's climate niche shifts between its native and invaded ranges, which decides how far a model can be trusted."),
+            ("Physiological limits", "Heat and cold tolerance, and the limits of partner species, added to correlative models."),
+            ("Dynamic outbreak models", "Where outbreaks will be, year by year, and not only where a species could live."),
+            ("Species-at-risk habitat", "Habitat suitability models and maps for environmental assessments and recovery planning."),
+            ("Uncertainty you can see", "Where models and scenarios agree, and where they don't, mapped alongside the result."),
+        ],
+        "questions": [
+            "Where could this species establish in Canada, now and later this century?",
+            "Which areas should surveillance target first?",
+            "How much do the models agree, and how confident should we be?",
+            "Does adding physiology or host limits change the answer?",
+        ],
+        "who": "Plant protection agencies and regulators, invasive species councils, forest and agriculture ministries, environmental consultancies that need models for assessments, and research teams that need a modelling partner on a grant.",
+        "tools": ["R", "biomod2", "MaxEnt", "Random forest", "Boosted regression trees", "BioSIM", "ClimateNA", "CMIP climate ensembles"],
+        "demo": ("#lab", "Climate range-shift model", "Warm a synthetic landscape and watch a species' suitable range move north and uphill: the logic behind species distribution models."),
+        "projects": ["biosafe", "cropsdm", "holobiont", "dodm", "iris"],
+        "extra": 'All published papers are listed on the <a href="{base}research/">research page</a>.',
+    },
+    {
+        "slug": "remote-sensing",
+        "crumb": "Remote sensing",
+        "title": "Remote sensing and satellite change detection",
+        "kicker": "Earth observation",
+        "desc": "Landsat, Sentinel-2, LiDAR and drone data turned into canopy change, burn severity, forest inventory and crop health maps, with tested pipelines.",
+        "summary": "Landsat, Sentinel-2, LiDAR and drone data turned into canopy change, burn severity, inventory and crop health maps.",
+        "lead": "Forty years of free satellite records can show what changed, where and when. I turn Landsat, Sentinel-2, LiDAR and drone data into monitoring products: canopy change, burn severity, forest structure and crop health, built as tested pipelines your team can rerun every year.",
+        "offers": [
+            ("Satellite time series", "Vegetation and burn indices (NDVI, EVI, NBR) from Landsat and Sentinel-2 in Google Earth Engine, back to the 1980s."),
+            ("Disturbance & change mapping", "What changed, where and when: beetles, fire, harvest and drought."),
+            ("Burn severity", "dNBR maps after a fire, to plan salvage, recovery and replanting."),
+            ("Crown browning hotspots", "Stressed and dying trees picked out in colour-infrared aerial photos."),
+            ("LiDAR forest inventory", "Tree height, canopy cover, basal area and volume from airborne LiDAR, calibrated with ground plots."),
+            ("Urban & community tree canopy", "Canopy cover and change from LiDAR and high-resolution imagery, by neighbourhood."),
+            ("Drone crop health analysis", "Multispectral drone imagery turned into crop vigour and stress maps (NDVI, NDRE)."),
+            ("Repeatable pipelines", "Tested Python code and manuals, so the update runs every year without starting over."),
+        ],
+        "questions": [
+            "What changed in this forest or watershed, and when?",
+            "How severely did this fire burn, and where is recovery slow?",
+            "Can LiDAR give us canopy height and volume, calibrated with our ground plots?",
+            "Can the update run every year without a consultant?",
+        ],
+        "who": "Forest and watershed managers, municipalities tracking urban canopy targets, growers and agronomists using drone or satellite data, and agencies that need a monitoring product rather than a one-off map.",
+        "tools": ["Google Earth Engine", "Python", "GDAL", "Landsat", "Sentinel-2", "Airborne LiDAR", "Drone multispectral", "ArcGIS Pro"],
+        "demo": ("demos/#watersheds", "Canopy change explorer", "Play a synthetic watershed from 1986 to 2025, see where canopy cover changed and build a ranked field watch list."),
+        "projects": ["watershed", "sof", "dodm"],
+        "extra": 'See a real example at the top of the <a href="{base}#atlas">home page</a>: the Fraser Valley in true colour and as a vegetation index, from Sentinel-2.',
+    },
+    {
+        "slug": "gis-data-hubs-portals",
+        "crumb": "Data hubs and portals",
+        "title": "GIS data hubs, portals, dashboards and field apps",
+        "kicker": "Platforms",
+        "desc": "ArcGIS Hub sites, dashboards, web portals and bilingual Survey123 field apps, plus data architecture and feasibility studies for public-sector data platforms.",
+        "summary": "Data hubs, dashboards, web portals and bilingual field apps, plus data architecture and feasibility studies.",
+        "lead": "Good analysis only helps if the right person can find it. I design and build data hubs, portals, dashboards and field apps that join old records with new data, and I help public agencies decide what platform to build, where it runs and who owns each step.",
+        "offers": [
+            ("Data hubs", "ArcGIS Hub sites that join legacy records with new data streams and remote sensing products."),
+            ("Portals & dashboards", "Experience Builder, Dashboards and static web portals that people use without GIS training."),
+            ("Field apps", "Bilingual Survey123 apps with privacy by design: GPS sharing is optional, and public maps group reports into hexagons."),
+            ("Automated pipelines", "Python pipelines that refresh the data, with checks at every step."),
+            ("Data architecture & feasibility", "Options analysis, target architecture, big-data assessments and roadmaps: what to build, where it runs, who owns each step and what it will cost."),
+            ("Handover & training", "Manuals, workshops and a refresh process your team owns."),
+        ],
+        "questions": [
+            "Our data sit with different teams in different systems. What should we build, and where should it run?",
+            "How do field reports from phones reach a live map?",
+            "Can staff use it without GIS software?",
+            "Who keeps it running after the project ends?",
+        ],
+        "who": "Ministries and agencies building reporting or monitoring platforms, regional districts and water suppliers, grower groups running field reporting programs, and research projects that need a public-facing hub.",
+        "tools": ["ArcGIS Online", "ArcGIS Hub", "Experience Builder", "Dashboards", "Survey123", "Python", "GDAL", "Data architecture", "Web development"],
+        "demo": ("demos/", "Decision tools", "Five working demos of the kind of tool I build, running on synthetic data in your browser."),
+        "projects": ["bbhub", "sof", "watershed", "iris", "oldgrowth"],
+    },
+]
+SERVICE_STEPS = [
+    ("Free 30-minute call.", "We agree on the decision the work has to support, the area and the data you already hold."),
+    ("Scope.", "A short written plan with deliverables, timeline and price, before any work starts."),
+    ("Model and build.", "Reproducible Python and R pipelines, validated and documented, then the maps, portal or tool."),
+    ("Hand over.", "Training, manuals and a refresh process your team owns."),
+]
+
+
+def service_page(site, s):
+    base = "../../"
+    url = SITE_URL + "services/%s/" % s["slug"]
+    booking = site["contact"].get("bookingUrl", "")
+    booking = booking if booking.startswith("https://") else ""
+    byid = {p["id"]: p for p in site["projects"]}
+    missing = [i for i in s["projects"] if i not in byid]
+    if missing:
+        sys.exit("service_page %s: unknown project ids %s" % (s["slug"], missing))
+    for field in ("title", "desc", "lead", "summary", "who"):
+        if "–" in s[field] or "—" in s[field]:
+            sys.exit("service_page %s: dash in %s" % (s["slug"], field))
+    if len(s["desc"]) > 160:
+        sys.exit("service_page %s: description is %d characters (keep to 160)" % (s["slug"], len(s["desc"])))
+    cards = "".join(card(byid[i], "%sprojects/%s/" % (base, byid[i]["slug"]), base) for i in s["projects"])
+    offers = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(n), t.format(base=base) if "<a " in t else esc(t)) for n, t in s["offers"])
+    questions = "".join("<li>%s</li>" % esc(q) for q in s["questions"])
+    steps = "".join("<li><b>%s</b> %s</li>" % (esc(a), esc(b)) for a, b in SERVICE_STEPS)
+    tools = "".join("<span>%s</span>" % esc(t) for t in s["tools"])
+    dhref, dname, dtext = s["demo"]
+    extra = ('\n        <p class="svc-extra">%s</p>' % s["extra"].format(base=base)) if s.get("extra") else ""
+    others = "".join('<li><a href="%sservices/%s/">%s</a></li>' % (base, o["slug"], esc(o["title"])) for o in SERVICES if o is not s)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": "Services", "item": SITE_URL + "services/"},
+            {"@type": "ListItem", "position": 3, "name": s["crumb"], "item": url}]},
+        {"@type": "Service", "name": s["title"], "url": url, "description": s["desc"], "serviceType": s["title"],
+         "areaServed": [{"@type": "AdministrativeArea", "name": "British Columbia"}, {"@type": "Country", "name": "Canada"}],
+         "provider": {"@type": "ProfessionalService", "name": "FutureSkill Lab Ltd.", "url": SITE_URL}}]}
+    ld_json = json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    book_btn = ('<a class="btn" href="%s" target="_blank" rel="noopener">Book a free 30-min call</a>' % esc(booking)
+                if booking else '<a class="btn" href="%s#contact">Book a free 30-min call</a>' % base)
+    return """<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} | FutureSkill Lab</title>
+  <meta name="description" content="{desc}">
+  <meta name="author" content="Dr. Vivek Srivastava">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FutureSkill Lab">
+  <meta property="og:url" content="{url}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:image" content="{site}assets/img/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+{icons}
+  <script type="application/ld+json">
+{ld}
+  </script>
+</head>
+<body class="pp">
+{header}
+  <main id="main">
+    <section class="pp-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol><li><a href="{base}">Home</a></li><li><a href="{base}services/">Services</a></li><li><span aria-current="page">{crumb}</span></li></ol>
+        </nav>
+        <p class="kicker">{kicker}</p>
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+        <div class="pp-cta">
+          {book_btn}
+          <a class="btn btn-ghost" href="#work">See the work</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container df-body">
+      <section class="pp-sec" aria-labelledby="offer-h">
+        <h2 id="offer-h">What you can get</h2>
+        <ul class="df-layers">{offers}</ul>
+      </section>
+
+      <div class="df-two">
+      <section class="pp-sec" aria-labelledby="q-h">
+        <h2 id="q-h">Questions it answers</h2>
+        <ul class="pp-outcomes">{questions}</ul>
+      </section>
+
+      <section class="pp-sec" aria-labelledby="steps-h">
+        <h2 id="steps-h">How a project runs</h2>
+        <ol class="pp-steps">{steps}</ol>
+      </section>
+      </div>
+
+      <section class="pp-sec" aria-labelledby="who-h">
+        <h2 id="who-h">Who it is for</h2>
+        <p>{who}</p>
+      </section>
+
+      <section class="pp-sec" aria-labelledby="tools-h">
+        <h2 id="tools-h">Methods and tools</h2>
+        <div class="tools">{tools}</div>{extra}
+      </section>
+
+      <section class="pp-sec" aria-labelledby="demo-h">
+        <h2 id="demo-h">Try the method</h2>
+        <a class="pp-demo" href="{base}{dhref}">
+          <span class="pp-demo-k">Interactive demo</span>
+          <b>{dname} <span aria-hidden="true">→</span></b>
+          <span>{dtext}</span>
+          <small>Runs on synthetic data in your browser. It shows the method, not results from a client project.</small>
+        </a>
+      </section>
+    </div>
+
+    <section class="section section-alt pp-related" id="work" aria-labelledby="work-h">
+      <div class="container">
+        <h2 id="work-h">Work behind this service</h2>
+        <div class="projects-grid">{cards}</div>
+        <p class="pp-note">Work done in university or government positions was delivered by those organizations and is listed as experience.</p>
+      </div>
+    </section>
+
+    <nav class="container svc-others" aria-labelledby="others-h">
+      <h2 id="others-h">Other services</h2>
+      <ul>{others}<li><a href="{base}digital-forestry/">Digital forest twins</a></li></ul>
+    </nav>
+
+    <section class="pp-contact" aria-labelledby="contact-h">
+      <div class="container pp-contact-inner">
+        <div>
+          <h2 id="contact-h">Have a question like these?</h2>
+          <p>Tell me what you need to decide and what data you have. The first call is free, and you get a straight answer on whether I can help.</p>
+        </div>
+        <div class="pp-contact-cta">
+          {book_btn}
+        </div>
+      </div>
+    </section>
+  </main>
+
+{footer}
+  <script src="{base}assets/js/covers.js?v={v}"></script>
+  <script src="{base}assets/js/project.js?v={v}"></script>
+</body>
+</html>
+""".format(title=esc(s["title"]), desc=esc(s["desc"]), url=esc(url), site=SITE_URL, icons=ICONS.format(base=base, v=ASSET_V),
+           ld=ld_json, header=header(base, booking, active="services"), base=base, crumb=esc(s["crumb"]), kicker=esc(s["kicker"]),
+           lead=esc(s["lead"]), book_btn=book_btn, offers=offers, questions=questions, steps=steps, who=esc(s["who"]), tools=tools,
+           extra=extra, dhref=dhref, dname=esc(dname), dtext=esc(dtext), cards=cards, others=others,
+           footer=footer(base, ORDERED), v=ASSET_V)
+
+
+def services_index(site):
+    items = "".join(
+        '<li><a href="%s/"><b>%s</b><span>%s</span><i>Read more <span aria-hidden="true">→</span></i></a></li>'
+        % (esc(s["slug"]), esc(s["title"]), esc(s["summary"])) for s in SERVICES)
+    items += ('<li><a href="../digital-forestry/"><b>Digital forest twins</b><span>Test harvest, reforestation, wildfire and pest '
+              'plans in a model first, with growth and yield, disturbance and carbon.</span><i>Read more <span aria-hidden="true">→</span></i></a></li>')
+    body = ('    <section class="section" aria-labelledby="svc-h">\n      <div class="container">\n'
+            '        <h2 class="sr-only" id="svc-h">All services</h2>\n'
+            '        <ul class="svc-list">%s</ul>\n'
+            '        <p class="svc-ways">Every service can start small, with a rapid risk assessment or a pilot, or grow into a full platform. '
+            'See <a href="../#engage">ways to work together</a>.</p>\n'
+            '      </div>\n    </section>' % items)
+    return section_page(
+        site, "services/", "Services", "services-page", "Geospatial consulting services for forests, watersheds and farms",
+        "Forest health and pest risk, watershed monitoring, crop pest risk, species distribution modelling, remote sensing, "
+        "GIS data hubs and digital forest twins.",
+        "Services",
+        "FutureSkill Lab is a geospatial consulting firm in British Columbia. Pick the problem closest to yours: each page says "
+        "what you can get, the questions it answers and the work behind it.",
+        body, "Not sure which one fits?",
+        "Describe the decision you're facing. The first call is free, and you get a straight answer on whether I can help.",
+        ["main.js"], ld_type="CollectionPage")
+
+
 def sitemap(projects):
     today = datetime.date.today().isoformat()
-    urls = ([SITE_URL, SITE_URL + "demos/", SITE_URL + "projects/", SITE_URL + "research/", SITE_URL + "digital-forestry/", SITE_URL + "data/"]
+    urls = ([SITE_URL, SITE_URL + "services/"] + [SITE_URL + "services/%s/" % s["slug"] for s in SERVICES]
+            + [SITE_URL + "demos/", SITE_URL + "projects/", SITE_URL + "research/", SITE_URL + "digital-forestry/", SITE_URL + "data/"]
             + [SITE_URL + "projects/%s/" % p["slug"] for p in projects])
     body = "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, today) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body
@@ -1349,8 +1719,11 @@ def main():
     write("projects/index.html", projects_page(site))
     write("demos/index.html", demos_page(site))
     write("research/index.html", research_page(site))
+    write("services/index.html", services_index(site))
+    for s in SERVICES:
+        write("services/%s/index.html" % s["slug"], service_page(site, s))
     refresh_index_footer(ORDERED)
-    print("Built %d project pages, the projects list, the tools, research and digital forestry pages, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(open_data.DATASETS)))
+    print("Built %d project pages, the projects list, the services pages (%d), the tools, research and digital forestry pages, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(SERVICES) + 1, len(open_data.DATASETS)))
 
 
 ORDERED = []
