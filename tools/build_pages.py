@@ -26,7 +26,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "23"  # keep in step with the ?v= number in index.html
+ASSET_V = "24"  # keep in step with the ?v= number in index.html
 # Says what the firm does, under the name in every header and footer. Keep in step with index.html.
 BRAND_TAG = "Forest, watershed and farm analytics"
 
