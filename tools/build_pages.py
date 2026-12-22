@@ -27,7 +27,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "25"  # keep in step with the ?v= number in index.html
+ASSET_V = "26"  # keep in step with the ?v= number in index.html
 # Says what the firm does, under the name in every header and footer. Keep in step with index.html.
 BRAND_TAG = "Forest, watershed and farm analytics"
 
@@ -461,7 +461,7 @@ def footer(base, projects):
     <div class="container footer-inner">
       <a class="brand" href="{base}"><img src="{base}assets/img/logo.svg" alt="" width="28" height="28"><span class="brand-txt"><span class="brand-name">FutureSkill<b>Lab</b></span><span class="brand-tag">{tag}</span></span></a>
       <p>Geospatial consulting for forests, watersheds and agriculture: risk models, monitoring portals and field tools.</p>
-      <p class="small"><a href="{base}services/">Services</a> · <a href="{base}digital-forestry/">Digital forestry</a> · <a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
+      <p class="small"><a href="{base}services/">Services</a> · <a href="{base}digital-forestry/">Digital forestry</a> · <a href="{base}digital-twin/">Forest risk twin</a> · <a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
     </div>
   </footer>
 {cta}
@@ -890,8 +890,9 @@ def read_fragment(name):
     return text.rstrip("\n")
 
 
-def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, contact_h, contact_p, scripts, ld_type="CollectionPage"):
-    """A page one folder down with the shared header, hero, contact strip and footer."""
+def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, contact_h, contact_p, scripts, ld_type="CollectionPage", hero=None, og="og-image.png?v=2"):
+    """A page one folder down with the shared header, hero, contact strip and footer.
+    `hero` replaces the standard hero with ready HTML; the page then supplies its own h1."""
     base = "../"
     url = SITE_URL + slug
     booking = site["contact"].get("bookingUrl", "")
@@ -906,6 +907,17 @@ def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, con
     book_btn = ('<a class="btn" href="%s" target="_blank" rel="noopener">Book a free 30-min call</a>' % esc(booking)
                 if booking else '<a class="btn" href="%s#contact">Book a free 30-min call</a>' % base)
     script_tags = "\n".join('  <script src="%sassets/js/%s?v=%s"></script>' % (base, s, ASSET_V) for s in scripts)
+    if hero is None:
+        hero = """    <section class="pp-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol><li><a href="{base}">Home</a></li><li><span aria-current="page">{crumb}</span></li></ol>
+        </nav>
+        <p class="kicker">{kicker}</p>
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+      </div>
+    </section>""".format(base=base, crumb=esc(crumb), kicker=esc(kicker), title=esc(title), lead=lead)
     return """<!DOCTYPE html>
 <html lang="en-CA" class="no-js">
 <head>
@@ -921,7 +933,7 @@ def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, con
   <meta property="og:url" content="{url}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="{site}assets/img/og-image.png?v=2">
+  <meta property="og:image" content="{site}assets/img/{og}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -933,16 +945,7 @@ def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, con
 <body class="pp">
 {header}
   <main id="main">
-    <section class="pp-hero">
-      <div class="container">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol><li><a href="{base}">Home</a></li><li><span aria-current="page">{crumb}</span></li></ol>
-        </nav>
-        <p class="kicker">{kicker}</p>
-        <h1>{title}</h1>
-        <p class="lead">{lead}</p>
-      </div>
-    </section>
+{hero}
 
 {body}
 
@@ -964,7 +967,7 @@ def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, con
 </body>
 </html>
 """.format(title=esc(title), desc=esc(desc), url=esc(url), site=SITE_URL, icons=ICONS.format(base=base, v=ASSET_V), ld=ld_json,
-           header=header(base, booking, active=active), base=base, crumb=esc(crumb), kicker=esc(kicker), lead=lead, body=body,
+           header=header(base, booking, active=active), base=base, hero=hero, og=og, body=body,
            contact_h=esc(contact_h), contact_p=esc(contact_p), book_btn=book_btn, footer=footer(base, ORDERED), scripts=script_tags)
 
 
@@ -1059,6 +1062,21 @@ DF_STEPS = [
 ]
 
 
+def risk_page(site):
+    """The 3D fire, beetle and cost demo. The HTML is tools/pages/digital-twin.html; the model is
+    assets/js/risk-model.js, checked against tools/risk_ref.py; layers come from tools/twin_lidar.py."""
+    part = read_fragment("digital-twin.html")
+    cut = part.index('    <section class="section rt-bill"')
+    return section_page(
+        site, "digital-twin/", "Forest risk twin", "digital", "Forest digital twin: bark beetle, wildfire and the cost of waiting",
+        "A 3D forest from real LiDAR in British Columbia. Play 20 years of bark beetle, start a wildfire and compare the cost of "
+        "no action with early control and fuel breaks. With method and sources.",
+        "", "", part[cut:], "Which decision would you test first?",
+        "Tell me the area, the threat and the budget question. I will say what data you already have and whether a twin is worth building. "
+        "The first call is free.",
+        ["project.js", "risk-model.js", "risk-view.js", "risk-twin.js"], ld_type="WebPage", hero=part[:cut].rstrip("\n"), og="og-twin.jpg")
+
+
 def digital_page(site):
     base = "../"
     url = SITE_URL + "digital-forestry/"
@@ -1126,7 +1144,7 @@ def digital_page(site):
             <p class="lead">A digital forest twin is a working model of a forest: what grows where, how it will grow, and what harvest, fire and pests will do to it. I build them for a management unit, watershed, tenure or whole region, so foresters and decision makers can compare plans before acting.</p>
             <div class="pp-cta">
               {book_btn}
-              <a class="btn btn-ghost" href="#twin">Try the twin</a>
+              <a class="btn btn-ghost" href="{base}digital-twin/">Open the 3D risk twin</a>
             </div>
           </div>
           <figure class="pp-card df-fig">
@@ -1156,7 +1174,7 @@ def digital_page(site):
       <section class="pp-sec twin" id="twin" aria-labelledby="twin-h">
         <div class="twin-intro">
           <h2 id="twin-h">Try a small twin</h2>
-          <p>A synthetic 26,940 ha management unit, run forward 100 years under two plans. Both plans face the same fires and the same beetle outbreak, so the differences you see come from the plans.</p>
+          <p>A synthetic 26,940 ha management unit, run forward 100 years under two plans. Both plans face the same fires and the same beetle outbreak, so the differences you see come from the plans. For wildfire, beetles and costs over 20 years in 3D, open the <a href="{base}digital-twin/">forest risk twin</a>.</p>
           <p>This is a deliberately small version. A twin built for a real forest is a much larger system, run on inventory plots, provincial growth and yield models, calibrated fire and insect models and the full set of management rules.</p>
         </div>
         <div class="tool-card twin-card">
@@ -1323,7 +1341,7 @@ SERVICES = [
             ("Cumulative effects & reporting", "How beetles, fire, drought and defoliators interact, written up for provincial reporting."),
             ("LiDAR forest inventory", "Tree height, canopy cover, basal area and volume from airborne LiDAR, calibrated with ground plots."),
             ("Forest carbon & biomass", "Biomass and carbon maps from inventory plots, LiDAR and satellite data, to support carbon project baselines and monitoring. Analysis, not third-party verification."),
-            ("Digital forest twins", 'Test harvest, reforestation, wildfire and pest plans in a model first. <a href="{base}digital-forestry/">How it works</a>'),
+            ("Digital forest twins", 'Test harvest, reforestation, wildfire and pest plans in a model first. <a href="{base}digital-twin/">See the cost of waiting in 3D</a>'),
         ],
         "questions": [
             "Which stands are most likely to be attacked next, and where should surveys go first?",
@@ -1347,7 +1365,7 @@ SERVICES = [
         "lead": "The forests that protect a drinking-water supply face insect outbreaks, drought, fire and disease. I turn satellite records, aerial photos and survey data into maps and watch lists that show watershed staff where forest health is changing and where to look next, in a portal they can use without GIS software.",
         "offers": [
             ("Canopy & forest health monitoring", "Annual satellite indices and change maps, back to 1986."),
-            ("Disturbance risk to source water", "Fire, drought and insect risk mapped against intakes, reservoirs and streams."),
+            ("Disturbance risk to source water", 'Fire, drought and insect risk mapped against intakes, reservoirs and streams. <a href="{base}digital-twin/">See fire and beetle in 3D</a>'),
             ("Hotspots & field watch lists", "Canopy loss and crown browning ranked by terrain and distance to water, so crews go where it matters."),
             ("Forest health portals for water managers", "Decades of records in one portal that staff use without GIS software."),
             ("Urban & community tree canopy", "Canopy cover and change from LiDAR and high-resolution imagery, by neighbourhood, to track urban forest targets."),
@@ -1699,7 +1717,7 @@ def services_index(site):
 def sitemap(projects):
     today = datetime.date.today().isoformat()
     urls = ([SITE_URL, SITE_URL + "services/"] + [SITE_URL + "services/%s/" % s["slug"] for s in SERVICES]
-            + [SITE_URL + "demos/", SITE_URL + "projects/", SITE_URL + "research/", SITE_URL + "digital-forestry/", SITE_URL + "data/"]
+            + [SITE_URL + "demos/", SITE_URL + "projects/", SITE_URL + "research/", SITE_URL + "digital-forestry/", SITE_URL + "digital-twin/", SITE_URL + "data/"]
             + [SITE_URL + "projects/%s/" % p["slug"] for p in projects])
     body = "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, today) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body
@@ -1846,6 +1864,7 @@ def main():
             sys.exit("Data catalogue links that did not answer:\n" + "\n".join("  %s  (%s)" % b for b in bad))
     write("data/index.html", data_page(site))
     write("digital-forestry/index.html", digital_page(site))
+    write("digital-twin/index.html", risk_page(site))
     write("projects/index.html", projects_page(site))
     write("demos/index.html", demos_page(site))
     write("research/index.html", research_page(site))
@@ -1853,7 +1872,7 @@ def main():
     for s in SERVICES:
         write("services/%s/index.html" % s["slug"], service_page(site, s))
     refresh_index(site, ORDERED)
-    print("Built %d project pages, the projects list, the services pages (%d), the tools, research and digital forestry pages, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(SERVICES) + 1, len(open_data.DATASETS)))
+    print("Built %d project pages, the projects list, the services pages (%d), the tools, research, digital forestry and forest risk twin pages, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(SERVICES) + 1, len(open_data.DATASETS)))
 
 
 ORDERED = []

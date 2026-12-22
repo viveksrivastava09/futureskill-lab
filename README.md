@@ -23,6 +23,7 @@ website/
 ├── projects/               all projects (projects/index.html) and one page per project in projects/<slug>/
 │                           (all built by tools/build_pages.py)
 ├── digital-forestry/       digital forest twin service page (built by tools/build_pages.py, text in digital_page())
+├── digital-twin/           forest risk twin in 3D: beetle, wildfire and costs (text in tools/pages/digital-twin.html)
 ├── data/                   open data catalogue page (built by tools/build_pages.py from tools/open_data.py)
 ├── 404.html                "page not found" page (built by tools/build_pages.py)
 ├── CNAME                   the site's domain for GitHub Pages (www.futureskilllab.ca)
@@ -33,6 +34,8 @@ website/
 ├── tools/open_data.py      the open data catalogue: dataset list and page parts
 ├── tools/sector_cards.py   rebuilds the three sector-card images from Sentinel-2 (needs GDAL)
 ├── tools/twin_ref.py       reference copy of the forest twin model in Python (twin.js must give the same numbers)
+├── tools/risk_ref.py       reference copy of the forest risk twin model (risk-model.js must give the same numbers)
+├── tools/twin_lidar.py     rebuilds the LiDAR layers in assets/media/twin/ from the public NRCan files
 ├── assets/
 │   ├── css/style.css       all styling
 │   ├── js/data.js          ALL CONTENT: projects, publications, grants, timeline, contact details
@@ -45,6 +48,9 @@ website/
 │   ├── js/agri.js          tools page farm demos: spray calculator, field-report hex map, degree-day forecast
 │   ├── js/tools.js         tools page: sector tabs, forest disturbance classifier, watershed canopy explorer
 │   ├── js/twin.js          digital forest twin on the digital forestry page (model, 3D and map views, charts)
+│   ├── js/risk-model.js    forest risk twin: beetle, fuels, fire and cost model (also runs as a web worker)
+│   ├── js/risk-view.js     forest risk twin: the 3D view, plain WebGL2, no library
+│   ├── js/risk-twin.js     forest risk twin: controls, results, print sheet and shared links
 │   ├── img/                logo, favicon, og-image.png (link preview; when you replace it, raise the ?v= on the og:image tags so LinkedIn fetches the new one), vivek.jpg (About photo)
 │   └── media/              satellite images, sector-card scenes, banner photos, watershed video,
 │                           figs/ (published CC BY figures and work-in-progress figures),
@@ -71,6 +77,8 @@ Everything you would normally change is in **`assets/js/data.js`**, written as p
 Keep the commas between blocks. If the page goes blank after an edit, a comma or quote is usually missing: undo the last change.
 
 **Open data catalogue:** to add a dataset, copy an entry in `tools/open_data.py`, keep the official title, publisher and licence, and rebuild. The build first checks that every catalogue link still answers; if one fails it stops and names it (fix the link, or run with `--no-link-check`).
+
+**Forest risk twin (`/digital-twin/`):** the page text is `tools/pages/digital-twin.html`. If you change a number in `assets/js/risk-model.js`, make the same change in `tools/risk_ref.py`, run `python tools/risk_ref.py` (it also checks the fire equations against published Canadian Forest Service cases), then update "How the model works", the sentence for visitors without JavaScript ("With the starting values...") and the 60% and 2.5 times example under "For forest managers". Terrain and tree heights are real LiDAR (NRCan HRDEM, Open Government Licence - Canada, credit must stay); species, beetles, fires and costs are simulated, and the page must keep saying so. The page must not imply that a client or agency already uses a twin like this. `poster.jpg` and `card.jpg` in `assets/media/twin/` and `assets/img/og-twin.jpg` are screenshots of the page.
 
 **Forest twin:** the model lives in `assets/js/twin.js` and the page text, including "How the model works", in `digital_page()` in `tools/build_pages.py`. If you change a model number (growth curve, fire, beetle, salvage, carbon), make the same change in `tools/twin_ref.py`, run `python tools/twin_ref.py` and check the totals match what the page shows for the same settings, then update the method text. Every number is illustrative and the landscape is synthetic; the page says so and must keep saying so.
 

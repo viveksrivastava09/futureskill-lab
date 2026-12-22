@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-CA" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forest digital twin: bark beetle, wildfire and the cost of waiting | FutureSkill Lab</title>
+  <meta name="description" content="A 3D forest from real LiDAR in British Columbia. Play 20 years of bark beetle, start a wildfire and compare the cost of no action with early control and fuel breaks. With method and sources.">
+  <meta name="author" content="Dr. Vivek Srivastava">
+  <meta name="theme-color" content="#f6f4ee">
+  <link rel="canonical" href="https://www.futureskilllab.ca/digital-twin/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FutureSkill Lab">
+  <meta property="og:url" content="https://www.futureskilllab.ca/digital-twin/">
+  <meta property="og:title" content="Forest digital twin: bark beetle, wildfire and the cost of waiting">
+  <meta property="og:description" content="A 3D forest from real LiDAR in British Columbia. Play 20 years of bark beetle, start a wildfire and compare the cost of no action with early control and fuel breaks. With method and sources.">
+  <meta property="og:image" content="https://www.futureskilllab.ca/assets/img/og-twin.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/logo-mark.png" type="image/png" sizes="400x400">
+  <link rel="apple-touch-icon" href="../assets/img/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=26">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.futureskilllab.ca/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Forest risk twin",
+          "item": "https://www.futureskilllab.ca/digital-twin/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Forest digital twin: bark beetle, wildfire and the cost of waiting",
+      "url": "https://www.futureskilllab.ca/digital-twin/",
+      "description": "A 3D forest from real LiDAR in British Columbia. Play 20 years of bark beetle, start a wildfire and compare the cost of no action with early control and fuel breaks. With method and sources.",
+      "inLanguage": "en-CA",
+      "publisher": {
+        "@type": "Organization",
+        "name": "FutureSkill Lab Ltd.",
+        "url": "https://www.futureskilllab.ca/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="pp">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header is-scrolled" id="top">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="../" aria-label="FutureSkill Lab, forest, watershed and farm analytics, home">
+        <img src="../assets/img/logo.svg" alt="" width="34" height="34">
+        <span class="brand-txt"><span class="brand-name">FutureSkill<b>Lab</b></span><span class="brand-tag">Forest, watershed and farm analytics</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+        <span class="sr-only">Menu</span><i></i><i></i><i></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../services/">Services</a></li>
+        <li><a href="../demos/">Tools</a></li>
+        <li><a href="../projects/">Projects</a></li>
+        <li><a href="../#engage">Ways to work</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../research/">Research</a></li>
+        <li><a href="../data/">Open data</a></li>
+        <li><a class="btn btn-small" href="https://calendar.app.google/RbZHhzP3Rj82xAmN9" target="_blank" rel="noopener">Book a free call</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="rt" id="twin" aria-labelledby="rt-h1">
+      <div class="container rt-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol><li><a href="../">Home</a></li><li><a href="../digital-forestry/">Digital forestry</a></li><li><span aria-current="page">Forest risk twin</span></li></ol>
+        </nav>
+        <div class="rt-head-grid">
+          <h1 id="rt-h1">See what waiting costs a forest</h1>
+          <p>One real landscape, two choices: do nothing, or fell beetle trees early and thin fuel breaks. Play 20 years, start a wildfire, then compare the bills.</p>
+        </div>
+      </div>
+
+      <div class="container rt-tags" id="rtTags" hidden>
+        <div class="rt-seg rt-which" id="rtWhich" role="radiogroup" aria-label="Forest shown">
+          <button type="button" role="radio" data-v="0" aria-checked="true">No action</button><button type="button" role="radio" data-v="1" aria-checked="false">With a plan</button>
+        </div>
+        <div class="rt-tag" id="rtTagA"><b>No action</b><span id="rtA1"></span><span id="rtA2"></span></div>
+        <div class="rt-tag" id="rtTagB"><b id="rtNameB">Find and fell, plus fuel breaks</b><span id="rtB1"></span><span id="rtB2"></span></div>
+      </div>
+      <div class="rt-stage" id="rtStage">
+        <img class="rt-poster" src="../assets/media/twin/poster.jpg" alt="3D model of the same mountain forest twice. On the left most pine is red from beetle attack and a wildfire has burned a large area. On the right the forest is mostly green and the fire is small." width="1600" height="800">
+        <canvas id="rtCanvas" tabindex="0" role="application" aria-label="3D forest, two views side by side. Arrow keys turn and tilt the view, plus and minus zoom, zero resets it, Enter starts a fire at the marked place." aria-describedby="rtSay" hidden></canvas>
+
+        <i class="rt-pin" id="rtPin0" hidden></i><i class="rt-pin" id="rtPin1" hidden></i>
+        <div class="rt-tools" id="rtTools" hidden>
+          <button type="button" id="rtIn" aria-label="Zoom in">+</button><button type="button" id="rtOut" aria-label="Zoom out">&minus;</button><button type="button" id="rtHome" aria-label="Reset the view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg></button>
+        </div>
+        <p class="rt-load" id="rtLoad">Loading the LiDAR landscape</p>
+      </div>
+
+      <div class="container rt-deck" id="rtDeck" hidden>
+        <div class="rt-row">
+          <div class="rt-seg" id="rtMode" role="radiogroup" aria-label="What to show">
+            <button type="button" role="radio" data-v="scan" aria-checked="false">LiDAR scan</button><button type="button" role="radio" data-v="beetle" aria-checked="true">1. Beetle<span class="rt-wide">, 20 years</span></button><button type="button" role="radio" data-v="fire" aria-checked="false">2. Wildfire<span class="rt-wide">, 8 hours</span></button>
+          </div>
+          <a class="rt-next" href="#bill">3. The bill</a>
+          <ul class="rt-key" id="rtKey"></ul>
+        </div>
+        <div class="rt-row rt-time">
+          <button type="button" class="btn btn-small" id="rtPlay">Pause</button>
+          <label class="sr-only" for="rtSlide" id="rtSlideL">Year</label>
+          <input type="range" id="rtSlide" min="0" max="20" step="0.05" value="0">
+          <output id="rtOut2" for="rtSlide">Year 0</output>
+        </div>
+        <div class="rt-row rt-opts">
+          <label>Plan to compare<select id="rtPlan"><option value="both">Find and fell, plus fuel breaks</option><option value="beetle">Find and fell only</option><option value="fuel">Fuel breaks only</option></select></label>
+          <label>Fire weather<select id="rtWx"><option value="high">High danger</option><option value="veryhigh" selected>Very high danger</option><option value="extreme">Extreme danger</option></select></label>
+          <label>Wind from<select id="rtWind"><option value="225">South-west</option><option value="270">West</option><option value="315">North-west</option><option value="0">North</option><option value="45">North-east</option><option value="90">East</option><option value="135">South-east</option><option value="180">South</option></select></label>
+          <p class="rt-say" id="rtSay" aria-live="polite"></p>
+        </div>
+      </div>
+      <noscript><p class="container rt-say">The 3D model needs JavaScript. Everything below explains what it shows, how it works and how a real one is built.</p></noscript>
+      <p class="container rt-credit">Terrain and tree heights: airborne LiDAR of a 4.6 km square (2,123 ha) in the East Kootenay, British Columbia, 2016. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada" target="_blank" rel="noopener">Open Government Licence - Canada</a> (Natural Resources Canada, HRDEM). Heights are drawn 1.5 times actual size. Tree species, beetles, fires and costs are simulated: this is not a forecast for that place.</p>
+    </section>
+
+    <section class="section rt-bill" id="bill" aria-labelledby="bill-h">
+      <div class="container">
+        <header class="rt-bill-head">
+          <p class="kicker">3. The bill</p>
+          <h2 id="bill-h">Four plans, the same beetles, the same fires, one total</h2>
+          <p>Every plan meets the same 100 simulated fires. Change any number and the page works it out again.</p>
+        </header>
+        <noscript><p class="rt-big">With the starting values, doing nothing costs about $11.3 million over 20 years. Finding and felling beetle trees early costs about $1.7 million, prevention included.</p><p>The calculator needs JavaScript. The method and sources are below.</p></noscript>
+        <div class="rt-bill-grid">
+          <form class="rt-ctl" id="rtForm" aria-label="Assumptions">
+            <h3>Beetle</h3>
+            <label for="cLam">Increase if nobody acts <output id="cLamO"></output></label>
+            <input type="range" id="cLam" min="1.2" max="3.6" step="0.1" value="2.2">
+            <label for="cDet">Attacked trees found and felled each year <output id="cDetO"></output></label>
+            <input type="range" id="cDet" min="20" max="80" step="5" value="60">
+            <p class="rt-hint" id="cDetH"></p>
+            <h3>Fire</h3>
+            <label for="cCha">Chance of a wildfire in any year <output id="cChaO"></output></label>
+            <input type="range" id="cCha" min="0.5" max="15" step="0.5" value="2">
+            <label for="cBrk">Fuel breaks <output id="cBrkO"></output></label>
+            <input type="range" id="cBrk" min="1" max="5" step="1" value="3">
+            <label for="cOth">Homes, water, roads and power lines at risk <output id="cOthO"></output></label>
+            <input type="range" id="cOth" min="0" max="200000" step="5000" value="0">
+            <p class="rt-hint">Damage for each hectare burned, on top of timber. Zero means timber only.</p>
+            <details><summary>Unit costs, in Canadian dollars</summary>
+              <div class="rt-nums">
+                <label>Timber value, per m³<input type="number" id="nPrice" min="0" max="500" step="5" value="45"></label>
+                <label>Beetle survey, per ha of pine a year<input type="number" id="nSurvey" min="0" max="200" step="1" value="5"></label>
+                <label>Felling attacked trees, per m³<input type="number" id="nFell" min="0" max="2000" step="10" value="150"></label>
+                <label>Crew limit, m³ a year<input type="number" id="nCap" min="0" max="50000" step="500" value="3000"></label>
+                <label>Thinning a fuel break, per ha<input type="number" id="nThin" min="0" max="50000" step="100" value="7100"></label>
+                <label>Upkeep of a break after 10 years, per ha<input type="number" id="nKeep" min="0" max="50000" step="100" value="1500"></label>
+                <label>Firefighting, per ha burned<input type="number" id="nFight" min="0" max="50000" step="50" value="600"></label>
+                <label>Replanting, per ha<input type="number" id="nPlant" min="0" max="50000" step="100" value="2000"></label>
+                <label>Discount rate, % a year<input type="number" id="nDisc" min="0" max="12" step="0.5" value="3"></label>
+              </div>
+            </details>
+            <button type="button" class="btn btn-ghost btn-small" id="cReset">Back to the starting values</button>
+          </form>
+
+          <div class="rt-res" id="rtRes" aria-busy="true">
+            <p class="rt-big" id="rBig" aria-live="polite">Burning 100 test fires under four plans.</p>
+            <p class="rt-sub" id="rSub"></p>
+            <div class="rt-prog" id="rProg"><i></i></div>
+            <figure class="rt-bars">
+              <figcaption>Expected cost over 20 years, million dollars today</figcaption>
+              <ul class="rt-legend" id="rLeg"></ul>
+              <div id="rBars"></div>
+            </figure>
+            <div class="rt-pair">
+              <figure class="mini-chart"><figcaption>Live pine the beetle can use, thousand m³</figcaption><div class="fig rt-fig" id="rPine"></div></figure>
+              <figure class="mini-chart"><figcaption>When fuel breaks pay: total cost against damage per burned hectare</figcaption><div class="fig rt-fig" id="rEven"></div></figure>
+            </div>
+            <p class="rt-break" id="rBreak"></p>
+            <div class="table-wrap rt-tab">
+              <table id="rTable">
+                <caption class="sr-only">Results for the four plans over 20 years</caption>
+                <thead><tr><th scope="col">Plan</th><th scope="col">Spent on prevention</th><th scope="col">Pine lost to beetle</th><th scope="col">Average test fire</th><th scope="col">CO₂ from that fire</th><th scope="col">Expected total</th><th scope="col">Bad luck, 1 in 20</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="rt-hint">Expected total counts each fire by its yearly chance. The last column is the total that 1 in 20 simulated 20-year futures go beyond.</p>
+            <div class="rt-acts"><button type="button" class="btn btn-small" id="rPrint">Print a one-page summary</button><button type="button" class="btn btn-ghost btn-small" id="rLink">Copy a link to these settings</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="managers" aria-labelledby="man-h">
+      <div class="container">
+        <header class="section-head"><p class="kicker">For forest managers</p><h2 id="man-h">Five decisions a twin helps you make</h2><p>The demo answers these for a sample landscape. Yours would answer them for your own stands, budget and crews.</p></header>
+        <dl class="rt-list">
+          <div><dt>Where do crews go first?</dt><dd>Rank stands by the dollars saved for each dollar spent, not by who asked first.</dd></div>
+          <div><dt>How much detection is enough?</dt><dd>If crews find 60% of attacked trees, they hold a beetle that grows up to 2.5 times a year. Past that point the outbreak wins. The slider above shows the limit for any detection rate.</dd></div>
+          <div><dt>Is this fuel break worth building?</dt><dd>Test the location, width and number of breaks against the same fires before spending about $7,000 a hectare. On timber alone they often do not pay. Next to homes or a drinking-water intake they can.</dd></div>
+          <div><dt>When should we stop?</dt><dd>See the point where more control no longer saves money, and move the budget to salvage, replanting or the next watershed.</dd></div>
+          <div><dt>What do we tell the board or treasury?</dt><dd>One page: the cost of each plan, the cost of waiting, the range and every assumption behind it.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="province" aria-labelledby="prov-h">
+      <div class="container">
+        <header class="section-head"><p class="kicker">For provinces and funders</p><h2 id="prov-h">Prevention is funded. Showing what it saved is the hard part</h2><p>These are published figures. They show the size of the decisions a twin can inform, not savings from a twin.</p></header>
+        <ul class="rt-facts">
+          <li><b>Nearly $500 million</b><span>spent on direct control of mountain pine beetle in Alberta from 2006 to 2016. A 2017 review noted that its overall effect had not been known. The same study found control cut later attacks by 41% within 1 km.<sup><a href="#src-2">2</a></sup></span></li>
+          <li><b>About $1.1 billion</b><span>spent fighting wildfires in British Columbia in 2023, when 2.84 million hectares burned.<sup><a href="#src-3">3</a></sup></span></li>
+          <li><b>About $80 million</b><span>put into treating 11,246 hectares of Crown land in B.C. to lower wildfire risk since 2019, roughly $7,100 a hectare.<sup><a href="#src-3">3</a></sup></span></li>
+        </ul>
+        <div class="rt-gain">
+          <h3>What a province gets for the money</h3>
+          <ul>
+            <li><b>A budget request with numbers.</b> The cost of acting sits beside the cost of waiting, with a range, in the same units for every district.</li>
+            <li><b>Money where it works best.</b> Beetle, fuel and salvage programs compete on the same measure: losses avoided for each dollar.</li>
+            <li><b>A check afterwards.</b> The twin keeps a "no action" forest beside the real one, so each season's results can be compared with what the model says would have happened.</li>
+            <li><b>One shared picture.</b> Forest health, wildfire, water and communities work from the same landscape, and First Nations and local governments can add their own values and see them counted.</li>
+            <li><b>Fibre and carbon that stay in the forest.</b> Timber not lost is there for mills, stumpage and habitat, and carbon not burned is reported with the same run.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="pilot" aria-labelledby="pil-h">
+      <div class="container">
+        <header class="section-head"><p class="kicker">From demo to decision</p><h2 id="pil-h">A pilot funded one stage at a time</h2><p>Start with one watershed, tenure or district. Each stage ends with something you keep, so you can stop or continue on evidence.</p></header>
+        <ol class="rt-stages">
+          <li><b>Set up</b><p>Agree on the decision, the area and what counts as a loss. Gather inventory, LiDAR, survey and weather records.</p><small>You keep: a list of the data you hold, its gaps, and the landscape in 3D.</small></li>
+          <li><b>Test against the past</b><p>Start the model in an earlier year and compare it with the beetle surveys and fire perimeters that followed.</p><small>You keep: an accuracy report that shows the misses as well as the hits.</small></li>
+          <li><b>Compare plans</b><p>Run your plans with your unit costs, hundreds of fires and several beetle futures, including the plan to do nothing.</p><small>You keep: a ranked list of plans and a one-page brief for decision makers.</small></li>
+          <li><b>Hand over</b><p>A portal your staff can run, with code, a manual, training and a yearly update from new surveys.</p><small>You keep: the working twin and everything needed to run it.</small></li>
+        </ol>
+        <h3 class="rt-h3">What changes between this demo and your twin</h3>
+        <div class="table-wrap rt-tab rt-vs">
+          <table>
+            <thead><tr><th scope="col">Layer</th><th scope="col">This demo</th><th scope="col">A twin for a real decision</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Terrain and tree height</th><td>Real LiDAR, 2016</td><td>Your newest LiDAR, updated from satellite after harvest and fire</td></tr>
+              <tr><th scope="row">Species and age</th><td>Simulated from height, slope and elevation</td><td>Provincial inventory such as VRI, checked with field plots</td></tr>
+              <tr><th scope="row">Beetle</th><td>One yearly spread model with assumed rates</td><td>Rates fitted to aerial overview and ground surveys, with winter survival and drought</td></tr>
+              <tr><th scope="row">Fire</th><td>Canadian FBP equations, one steady wind per fire</td><td>The same equations with hourly weather, spotting and mapped fuels, run beside the tools your wildfire service uses</td></tr>
+              <tr><th scope="row">Costs</th><td>Published averages and round figures you can edit</td><td>Your contracts, stumpage, suppression records and values at risk</td></tr>
+              <tr><th scope="row">Uncertainty</th><td>100 fires, one beetle history</td><td>Many beetle, weather and price futures, with ranges on every number</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rt-how" id="method" aria-labelledby="how-h">
+      <div class="container">
+        <header class="section-head"><p class="kicker">The science</p><h2 id="how-h">How the model works</h2><p>The code is open to read in your browser, and a separate version written in Python gives the same results.</p></header>
+        <div class="rt-method">
+          <div>
+            <h3>Landscape</h3>
+            <p>16,384 cells of 36 m, with terrain, canopy cover and tree height from LiDAR. Pine share is simulated: higher on warm slopes, at mid elevation and in young stands. Volume follows cover and height.</p>
+            <h3>Beetle</h3>
+            <p>Each year, beetles from attacked pine spread to live pine: 80% land close by (about 90 m) and 20% travel further (about 500 m). Tall trees raise more beetles, small ones few. As a stand runs out of live pine, attacks slow down. One year in five brings a mass flight from outside, when crews also find about a third fewer attacked trees. The control threshold matches the published one: with 68% detection, crews fail once beetles more than triple each year.<sup><a href="#src-2">2</a></sup></p>
+            <h3>Fuels</h3>
+            <p>Beetle-killed stands change fuel type by the share of dead trees and the years since attack, following B.C.'s own fuel-typing rules.<sup><a href="#src-4">4</a></sup> Fires in recently killed pine have been seen to spread about 2.7 times faster than the standard pine model predicts.<sup><a href="#src-5">5</a></sup></p>
+          </div>
+          <div>
+            <h3>Fire</h3>
+            <p>Spread and intensity come from the Canadian Forest Fire Behavior Prediction System, with slope and wind combined as its authors describe.<sup><a href="#src-1">1</a></sup> Fire then takes the fastest path from cell to cell.<sup><a href="#src-6">6</a></sup> A finished fuel break stops a fire arriving below 4,000 kW/m, a common limit for holding a line. Stronger fires cross it.</p>
+            <h3>Costs</h3>
+            <p>Losses and spending are discounted to today. Thinning uses the B.C. average of about $7,100 a hectare, and firefighting sits within the $390 to $830 a hectare that follows from B.C. season totals.<sup><a href="#src-3">3</a></sup> Timber value, survey, felling and replanting are round figures of mine, there to be edited. The default counts timber, firefighting and replanting only. Homes, health, tourism and water start at zero because they differ so much by place.</p>
+            <h3>What it leaves out</h3>
+            <p>Trees do not grow back over the 20 years. Fires do not throw embers ahead or change with the hour, and their behaviour in fuel breaks is simplified. Salvage income is not counted, so the loss from doing nothing is somewhat high where dead trees could still be sold.</p>
+            <h3>How it was checked</h3>
+            <p>The fire equations reproduce published test cases from the Canadian Forest Service to within 0.04%. The whole model was written twice, in JavaScript and Python, and the two agree. It has not been compared with the real history of this valley. A pilot would do that first.</p>
+          </div>
+        </div>
+        <h3 class="rt-h3">Sources</h3>
+        <ol class="rt-src">
+          <li id="src-1">Forestry Canada Fire Danger Group (1992), <i>Development and structure of the Canadian Forest Fire Behavior Prediction System</i>, ST-X-3; Wotton, Alexander and Taylor (2009), updates and revisions, GLC-X-10. Test cases from the <a href="https://cran.r-project.org/package=cffdrs" target="_blank" rel="noopener">cffdrs package</a>.</li>
+          <li id="src-2">Carroll and others (2017), <a href="https://friresearch.ca/data/MPBEP_2017_07_%20Control%20Efficacy%20report_0.pdf" target="_blank" rel="noopener">Assessing the effectiveness of Alberta's mountain pine beetle control program</a>, fRI Research (PDF).</li>
+          <li id="src-3">BC Wildfire Service, <a href="https://www2.gov.bc.ca/gov/content/safety/wildfire-status/about-bcws/wildfire-history/wildfire-season-summary" target="_blank" rel="noopener">Wildfire season summary</a>. Costs per hectare are my division of its totals.</li>
+          <li id="src-4">Perrakis, Eade and Hicks (2018), <a href="https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/wildfire-status/prevention/fire-fuel-management/fuels-management/bc_fuel_type_layer_2017.pdf" target="_blank" rel="noopener">British Columbia wildfire fuel typing and fuel type layer description</a> (PDF).</li>
+          <li id="src-5">Perrakis, Lanoville, Taylor and Hicks (2014), <a href="https://doi.org/10.4996/fireecology.1002010" target="_blank" rel="noopener">Modeling wildfire spread in mountain pine beetle-affected forest stands</a>, <i>Fire Ecology</i> 10(2).</li>
+          <li id="src-6">Finney (2002), Fire growth using minimum travel time methods, <i>Canadian Journal of Forest Research</i> 32.</li>
+        </ol>
+        <p class="pp-note"><b>About this demo.</b> It is small and simplified, made for this page, and not taken from any client project. It is not endorsed by the agencies whose data and publications it uses, and it should not be used to plan treatments or fight a fire.</p>
+      </div>
+    </section>
+    <section class="rt-sheet" id="rtSheet" aria-hidden="true"></section>
+
+    <section class="pp-contact" aria-labelledby="contact-h">
+      <div class="container pp-contact-inner">
+        <div>
+          <h2 id="contact-h">Which decision would you test first?</h2>
+          <p>Tell me the area, the threat and the budget question. I will say what data you already have and whether a twin is worth building. The first call is free.</p>
+        </div>
+        <div class="pp-contact-cta">
+          <a class="btn" href="https://calendar.app.google/RbZHhzP3Rj82xAmN9" target="_blank" rel="noopener">Book a free 30-min call</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="container foot-projects" aria-label="All projects"><h2>Projects</h2><ul><li><a href="../projects/provincial-forest-reporting-platform/">State of the Forest reporting platform</a></li><li><a href="../projects/mountain-pine-beetle-treatment-economics/">Economics of mountain pine beetle treatments in northern BC</a></li><li><a href="../projects/drinking-water-watershed-forest-health-hub/">Forest health data hub for Greater Victoria&#x27;s water supply</a></li><li><a href="../projects/insect-risk-intelligence-system/">IRIS: Insect Risk Intelligence System</a></li><li><a href="../projects/bc-bark-beetle-data-hub/">BC Bark Beetle Data Hub, portal and field apps</a></li><li><a href="../projects/crop-insect-pest-cost-canada/">What crop insect pests cost Canada</a></li><li><a href="../projects/bark-beetle-holobiont-climate/">Climate and the bark beetle holobiont</a></li><li><a href="../projects/forest-health-risk-forecasting/">Forest health risk forecasting for British Columbia</a></li><li><a href="../projects/invasive-crop-pest-risk-north-america/">Invasive crop pest risk across North America</a></li><li><a href="../projects/dynamic-outbreak-distribution-models/">Dynamic outbreak distribution models</a></li><li><a href="../projects/old-growth-deferral-analysis/">Ancient rainforest and old-growth deferral analysis</a></li><li><a href="../projects/biosafe-forest-invader-risk-mapping/">bioSAFE: risk mapping for forest invaders</a></li></ul></nav>
+    <div class="container footer-inner">
+      <a class="brand" href="../"><img src="../assets/img/logo.svg" alt="" width="28" height="28"><span class="brand-txt"><span class="brand-name">FutureSkill<b>Lab</b></span><span class="brand-tag">Forest, watershed and farm analytics</span></span></a>
+      <p>Geospatial consulting for forests, watersheds and agriculture: risk models, monitoring portals and field tools.</p>
+      <p class="small"><a href="../services/">Services</a> · <a href="../digital-forestry/">Digital forestry</a> · <a href="../digital-twin/">Forest risk twin</a> · <a href="../data/">Open data catalogue</a> · © <span id="year">2026</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
+    </div>
+  </footer>
+  <div class="cta-bar" id="ctaBar" hidden><a class="btn" href="https://calendar.app.google/RbZHhzP3Rj82xAmN9" target="_blank" rel="noopener">Book a free call</a><a class="btn btn-ghost" id="ctaMail" href="../#contact" data-u="vivek" data-d="futureskilllab.ca">Email</a></div>
+  <script src="../assets/js/cta.js?v=26" defer></script>
+  <script data-goatcounter="https://futureskilllab.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
+
+  <script src="../assets/js/project.js?v=26"></script>
+  <script src="../assets/js/risk-model.js?v=26"></script>
+  <script src="../assets/js/risk-view.js?v=26"></script>
+  <script src="../assets/js/risk-twin.js?v=26"></script>
+</body>
+</html>
