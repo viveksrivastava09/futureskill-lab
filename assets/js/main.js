@@ -70,8 +70,8 @@
     var secObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        // Back at the top, or on the satellite scene or a film band: no section is "current"
-        if (en.target.classList.contains("hero") || en.target.classList.contains("atlas") || en.target.classList.contains("film")) {
+        // Back at the top, or on the sector films: no section is "current"
+        if (en.target.classList.contains("hero") || en.target.classList.contains("trio")) {
           Object.keys(navMap).forEach(function (k) { navMap[k].classList.remove("is-active"); });
         } else if (navMap[en.target.id]) {
           Object.keys(navMap).forEach(function (k) { navMap[k].classList.remove("is-active"); });
@@ -80,7 +80,7 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     Object.keys(navMap).forEach(function (id) { var s = document.getElementById(id); if (s) secObs.observe(s); });
-    $$(".hero, .atlas, .film").forEach(function (s) { secObs.observe(s); });
+    $$(".hero, .trio").forEach(function (s) { secObs.observe(s); });
   }
 
   /* ---------------------------------------------------------------- reveal */
@@ -105,40 +105,33 @@
     els.forEach(function (el) { obs.observe(el); });
   }
 
-  /* -------------------------------------------------------------- projects */
-  var projects = SITE.projects || [];
-  var grid = $("#projectsGrid");
-
-  // Cover art lives in covers.js (shared with the project pages).
-  var cover = (window.FSLCovers && window.FSLCovers.cover) || function () { return ""; };
-
-  function projectCard(p) {
-    var badge = p.status === "current"
-      ? '<span class="badge current"><span class="live-dot"></span>Current</span>'
-      : '<span class="badge completed">Completed</span>';
-    return '<a class="project reveal" href="projects/' + esc(p.slug) + '/" data-id="' + esc(p.id) + '" data-status="' + esc(p.status) + '" data-sectors="' + esc(p.sectors.join(" ")) + '">' +
-      cover(p) +
-      '<span class="project-top">' + badge + '<span class="years">' + esc(p.years) + '</span></span>' +
-      '<span class="ptitle">' + esc(p.title) + '</span>' +
-      '<span class="summary">' + esc(p.summary) + '</span>' +
-      '<span class="sectors">' + p.sectors.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("") + '</span>' +
-      '<span class="metric"><b>' + esc(p.metric.value) + '</b><span>' + esc(p.metric.label) + '</span></span>' +
-      '<span class="more">Read the full project <span aria-hidden="true">→</span></span>' +
-      '</a>';
-  }
-  // The home page shows the strongest six: consulting projects, then the best-known
-  // results. Keep PROJECT_FIRST the same as ORDER_FIRST in tools/build_pages.py,
-  // which orders the full list on /projects/.
-  var PROJECT_FIRST = ["sof", "mpbecon", "watershed", "iris", "bbhub", "cost"];
-  var PROJECT_LIMIT = 6;
-  if (grid) {
-    var ordered = PROJECT_FIRST.map(function (id) { return projects.filter(function (p) { return p.id === id; })[0]; })
-      .filter(Boolean)
-      .concat(projects.filter(function (p) { return PROJECT_FIRST.indexOf(p.id) === -1; }));
-    grid.innerHTML = ordered.slice(0, PROJECT_LIMIT).map(projectCard).join("");
-    var allLink = $("#projectsAll");
-    if (allLink && projects.length > PROJECT_LIMIT) allLink.innerHTML = "See all " + projects.length + ' projects <span aria-hidden="true">→</span>';
-  }
+  /* ------------------------------------------------- the stand record (home) */
+  // The chart is static SVG from build_pages.py; this adds a year-by-year readout.
+  (function standRecord() {
+    var out = $("#standRead");
+    if (!out) return;
+    var rest = out.textContent;
+    $$("svg.stand").forEach(function (svg) {
+      var v = svg.getAttribute("data-v").split(",").map(Number), from = +svg.getAttribute("data-from");
+      var g = svg.getAttribute("data-g").split(",").map(Number); // left, right, top, bottom, lowest and highest value
+      var box = svg.viewBox.baseVal, mark = $(".st-hover", svg), line = $("line", mark), dot = $("circle", mark);
+      function move(e) {
+        var r = svg.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width * box.width;
+        var i = clamp(Math.round((x - g[0]) / (box.width - g[0] - g[1]) * (v.length - 1)), 0, v.length - 1);
+        var px = g[0] + (box.width - g[0] - g[1]) * i / (v.length - 1);
+        var py = g[2] + (box.height - g[2] - g[3]) * (g[5] - v[i]) / (g[5] - g[4]);
+        line.setAttribute("x1", px); line.setAttribute("x2", px);
+        dot.setAttribute("cx", px); dot.setAttribute("cy", py);
+        mark.removeAttribute("hidden");
+        out.textContent = from + i + ": " + v[i].toFixed(2);
+      }
+      function leave() { mark.setAttribute("hidden", ""); out.textContent = rest; }
+      svg.addEventListener("pointermove", move);
+      svg.addEventListener("pointerdown", move);
+      svg.addEventListener("pointerleave", leave);
+    });
+  })();
 
   // Sector service lists: the strongest three show, the rest fold away
   $$(".agri-services").forEach(function (list) {
@@ -559,10 +552,14 @@
       var subject = "Enquiry: " + topic.value;
       var body = "Hello Vivek,\n\n" + msg.value.trim() + "\n\n" + name.value.trim() + (org.value.trim() ? "\n" + org.value.trim() : "");
       lastMessage = "To: " + email + "\nSubject: " + subject + "\n\n" + body;
-      var sent = $("#formSent"), sentEmail = $("#sentEmail");
-      if (sentEmail) sentEmail.textContent = email;
-      if (sent) sent.hidden = false;
-      window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      var sent = $("#formSent"), s = encodeURIComponent(subject), b = encodeURIComponent(body);
+      $("#sentEmail").textContent = email;
+      $("#sendApp").href = "mailto:" + email + "?subject=" + s + "&body=" + b;
+      $("#sendGmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) + "&su=" + s + "&body=" + b;
+      $("#sendOutlook").href = "https://outlook.office.com/mail/deeplink/compose?to=" + encodeURIComponent(email) + "&subject=" + s + "&body=" + b;
+      sent.hidden = false;
+      sent.focus({ preventScroll: true });
+      sent.scrollIntoView({ block: "nearest" });
     });
   })();
 

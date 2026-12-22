@@ -9,7 +9,8 @@ It writes:
   sitemap.xml                  home page plus every project page
   404.html                     "page not found", with links back in
   data/index.html              the open data catalogue (list in tools/open_data.py)
-and refreshes the project link list in the footer of index.html.
+and refreshes the parts of index.html between its build markers: the featured project and
+project list, the footer project links and the phone action bar.
 Every link in the data catalogue is checked first; add --no-link-check to skip that.
 
 Run it again after you edit a project in data.js, then commit everything.
@@ -26,7 +27,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "24"  # keep in step with the ?v= number in index.html
+ASSET_V = "25"  # keep in step with the ?v= number in index.html
 # Says what the firm does, under the name in every header and footer. Keep in step with index.html.
 BRAND_TAG = "Forest, watershed and farm analytics"
 
@@ -442,6 +443,18 @@ def project_links(projects, prefix):
     return ('<nav class="container foot-projects" aria-label="All projects"><h2>Projects</h2><ul>%s</ul></nav>' % items)
 
 
+def cta_bar(base):
+    """Two buttons fixed to the bottom of a phone screen once the visitor scrolls (assets/js/cta.js).
+    The email address stays split in two so it can't be harvested from the page source."""
+    c = CONTACT
+    booking = str(c.get("bookingUrl", ""))
+    book = ('href="%s" target="_blank" rel="noopener"' % esc(booking)) if booking.startswith("https://") else 'href="%s#contact"' % base
+    return ('  <div class="cta-bar" id="ctaBar" hidden>'
+            '<a class="btn" %s>Book a free call</a>'
+            '<a class="btn btn-ghost" id="ctaMail" href="%s#contact" data-u="%s" data-d="%s">Email</a></div>'
+            % (book, base, esc(c["emailUser"]), esc(c["emailDomain"])))
+
+
 def footer(base, projects):
     return """  <footer class="site-footer">
     {links}
@@ -451,8 +464,11 @@ def footer(base, projects):
       <p class="small"><a href="{base}services/">Services</a> · <a href="{base}digital-forestry/">Digital forestry</a> · <a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
     </div>
   </footer>
+{cta}
+  <script src="{base}assets/js/cta.js?v={v}" defer></script>
   <script data-goatcounter="https://futureskilllab.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
-""".format(base=base, links=project_links(projects, base), year=datetime.date.today().year, tag=BRAND_TAG)
+""".format(base=base, links=project_links(projects, base), year=datetime.date.today().year, tag=BRAND_TAG,
+           cta=cta_bar(base), v=ASSET_V)
 
 
 def page(site, p, prev_p, next_p, related):
@@ -1439,7 +1455,7 @@ SERVICES = [
         "tools": ["Google Earth Engine", "Python", "GDAL", "Landsat", "Sentinel-2", "Airborne LiDAR", "Drone multispectral", "ArcGIS Pro"],
         "demo": ("demos/#watersheds", "Canopy change explorer", "Play a synthetic watershed from 1986 to 2025, see where canopy cover changed and build a ranked field watch list."),
         "projects": ["watershed", "sof", "dodm"],
-        "extra": 'See a real example at the top of the <a href="{base}#atlas">home page</a>: the Fraser Valley in true colour and as a vegetation index, from Sentinel-2.',
+        "extra": 'See a real example: <a href="{base}projects/drinking-water-watershed-forest-health-hub/#figures">one forest stand followed by satellite</a> from 1984 to the summer it was cut.',
     },
     {
         "slug": "gis-data-hubs-portals",
@@ -1469,6 +1485,21 @@ SERVICES = [
         "projects": ["bbhub", "sof", "watershed", "iris", "oldgrowth"],
     },
 ]
+# Picture at the top of each service page and on the services list: file, width, height, alt, caption.
+SERVICE_PICS = {
+    "forest-health-pest-risk": ("cine/covers/mpbecon-1600.jpg", 1600, 800, "Lodgepole pine forest with many red and grey trees killed by mountain pine beetle",
+        'Mountain pine beetle red attack, Interior BC. Photo: <a href="https://commons.wikimedia.org/wiki/File:Mountain_Pine_Beetle_attacked_forest_(28371273132).jpg" target="_blank" rel="noopener">Matthew Brown, UBC Micrometeorology</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Illustrative.'),
+    "watershed-forest-monitoring": ("sector-watersheds.jpg", 960, 540, "Satellite view of a long, dark reservoir surrounded by green forest",
+        "Sooke Lake Reservoir, Greater Victoria's main drinking-water supply, from Sentinel-2, July 2024. Contains modified Copernicus Sentinel data 2024."),
+    "crop-pest-risk": ("cine/covers/iris-1600.jpg", 1600, 800, "A grasshopper on a green leaf",
+        'Red-legged grasshopper. Photo: <a href="https://commons.wikimedia.org/wiki/File:Grasshoppers_and_Mormon_Crickets_in_Western_States_(20120106-OC-AMW-0710).jpg" target="_blank" rel="noopener">USDA</a>, public domain. Illustrative.'),
+    "species-distribution-modelling": ("cine/svc-sdm.jpg", 960, 420, "An emerald ash borer, an invasive beetle, photographed against black",
+        'Emerald ash borer, an invasive forest beetle. Photo: <a href="https://commons.wikimedia.org/wiki/File:Agrilus_planipennis_-_Emerald_Ash_Borer_(14413937741).jpg" target="_blank" rel="noopener">Benjamin Smith</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Cropped.'),
+    "remote-sensing": ("sector-forests.jpg", 960, 540, "Satellite image in shortwave infrared: burned forest in pink next to unburned green forest",
+        "Burned forest a year after the 2017 Elephant Hill wildfire near Loon Lake, BC. Shortwave infrared from Sentinel-2. Contains modified Copernicus Sentinel data 2018."),
+    "gis-data-hubs-portals": ("cine/svc-data.jpg", 960, 420, "Satellite view of British Columbia with wildfire smoke spreading east across the mountains",
+        'Wildfire smoke over British Columbia, 27 July 2017. Image: Jeff Schmaltz, <a href="https://commons.wikimedia.org/wiki/File:Smoke_and_fires_in_British_Columbia_(MODIS_2017-07-27).jpg" target="_blank" rel="noopener">NASA MODIS Land Rapid Response Team</a>, public domain. Cropped.'),
+}
 SERVICE_STEPS = [
     ("Free 30-minute call.", "We agree on the decision the work has to support, the area and the data you already hold."),
     ("Scope.", "A short written plan with deliverables, timeline and price, before any work starts."),
@@ -1497,6 +1528,7 @@ def service_page(site, s):
     steps = "".join("<li><b>%s</b> %s</li>" % (esc(a), esc(b)) for a, b in SERVICE_STEPS)
     tools = "".join("<span>%s</span>" % esc(t) for t in s["tools"])
     dhref, dname, dtext = s["demo"]
+    pic = SERVICE_PICS[s["slug"]]
     extra = ('\n        <p class="svc-extra">%s</p>' % s["extra"].format(base=base)) if s.get("extra") else ""
     others = "".join('<li><a href="%sservices/%s/">%s</a></li>' % (base, o["slug"], esc(o["title"])) for o in SERVICES if o is not s)
     ld = {"@context": "https://schema.org", "@graph": [
@@ -1542,12 +1574,20 @@ def service_page(site, s):
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol><li><a href="{base}">Home</a></li><li><a href="{base}services/">Services</a></li><li><span aria-current="page">{crumb}</span></li></ol>
         </nav>
-        <p class="kicker">{kicker}</p>
-        <h1>{title}</h1>
-        <p class="lead">{lead}</p>
-        <div class="pp-cta">
-          {book_btn}
-          <a class="btn btn-ghost" href="#work">See the work</a>
+        <div class="pp-hero-grid svc-hero">
+          <div class="pp-intro">
+            <p class="kicker">{kicker}</p>
+            <h1>{title}</h1>
+            <p class="lead">{lead}</p>
+            <div class="pp-cta">
+              {book_btn}
+              <a class="btn btn-ghost" href="#work">See the work</a>
+            </div>
+          </div>
+          <figure class="svc-pic">
+            <img src="{base}assets/media/{pic}" alt="{pic_alt}" width="{pic_w}" height="{pic_h}">
+            <figcaption>{pic_cap}</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -1626,14 +1666,17 @@ def service_page(site, s):
            ld=ld_json, header=header(base, booking, active="services"), base=base, crumb=esc(s["crumb"]), kicker=esc(s["kicker"]),
            lead=esc(s["lead"]), book_btn=book_btn, offers=offers, questions=questions, steps=steps, who=esc(s["who"]), tools=tools,
            extra=extra, dhref=dhref, dname=esc(dname), dtext=esc(dtext), cards=cards, others=others,
-           footer=footer(base, ORDERED), v=ASSET_V)
+           footer=footer(base, ORDERED), v=ASSET_V, pic=pic[0], pic_w=pic[1], pic_h=pic[2], pic_alt=esc(pic[3]), pic_cap=pic[4])
 
 
 def services_index(site):
+    def pic(slug):
+        f, w, h = SERVICE_PICS[slug][:3]
+        return '<img src="../assets/media/%s" alt="" width="%d" height="%d" loading="lazy">' % (f.replace("-1600.jpg", "-800.jpg"), w, h)
     items = "".join(
-        '<li><a href="%s/"><b>%s</b><span>%s</span><i>Read more <span aria-hidden="true">→</span></i></a></li>'
-        % (esc(s["slug"]), esc(s["title"]), esc(s["summary"])) for s in SERVICES)
-    items += ('<li><a href="../digital-forestry/"><b>Digital forest twins</b><span>Test harvest, reforestation, wildfire and pest '
+        '<li><a href="%s/">%s<b>%s</b><span>%s</span><i>Read more <span aria-hidden="true">→</span></i></a></li>'
+        % (esc(s["slug"]), pic(s["slug"]), esc(s["title"]), esc(s["summary"])) for s in SERVICES)
+    items += ('<li class="svc-wide"><a href="../digital-forestry/"><b>Digital forest twins</b><span>Test harvest, reforestation, wildfire and pest '
               'plans in a model first, with growth and yield, disturbance and carbon.</span><i>Read more <span aria-hidden="true">→</span></i></a></li>')
     body = ('    <section class="section" aria-labelledby="svc-h">\n      <div class="container">\n'
             '        <h2 class="sr-only" id="svc-h">All services</h2>\n'
@@ -1669,23 +1712,110 @@ def write(path, text):
         f.write(text)
 
 
-def refresh_index_footer(projects):
+# ------------------------------------------------------------------ HOME PAGE WORK SECTION
+# The home page leads with one project told through its own data, then a list of the others
+# in ORDER_FIRST. Both are written into index.html as plain HTML, so search engines and AI
+# assistants that don't run JavaScript can read them.
+HOME_CASE = "watershed"
+# Landsat normalized burn ratio (NBR), one value per summer, for the stand in FIG_WATERSHED.
+# Same record as the figure on the project page, rounded to two decimals.
+STAND_FROM = 1984
+STAND_NBR = [.61, .61, .62, .64, .67, .66, .70, .70, .72, .73, .74, .75, .74, .74, .76, .76, .77, .78, .78, .77, .78, .79,
+             .79, .78, .78, .79, .79, .79, .74, .73, .77, .74, .75, .77, .76, .76, .77, .78, .77, .77, .77, .78, .31]
+
+
+def stand_chart(w, h, cls, every):
+    """The stand's record as an SVG, drawn at the width it is shown at so its labels stay readable."""
+    n = len(STAND_NBR)
+    l, r, t, b = 34, 16, 34, 28
+    lo, hi = .2, .9
+
+    def x(i):
+        return l + (w - l - r) * i / (n - 1.0)
+
+    def y(v):
+        return t + (h - t - b) * (hi - v) / (hi - lo)
+    pts = ["%.1f %.1f" % (x(i), y(v)) for i, v in enumerate(STAND_NBR)]
+    out = ['<svg class="stand %s" viewBox="0 0 %d %d" data-from="%d" data-v="%s" data-g="%s" aria-hidden="true">' % (
+        cls, w, h, STAND_FROM, ",".join("%.2f" % v for v in STAND_NBR), ",".join(str(k) for k in (l, r, t, b, lo, hi)))]
+    for v in (.3, .5, .7, .9):
+        out.append('<line class="st-grid" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="st-ax" x="%d" y="%.1f">%.1f</text>'
+                   % (l, w - r, y(v), y(v), l - 8, y(v) + 4, v))
+    for yr in range(1990, 2021, every):
+        out.append('<text class="st-ax st-yr" x="%.1f" y="%d">%d</text>' % (x(yr - STAND_FROM), h - 6, yr))
+    out.append('<path class="st-ln" pathLength="1" d="M%s"/>' % " L".join(pts[:-1]))
+    out.append('<path class="st-drop" pathLength="1" d="M%s L%s"/>' % (pts[-2], pts[-1]))
+    lx, ly = pts[-1].split()
+    px, py = pts[-2].split()
+    out.append('<circle class="st-end" cx="%s" cy="%s" r="5"/>' % (lx, ly))
+    out.append('<text class="st-lab" x="%.1f" y="%.1f">0.78 in 2025</text>' % (float(px) + 6, float(py) - 14))
+    out.append('<text class="st-lab st-cut" x="%.1f" y="%.1f">Cut in 2026: 0.31</text>' % (float(lx) - 14, float(ly) + 5))
+    out.append('<g class="st-hover" hidden><line y1="%d" y2="%d"/><circle r="4.5"/></g></svg>' % (t, h - b))
+    return "".join(out)
+
+
+def home_work(site):
+    byid = {p["id"]: p for p in site["projects"]}
+    c = byid[HOME_CASE]
+    href = "projects/%s/" % esc(c["slug"])
+    first, last = STAND_NBR[-2], STAND_NBR[-1]
+    alt = ("Line chart of one forest stand's satellite record from %d to 2026. The index climbs from %.2f to about %.2f over four "
+           "decades, then falls to %.2f in 2026, when the stand was cut." % (STAND_FROM, STAND_NBR[0], first, last))
+    case = (
+        '<article class="case">'
+        '<figure class="case-fig reveal">'
+        '<figcaption><b>One forest stand, %d summers of satellite data</b><span class="case-read" id="standRead" aria-live="off"></span></figcaption>'
+        '<div class="case-plot" role="img" aria-label="%s">%s%s'
+        '<div class="case-chip"><img src="assets/media/figs/watershed-stand-2026.jpg" alt="" width="341" height="339" loading="lazy"></div></div>'
+        '<p class="case-note">Normalized burn ratio from Landsat, one value each summer. It falls when canopy is lost. The image shows the stand, outlined in '
+        'yellow, on 16 October 2026; it is on land next to the watershed. Landsat data courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2026.</p>'
+        '</figure>'
+        '<div class="case-txt">'
+        '<p class="case-top">%s<span class="years">%s</span></p>'
+        '<h3><a href="%s">%s</a></h3>'
+        '<p>%s</p>'
+        '<p>The portal keeps a record like this one for every stand in and around the watershed, so a cut, a fire or a slow decline shows up in the next annual update.</p>'
+        '<p class="case-with"><b>Working with</b> %s</p>'
+        '<p><a class="btn" href="%s">Read the full project</a></p>'
+        '</div></article>'
+        % (len(STAND_NBR), esc(alt), stand_chart(700, 400, "st-wide", 10), stand_chart(340, 300, "st-narrow", 10),
+           badge(c), esc(c["years"]), href, esc(c["title"]), rich(c["takeaway"]), esc(c["with"]), href))
+    rows = []
+    for i in ORDER_FIRST:
+        if i == HOME_CASE:
+            continue
+        p = byid[i]
+        rows.append(
+            '<li><a class="wk" href="projects/%s/">'
+            '<img src="assets/media/cine/covers/%s-800.jpg" alt="" width="800" height="400" loading="lazy">'
+            '<span class="wk-body"><b>%s</b><span class="wk-take">%s</span></span>'
+            '<span class="wk-meta">%s<span>%s</span><span class="wk-with">%s</span></span>'
+            '</a></li>' % (esc(p["slug"]), esc(i), esc(p["title"]), rich(p["takeaway"]), badge(p), esc(p["years"]), esc(p["with"])))
+    return (case + '\n        <ul class="work-list">' + "".join(rows) + "</ul>\n"
+            '        <p class="work-foot"><a class="btn btn-ghost" href="projects/">See all %d projects</a>'
+            '<span>Photos in this list are illustrative, not from the projects.</span></p>' % len(site["projects"]))
+
+
+def refresh_index(site, projects):
+    """Write the generated parts of index.html between their build markers."""
     path = os.path.join(ROOT, "index.html")
     with open(path, "rb") as f:
         raw = f.read().decode("utf-8")
     nl = "\r\n" if "\r\n" in raw else "\n"
-    a, b = "<!-- build:project-links -->", "<!-- /build:project-links -->"
-    if a not in raw or b not in raw:
-        sys.exit("index.html is missing the build:project-links markers")
-    s, e = raw.index(a) + len(a), raw.index(b)
-    new = raw[:s] + nl + "    " + project_links(projects, "") + nl + "    " + raw[e:]
+    for name, part in (("work", home_work(site)), ("project-links", project_links(projects, "")), ("cta", cta_bar("").strip())):
+        a, b = "<!-- build:%s -->" % name, "<!-- /build:%s -->" % name
+        if a not in raw or b not in raw:
+            sys.exit("index.html is missing the build:%s markers" % name)
+        s, e = raw.index(a) + len(a), raw.index(b)
+        raw = raw[:s] + nl + "    " + part.replace("\n", nl) + nl + "    " + raw[e:]
     with open(path, "wb") as f:
-        f.write(new.encode("utf-8"))
+        f.write(raw.encode("utf-8"))
 
 
 def main():
-    global ORDERED
+    global ORDERED, CONTACT
     site = load_site()
+    CONTACT = site["contact"]
     projects = site["projects"]
     ids = [p["id"] for p in projects]
     slugs = [p.get("slug") for p in projects]
@@ -1722,11 +1852,12 @@ def main():
     write("services/index.html", services_index(site))
     for s in SERVICES:
         write("services/%s/index.html" % s["slug"], service_page(site, s))
-    refresh_index_footer(ORDERED)
+    refresh_index(site, ORDERED)
     print("Built %d project pages, the projects list, the services pages (%d), the tools, research and digital forestry pages, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(SERVICES) + 1, len(open_data.DATASETS)))
 
 
 ORDERED = []
+CONTACT = {}
 
 if __name__ == "__main__":
     main()
