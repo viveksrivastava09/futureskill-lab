@@ -22,8 +22,8 @@ website/
 │                           (built from tools/pages/research.html and tools/pages/career.html)
 ├── projects/               all projects (projects/index.html) and one page per project in projects/<slug>/
 │                           (all built by tools/build_pages.py)
-├── digital-forestry/       digital forest twin service page (built by tools/build_pages.py, text in digital_page())
-├── digital-twin/           forest risk twin in 3D: beetle, wildfire and costs (text in tools/pages/digital-twin.html)
+├── digital-forestry/       forwards the old address to /digital-twin/ (moved_page() in tools/build_pages.py)
+├── digital-twin/           digital forest twins: 3D beetle, wildfire and cost demo, harvest demo, funders, pilot (text in tools/pages/digital-twin.html and harvest-twin.html)
 ├── data/                   open data catalogue page (built by tools/build_pages.py from tools/open_data.py)
 ├── 404.html                "page not found" page (built by tools/build_pages.py)
 ├── CNAME                   the site's domain for GitHub Pages (www.futureskilllab.ca)
@@ -78,9 +78,9 @@ Keep the commas between blocks. If the page goes blank after an edit, a comma or
 
 **Open data catalogue:** to add a dataset, copy an entry in `tools/open_data.py`, keep the official title, publisher and licence, and rebuild. The build first checks that every catalogue link still answers; if one fails it stops and names it (fix the link, or run with `--no-link-check`).
 
-**Forest risk twin (`/digital-twin/`):** the page text is `tools/pages/digital-twin.html`. If you change a number in `assets/js/risk-model.js`, make the same change in `tools/risk_ref.py`, run `python tools/risk_ref.py` (it also checks the fire equations against published Canadian Forest Service cases), then update "How the model works", the sentence for visitors without JavaScript ("With the starting values...") and the 60% and 2.5 times example under "For forest managers". Terrain and tree heights are real LiDAR (NRCan HRDEM, Open Government Licence - Canada, credit must stay); species, beetles, fires and costs are simulated, and the page must keep saying so. The page must not imply that a client or agency already uses a twin like this. `poster.jpg` and `card.jpg` in `assets/media/twin/` and `assets/img/og-twin.jpg` are screenshots of the page.
+**Forest risk twin (`/digital-twin/`):** the page text is `tools/pages/digital-twin.html`. If you change a number in `assets/js/risk-model.js`, make the same change in `tools/risk_ref.py`, run `python tools/risk_ref.py` (it also checks the fire equations against published Canadian Forest Service cases), then update "How the model works", the sentence for visitors without JavaScript ("With the starting values...") and the 60% and 2.5 times example under "For forest managers". Terrain and tree heights are real LiDAR (NRCan HRDEM, Open Government Licence - Canada, credit must stay); species, beetles, fires and costs are simulated, and the page must keep saying so. The page must not imply that a client or agency already uses a twin like this. The home page band #forest-twin repeats the $11.3, $2.8 and $1.7 million totals, so update it too. `poster.jpg` in `assets/media/twin/` and `assets/img/og-twin.jpg` are screenshots of the page.
 
-**Forest twin:** the model lives in `assets/js/twin.js` and the page text, including "How the model works", in `digital_page()` in `tools/build_pages.py`. If you change a model number (growth curve, fire, beetle, salvage, carbon), make the same change in `tools/twin_ref.py`, run `python tools/twin_ref.py` and check the totals match what the page shows for the same settings, then update the method text. Every number is illustrative and the landscape is synthetic; the page says so and must keep saying so.
+**Forest twin:** the model lives in `assets/js/twin.js` and the page text, including "How the model works", in `tools/pages/harvest-twin.html` (section #harvest of `/digital-twin/`). If you change a model number (growth curve, fire, beetle, salvage, carbon), make the same change in `tools/twin_ref.py`, run `python tools/twin_ref.py` and check the totals match what the page shows for the same settings, then update the method text. Every number is illustrative and the landscape is synthetic; the page says so and must keep saying so.
 
 ## Content rules
 
@@ -118,7 +118,7 @@ This is already set up and needs no changes.
 - Six services, each linked to the projects that used it, with a page for each main service.
 - **Try the tools**, one tab per sector, all on synthetic data: a forest disturbance classifier, a watershed canopy explorer and farm pest decision tools.
 - 12 projects with their own pages: the challenge, the work, outcomes, tools, research funding, papers with DOI links, figures and related projects, each with its own search engine metadata.
-- A digital forestry page (`/digital-forestry/`) offering digital forest twins: inventory, growth and yield, disturbance, climate and carbon layers, questions a twin can test, how a project starts and the projects it builds on. It cites the Natural Resources Canada release of October 14, 2026 on the New Brunswick Strategic Innovation Centre in Digital Forestry and states that FutureSkill Lab is not part of that centre. Its lists and the source link are at the top of `digital_page()` in `tools/build_pages.py`.
+- One digital forest twin page (`/digital-twin/`), which replaced the separate digital forestry page in December 2026. It cites the Natural Resources Canada release of October 14, 2026 on the New Brunswick Strategic Innovation Centre in Digital Forestry and states that FutureSkill Lab is not part of that centre. The source link and project list are at `DF_SOURCE` and `DF_PROJECTS` in `tools/build_pages.py`.
 - An open data catalogue of 29 free public datasets for forests, watersheds, agriculture and climate in Canada.
 - An interactive species distribution model, all publications (searchable), a funding chart with a table view, and figures from published open-access papers.
 - About, career timeline, ways to work together and a contact form that prepares the message for the visitor's own email (email app, Gmail, Outlook on the web, or copy). No form data is stored.

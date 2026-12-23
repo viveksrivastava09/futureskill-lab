@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var M = window.FSLRisk; if (!M || !document.getElementById("rtStage")) return;
-  var N = M.N, NN = N * N, HA = M.HA, YEARS = M.YEARS, FIRE_MIN = 480, STEP = 10, START_CELL = 13078;
+  var N = M.N, NN = N * N, HA = M.HA, YEARS = M.YEARS, FIRE_MIN = 480, STEP = 10, START_CELL = 13078, LATE = 14;   // a fire started before the outbreak shows moves ahead to this year, unless the visitor set the year on the timeline
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var NAMES = { none: "No action", beetle: "Find and fell", fuel: "Fuel breaks", both: "Find and fell, plus fuel breaks" };
   var LOWER = { none: "doing nothing", beetle: "finding and felling beetle trees", fuel: "building fuel breaks", both: "felling beetle trees and building fuel breaks" };
@@ -30,7 +30,7 @@
   function link() { var o = []; for (var k in DEF) if (S[k] !== DEF[k]) o.push(k + ":" + S[k]); return location.origin + location.pathname + (o.length ? "#s=" + o.join("&") : ""); }
 
   var L = null, A = null, P = null, tr = null, res = null, C = null, F20 = null, V = null, state = [null, null], fire = [null, null];
-  var mode = "beetle", year = 0, minute = 0, cell = START_CELL, playing = false, which = 0, narrow = window.matchMedia("(max-width: 760px)");
+  var mode = "beetle", year = 0, minute = 0, cell = START_CELL, playing = false, chosen = false, which = 0, narrow = window.matchMedia("(max-width: 760px)");
 
   /* ------------------------------------------------------------- loading */
   function pixels(src) {
@@ -122,7 +122,7 @@
     if (!fire[0]) return;
     var x = upTo(fire[0].ha, minute), y = upTo(fire[1].ha, minute);
     say(minute < 1 ? "The same fire starts at the marked place in both forests, in year " + Math.round(year) + ". Pick another spot on the land to move it." :
-      "After " + clock(minute) + ", the fire covers " + sig(x) + " ha with no action and " + sig(y) + " ha with the plan. Pick another spot on the land to start it there.");
+      "Year " + Math.round(year) + ", after " + clock(minute) + ": the fire covers " + sig(x) + " ha with no action and " + sig(y) + " ha with the plan. Pick another spot on the land to start it there.");
   }
   function clock(m) { var h = Math.floor(m / 60), q = Math.round(m % 60); if (q === 60) { h++; q = 0; } return h ? h + " h" + (q ? " " + q + " min" : "") : q + " min"; }
   function timeline() { var s = $("rtSlide"); s.max = mode === "fire" ? FIRE_MIN : YEARS; s.step = mode === "fire" ? 1 : 0.05; s.value = mode === "fire" ? minute : year; s.style.setProperty("--fill", 100 * s.value / s.max + "%"); var t = mode === "fire" ? clock(minute) : "Year " + Math.round(year); $("rtOut2").textContent = t; s.setAttribute("aria-valuetext", t); $("rtSlideL").textContent = mode === "fire" ? "Minutes since the fire started" : "Year"; }
@@ -143,10 +143,10 @@
   }
   var running = false, autoplay = !calm && !/^#s=/.test(location.hash);
   function kick() { if (!running) { running = true; tick = performance.now(); requestAnimationFrame(loop); } }
-  function play(on) { if (on) { if (mode === "scan") setMode("beetle"); if (mode === "fire" ? minute >= FIRE_MIN : year >= YEARS) { if (mode === "fire") minute = 0; else year = 0; } } playing = on; button(); if (on) kick(); else describe(); }
+  function play(on) { if (on) { if (mode === "scan") setMode("beetle"); if (mode === "fire" ? minute >= FIRE_MIN : year >= YEARS) { if (mode === "fire") minute = 0; else year = 0; } } if (on && mode === "beetle") chosen = false; playing = on; button(); if (on) kick(); else describe(); }
   function setMode(m) {
     mode = m; autoplay = false; playing = false; radios("rtMode", m); sweepTo = m === "scan" ? 0 : 1; V.fires = m === "fire";
-    if (m === "fire") { minute = 0; V.time = 0; ignite(); }
+    if (m === "fire") { if (!chosen && Math.round(year) < LATE) year = LATE; minute = 0; V.time = 0; ignite(); }
     refresh(); kick();
   }
   function refresh() { paint(0); paint(1); tags(); keyRow(); timeline(); button(); describe(); pins(); V.draw(); $("rtDeck").setAttribute("data-mode", mode); }
@@ -160,12 +160,12 @@
     var io = window.IntersectionObserver ? new IntersectionObserver(function (e) { if (e[0].isIntersecting) { kick(); io.disconnect(); } }, { threshold: 0.3 }) : null; if (io) io.observe(st); else kick();
     document.addEventListener("visibilitychange", function () { if (document.hidden && playing) play(false); });
 
-    $("rtMode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.getAttribute("data-v") !== mode) { setMode(b.getAttribute("data-v")); if (mode === "fire") { if (Math.round(year) < 1) { year = 14; refresh(); ignite(); } play(!calm); if (calm) { minute = FIRE_MIN; V.time = minute; refresh(); } } } });
+    $("rtMode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b && b.getAttribute("data-v") !== mode) { setMode(b.getAttribute("data-v")); if (mode === "fire") { play(!calm); if (calm) { minute = FIRE_MIN; V.time = minute; refresh(); } } } });
     $("rtWhich").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { which = +b.getAttribute("data-v"); radios("rtWhich", which); layout(); pins(); } });
     [$("rtMode"), $("rtWhich")].forEach(function (g) { g.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (!d) return; e.preventDefault(); var b = Array.prototype.slice.call(g.children), i = b.indexOf(document.activeElement), n = b[(i + d + b.length) % b.length]; n.focus(); n.click(); }); });
     radios("rtWhich", 0);
     $("rtPlay").addEventListener("click", function () { autoplay = false; play(!playing); });
-    $("rtSlide").addEventListener("input", function () { autoplay = false; if (playing) { playing = false; button(); } if (mode === "scan") { setMode("beetle"); } if (mode === "fire") { minute = +this.value; V.time = minute; } else { year = +this.value; paint(0); paint(1); } V.draw(); tags(); timeline(); button(); describe(); pins(); });
+    $("rtSlide").addEventListener("input", function () { autoplay = false; if (playing) { playing = false; button(); } if (mode === "scan") { setMode("beetle"); } if (mode === "fire") { minute = +this.value; V.time = minute; } else { year = +this.value; chosen = true; paint(0); paint(1); } V.draw(); tags(); timeline(); button(); describe(); pins(); });
     $("rtWind").addEventListener("change", function () { setMode("fire"); play(true); });
 
     /* camera: drag to turn, buttons or ctrl + wheel to zoom, two fingers on touch; a plain wheel scrolls the page */
@@ -184,7 +184,7 @@
       if (e.type === "pointerup" && d && d[2] <= 5) { var r = c.getBoundingClientRect(), i = V.pick(e.clientX - r.left, e.clientY - r.top); if (i >= 0) start(i); }
     }
     c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up);
-    function start(i) { cell = i; if (Math.round(year) < 1) year = 14; setMode("fire"); play(true); }
+    function start(i) { cell = i; setMode("fire"); play(true); }
     c.addEventListener("wheel", function (e) { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.0022)); }, { passive: false });
     function home() { V.cam.az = 0.62; V.cam.el = 0.60; V.cam.zoom = 1.12; V.cam.tx = V.cam.tz = 0; V.draw(); }
     c.addEventListener("keydown", function (e) {

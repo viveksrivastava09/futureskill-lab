@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FutureSkill Lab: a small digital forest twin (digital forestry page)
+   FutureSkill Lab: the harvest twin (page: /digital-twin/, section #harvest)
    A synthetic 26,940 ha management unit run forward 100 years under two
    plans with the same fires and the same beetle outbreak, so differences
    come from the plans. Growth: Chapman-Richards. Harvest: area control,
@@ -9,7 +9,7 @@
    ========================================================================== */
 (function () {
   "use strict";
-  var root = document.getElementById("twin");
+  var root = document.getElementById("harvest");
   if (!root) return;
 
   /* ---------------- model ---------------- */

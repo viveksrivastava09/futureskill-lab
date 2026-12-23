@@ -27,7 +27,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "26"  # keep in step with the ?v= number in index.html
+ASSET_V = "27"  # keep in step with the ?v= number in index.html
 # Says what the firm does, under the name in every header and footer. Keep in step with index.html.
 BRAND_TAG = "Forest, watershed and farm analytics"
 
@@ -461,7 +461,7 @@ def footer(base, projects):
     <div class="container footer-inner">
       <a class="brand" href="{base}"><img src="{base}assets/img/logo.svg" alt="" width="28" height="28"><span class="brand-txt"><span class="brand-name">FutureSkill<b>Lab</b></span><span class="brand-tag">{tag}</span></span></a>
       <p>Geospatial consulting for forests, watersheds and agriculture: risk models, monitoring portals and field tools.</p>
-      <p class="small"><a href="{base}services/">Services</a> · <a href="{base}digital-forestry/">Digital forestry</a> · <a href="{base}digital-twin/">Forest risk twin</a> · <a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
+      <p class="small"><a href="{base}services/">Services</a> · <a href="{base}digital-twin/">Digital forest twins</a> · <a href="{base}data/">Open data catalogue</a> · © <span id="year">{year}</span> FutureSkill Lab Ltd. · British Columbia, Canada · Visits counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, no cookies</p>
     </div>
   </footer>
 {cta}
@@ -890,7 +890,7 @@ def read_fragment(name):
     return text.rstrip("\n")
 
 
-def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, contact_h, contact_p, scripts, ld_type="CollectionPage", hero=None, og="og-image.png?v=2"):
+def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, contact_h, contact_p, scripts, ld_type="CollectionPage", hero=None, og="og-image.png?v=2", ld_extra=()):
     """A page one folder down with the shared header, hero, contact strip and footer.
     `hero` replaces the standard hero with ready HTML; the page then supplies its own h1."""
     base = "../"
@@ -903,6 +903,7 @@ def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, con
             {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]},
         {"@type": ld_type, "name": title, "url": url, "description": desc, "inLanguage": "en-CA",
          "publisher": {"@type": "Organization", "name": "FutureSkill Lab Ltd.", "url": SITE_URL}}]}
+    ld["@graph"] += list(ld_extra)
     ld_json = json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
     book_btn = ('<a class="btn" href="%s" target="_blank" rel="noopener">Book a free 30-min call</a>' % esc(booking)
                 if booking else '<a class="btn" href="%s#contact">Book a free 30-min call</a>' % base)
@@ -1039,283 +1040,53 @@ def research_page(site):
 DF_SOURCE = ("https://www.canada.ca/en/natural-resources-canada/news/2026/10/"
              "canada-to-invest-in-cutting-edge-technology-to-modernize-canadian-forest-sector.html")
 DF_PROJECTS = ["sof", "mpbecon", "bbhub", "watershed", "dodm", "forecast"]
-DF_LAYERS = [
-    ("Forest inventory", 'Provincial inventory, airborne LiDAR and satellite forest attributes, checked against ground plots. Many inputs are free: see the <a href="{base}data/">open data catalogue</a>.'),
-    ("Growth and yield", "Stand growth projections under each harvest, planting and silviculture plan, using the growth and yield models your province already relies on."),
-    ("Disturbance", "Wildfire, bark beetle and defoliator outbreaks, from 40 years of Landsat and Sentinel-2 records and outbreak models."),
-    ("Climate", "Future climate scenarios that shift growth, fire weather and where pests can establish."),
-    ("Carbon", "Forest carbon stocks and change for each plan, for reporting and carbon project feasibility."),
-    ("Decision portal", "A web portal, dashboards and plain-language reports, updated as new data come in."),
-]
-DF_QUESTIONS = [
-    "What will this unit's timber supply look like in 20, 50 and 80 years under each harvest plan?",
-    "Which reforestation plan recovers volume and carbon fastest after a wildfire?",
-    "Where should fuel treatments go first to protect communities and drinking water?",
-    "Is treating a bark beetle outbreak worth the cost, and where?",
-    "How do pests, fire and a changing climate change the answer?",
-]
-DF_STEPS = [
-    ("Free 30-minute call.", "We agree on the area, the decisions the twin should inform and the data you already hold."),
-    ("Pilot.", "A working twin for one management unit, watershed or tenure, with two or three plans compared side by side."),
-    ("Scale up.", "Extend it to a region or province, and connect it to your inventory and monitoring updates."),
-    ("Handover.", "Documented, reproducible workflows and training, so your team can run new scenarios on its own."),
-]
 
 
-def risk_page(site):
-    """The 3D fire, beetle and cost demo. The HTML is tools/pages/digital-twin.html; the model is
-    assets/js/risk-model.js, checked against tools/risk_ref.py; layers come from tools/twin_lidar.py."""
-    part = read_fragment("digital-twin.html")
-    cut = part.index('    <section class="section rt-bill"')
-    return section_page(
-        site, "digital-twin/", "Forest risk twin", "digital", "Forest digital twin: bark beetle, wildfire and the cost of waiting",
-        "A 3D forest from real LiDAR in British Columbia. Play 20 years of bark beetle, start a wildfire and compare the cost of "
-        "no action with early control and fuel breaks. With method and sources.",
-        "", "", part[cut:], "Which decision would you test first?",
-        "Tell me the area, the threat and the budget question. I will say what data you already have and whether a twin is worth building. "
-        "The first call is free.",
-        ["project.js", "risk-model.js", "risk-view.js", "risk-twin.js"], ld_type="WebPage", hero=part[:cut].rstrip("\n"), og="og-twin.jpg")
-
-
-def digital_page(site):
-    base = "../"
-    url = SITE_URL + "digital-forestry/"
-    booking = site["contact"].get("bookingUrl", "")
-    booking = booking if booking.startswith("https://") else ""
-    title = "Digital forest twins for provinces, regions and forest managers"
-    h1 = "Test forest plans in a model before you try them on the ground"
-    desc = ("Test harvest, reforestation, wildfire and pest plans in a model first. Digital forest twins with inventory, "
-            "growth and yield, disturbance and carbon, built in British Columbia.")
+def twin_page(site):
+    """Digital forest twins: the 3D fire, beetle and cost demo, the 100-year harvest demo, funders and pilot.
+    Text: tools/pages/digital-twin.html and harvest-twin.html. Models: assets/js/risk-model.js (reference
+    tools/risk_ref.py, layers tools/twin_lidar.py) and assets/js/twin.js (reference tools/twin_ref.py)."""
     byid = {p["id"]: p for p in site["projects"]}
     missing = [i for i in DF_PROJECTS if i not in byid]
     if missing:
-        sys.exit("digital_page: unknown project ids %s" % missing)
-    cards = "".join(card(byid[i], "%sprojects/%s/" % (base, byid[i]["slug"]), base) for i in DF_PROJECTS)
-    layers = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(n), t.format(base=base)) for n, t in DF_LAYERS)
-    questions = "".join("<li>%s</li>" % esc(q) for q in DF_QUESTIONS)
-    steps = "".join("<li><b>%s</b> %s</li>" % (esc(a), esc(b)) for a, b in DF_STEPS)
-    ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
-            {"@type": "ListItem", "position": 2, "name": "Digital forestry", "item": url}]},
-        {"@type": "Service", "name": "Digital forest twins", "url": url, "description": desc,
-         "serviceType": "Digital forest twin, growth and yield and forest scenario modelling",
-         "areaServed": {"@type": "Country", "name": "Canada"},
-         "provider": {"@type": "Organization", "name": "FutureSkill Lab Ltd.", "url": SITE_URL}}]}
-    ld_json = json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
-    book_btn = ('<a class="btn" href="%s" target="_blank" rel="noopener">Book a free 30-min call</a>' % esc(booking)
-                if booking else '<a class="btn" href="%s#contact">Book a free 30-min call</a>' % base)
+        sys.exit("twin_page: unknown project ids %s" % missing)
+    cards = "".join(card(byid[i], "../projects/%s/" % byid[i]["slug"], "../") for i in DF_PROJECTS)
+    part = (read_fragment("digital-twin.html").replace("{harvest}", read_fragment("harvest-twin.html").rstrip("\n") + "\n")
+            .replace("{cards}", cards).replace("{nrcan}", esc(DF_SOURCE)))
+    cut = part.index('    <section class="section rt-bill"')
+    desc = ("Digital forest twins for governments, First Nations, companies and funders. Compare wildfire, bark beetle and harvest "
+            "plans in 3D on real LiDAR, and see the cost of waiting.")
+    service = {"@type": "Service", "name": "Digital forest twins", "url": SITE_URL + "digital-twin/", "description": desc,
+               "serviceType": "Digital forest twin, wildfire and forest pest scenario modelling, growth and yield",
+               "areaServed": {"@type": "Country", "name": "Canada"},
+               "provider": {"@type": "Organization", "name": "FutureSkill Lab Ltd.", "url": SITE_URL}}
+    return section_page(
+        site, "digital-twin/", "Digital forest twins", "digital", "Digital forest twins: wildfire, beetle and harvest plans compared", desc,
+        "", "", part[cut:], "Which decision would you test first?",
+        "Tell me the area, the threat and the budget question. I will say what data you already have and whether a twin is worth building. "
+        "The first call is free.",
+        ["covers.js", "project.js", "risk-model.js", "risk-view.js", "risk-twin.js", "twin.js"], ld_type="WebPage",
+        hero=part[:cut].rstrip("\n"), og="og-twin.jpg", ld_extra=[service])
+
+
+def moved_page(new, name):
+    """Stands at an old address and sends visitors and search engines to the new one."""
     return """<!DOCTYPE html>
-<html lang="en-CA" class="no-js">
+<html lang="en-CA">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} | FutureSkill Lab</title>
-  <meta name="description" content="{desc}">
-  <meta name="author" content="Dr. Vivek Srivastava">
-  <meta name="theme-color" content="#f6f4ee">
-  <link rel="canonical" href="{url}">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="FutureSkill Lab">
-  <meta property="og:url" content="{url}">
-  <meta property="og:title" content="{title}">
-  <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="{site}assets/img/og-image.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-{icons}
-  <script type="application/ld+json">
-{ld}
-  </script>
+  <title>{name} | FutureSkill Lab</title>
+  <link rel="canonical" href="{site}{new}">
+  <script>location.replace("../{new}" + (location.hash === "#twin" ? "#harvest" : location.hash));</script>
+  <meta http-equiv="refresh" content="0; url=../{new}">
 </head>
-<body class="pp">
-{header}
-  <main id="main">
-    <section class="pp-hero">
-      <div class="container">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <ol><li><a href="{base}">Home</a></li><li><span aria-current="page">Digital forestry</span></li></ol>
-        </nav>
-        <div class="pp-hero-grid">
-          <div class="pp-intro">
-            <p class="kicker">Digital forestry</p>
-            <h1>{h1}</h1>
-            <p class="lead">A digital forest twin is a working model of a forest: what grows where, how it will grow, and what harvest, fire and pests will do to it. I build them for a management unit, watershed, tenure or whole region, so foresters and decision makers can compare plans before acting.</p>
-            <div class="pp-cta">
-              {book_btn}
-              <a class="btn btn-ghost" href="{base}digital-twin/">Open the 3D risk twin</a>
-            </div>
-          </div>
-          <figure class="pp-card df-fig">
-            <img src="{base}assets/media/sector-forests.jpg" alt="Sentinel-2 shortwave infrared image of burned forest, shown in pink, next to unburned green forest" width="960" height="540">
-            <figcaption>One layer of a twin: burned forest a year after the 2017 Elephant Hill wildfire near Loon Lake, BC, from Sentinel-2 shortwave infrared. Contains modified Copernicus Sentinel data 2018.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <div class="container df-body">
-      <section class="pp-sec df-why" aria-labelledby="why-h">
-        <div>
-          <h2 id="why-h">Canada is investing in digital forestry</h2>
-          <p>In October 2026, Natural Resources Canada announced federal support for the New Brunswick Strategic Innovation Centre in Digital Forestry, and presented it as a model for other regions.</p>
-          <p>Other provinces, regions and forest managers do not need a new centre to start. A twin for one management unit or watershed can be built from public inventory, satellite and climate data, then grown as it proves useful.</p>
-          <p class="df-source">Source: <a href="{source}" target="_blank" rel="noopener">Natural Resources Canada news release</a>, October 14, 2026. FutureSkill Lab is not part of that centre.</p>
-        </div>
-        <dl class="df-facts">
-          <div><dt>Federal investment</dt><dd>Up to $50 million, conditional on project approval and final due diligence</dd></div>
-          <div><dt>Total value</dt><dd>About $86 million</dd></div>
-          <div><dt>Led by</dt><dd>Northern Hardwoods Research Institute, with ResearchNB</dd></div>
-          <div><dt>Announced</dt><dd>October 14, 2026, Fredericton</dd></div>
-        </dl>
-      </section>
-
-      <section class="pp-sec twin" id="twin" aria-labelledby="twin-h">
-        <div class="twin-intro">
-          <h2 id="twin-h">Try a small twin</h2>
-          <p>A synthetic 26,940 ha management unit, run forward 100 years under two plans. Both plans face the same fires and the same beetle outbreak, so the differences you see come from the plans. For wildfire, beetles and costs over 20 years in 3D, open the <a href="{base}digital-twin/">forest risk twin</a>.</p>
-          <p>This is a deliberately small version. A twin built for a real forest is a much larger system, run on inventory plots, provincial growth and yield models, calibrated fire and insect models and the full set of management rules.</p>
-        </div>
-        <div class="tool-card twin-card">
-          <div class="tool-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><b>Forest twin: compare two plans</b><span class="mono">Synthetic data, illustrative parameters</span></div>
-          <div class="tool-body">
-            <div class="twin-controls">
-          <fieldset class="twin-box">
-            <legend>Plan A</legend>
-            <label class="ctl"><span class="ctl-l">Rotation age</span><select id="twARot"><option value="60">60 years</option><option value="80" selected>80 years</option><option value="100">100 years</option><option value="120">120 years</option></select></label>
-            <label class="ctl"><span class="ctl-l">After harvest</span><select id="twARegen"><option value="plant" selected>Plant within a year</option><option value="natural">Natural regeneration, about 6 years</option></select></label>
-            <label class="twin-check"><input type="checkbox" id="twASalv"> Salvage beetle-killed pine</label>
-          </fieldset>
-          <fieldset class="twin-box">
-            <legend>Plan B</legend>
-            <label class="ctl"><span class="ctl-l">Rotation age</span><select id="twBRot"><option value="60">60 years</option><option value="80" selected>80 years</option><option value="100">100 years</option><option value="120">120 years</option></select></label>
-            <label class="ctl"><span class="ctl-l">After harvest</span><select id="twBRegen"><option value="plant" selected>Plant within a year</option><option value="natural">Natural regeneration, about 6 years</option></select></label>
-            <label class="twin-check"><input type="checkbox" id="twBSalv" checked> Salvage beetle-killed pine</label>
-          </fieldset>
-          <fieldset class="twin-box">
-            <legend>Same for both plans</legend>
-            <label class="ctl"><span class="ctl-l">Wildfire</span><select id="twFire"><option value="0">No fire</option><option value="300" selected>Fire cycle of 300 years</option><option value="150">Fire cycle of 150 years</option><option value="75">Fire cycle of 75 years</option></select></label>
-            <label class="twin-check"><input type="checkbox" id="twBeetle" checked> Mountain pine beetle outbreak in years 10 to 19</label>
-          </fieldset>
-            </div>
-            <div class="twin-main">
-              <div class="twin-viewer">
-                <div class="twin-bar">
-                  <div class="seg-row small" id="twShow" role="radiogroup" aria-label="Plan shown"><button type="button" class="seg-btn is-on" data-v="A" role="radio" aria-checked="true">Plan A</button><button type="button" class="seg-btn" data-v="B" role="radio" aria-checked="false">Plan B</button></div>
-                  <div class="seg-row small" id="twView" role="radiogroup" aria-label="View"><button type="button" class="seg-btn is-on" data-v="3d" role="radio" aria-checked="true">3D</button><button type="button" class="seg-btn" data-v="map" role="radio" aria-checked="false">Map</button></div>
-                </div>
-                <div class="twin-canvas" id="twWrap"><canvas id="twCanvas" tabindex="0" aria-label="Forest twin view of 1,440 cells of 20 ha. Use the arrow keys to move between stands; the description below the legend updates." aria-describedby="twRead"></canvas></div>
-                <div class="twin-time">
-                  <button type="button" class="btn btn-small" id="twPlay" aria-pressed="false">Play 100 years</button>
-                  <label class="sr-only" for="twYear">Year</label>
-                  <input type="range" id="twYear" min="0" max="100" step="1" value="15">
-                  <output id="twYearOut" for="twYear">Year 15</output>
-                </div>
-                <div class="twin-legend" id="twLegend"></div>
-                <p class="twin-read" id="twRead" aria-live="polite"></p>
-              </div>
-              <div class="twin-side">
-                <table class="twin-stats">
-                  <caption class="sr-only">Results after 100 years</caption>
-                  <thead><tr><th scope="col"><span class="sr-only">Measure</span></th><th scope="col">Plan A</th><th scope="col">Plan B</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">Timber harvested over 100 years, million m³</th><td id="twSAtot"></td><td id="twSBtot"></td></tr>
-                    <tr><th scope="row">Average harvest in years 91-100, thousand m³ a year</th><td id="twSAlast"></td><td id="twSBlast"></td></tr>
-                    <tr><th scope="row">Growing stock in year 100, million m³</th><td id="twSAstock"></td><td id="twSBstock"></td></tr>
-                    <tr><th scope="row">Carbon in trees above ground in year 100, million tonnes</th><td id="twSAcarbon"></td><td id="twSBcarbon"></td></tr>
-                    <tr><th scope="row">Area burned over 100 years, ha</th><td id="twSAburn"></td><td id="twSBburn"></td></tr>
-                    <tr><th scope="row">Pine killed by beetle, ha</th><td id="twSAbeetle"></td><td id="twSBbeetle"></td></tr>
-                  </tbody>
-                </table>
-                <p class="twin-sum" id="twSum" aria-live="polite"></p>
-              </div>
-            </div>
-            <div class="twin-charts">
-              <div class="twin-key"><span class="lg-item"><i class="tw-key-a"></i>Plan A</span><span class="lg-item"><i class="tw-key-b"></i>Plan B</span></div>
-              <figure class="mini-chart"><figcaption>Growing stock by year, million m³</figcaption><div class="fig tw-fig" id="twStock"></div></figure>
-              <figure class="mini-chart"><figcaption>Average annual harvest by decade, thousand m³</figcaption><div class="fig tw-fig" id="twHarv"></div></figure>
-            </div>
-            <details class="table-view" id="twTable">
-              <summary>View the results as a table</summary>
-              <div class="table-wrap"><table>
-                <thead><tr><th scope="col">Years</th><th scope="col" class="num">Harvest A, thousand m³ a year</th><th scope="col" class="num">Harvest B, thousand m³ a year</th><th scope="col" class="num">Growing stock A at end, million m³</th><th scope="col" class="num">Growing stock B at end, million m³</th><th scope="col" class="num">Burned, ha</th><th scope="col" class="num">Beetle-killed A, ha</th><th scope="col" class="num">Beetle-killed B, ha</th></tr></thead>
-                <tbody></tbody>
-              </table></div>
-            </details>
-            <details class="twin-method">
-              <summary>How the model works</summary>
-              <ul>
-                <li><b>Landscape.</b> 1,440 cells of 20 ha: 1,347 forest stands (26,940 ha) plus a lake and a creek. Stand ages, species and site quality are synthetic.</li>
-                <li><b>Growth and yield.</b> Chapman-Richards yield curves, volume = A(1 &minus; e<sup>&minus;0.028&thinsp;t</sup>)<sup>3.2</sup> m³/ha at age t, with A = 260, 380 and 480 m³/ha on poor, medium and good sites. Mean annual increment peaks at 72 years.</li>
-                <li><b>Harvest.</b> Area control: each year a plan harvests the forest area divided by its rotation age (17 stands a year at an 80-year rotation), oldest stands first, and only stands at or past rotation age. When too few stands are old enough, the harvest falls.</li>
-                <li><b>Regeneration.</b> Planted stands start growing after 1 year, natural regeneration after about 6. Salvaged stands follow the plan, like harvested stands. Burned stands, and beetle-killed stands left unsalvaged, regenerate naturally.</li>
-                <li><b>Wildfire.</b> Stand-replacing fires that spread in patches. The area burned each year is drawn at random so that, on average, an area equal to the whole unit burns once per fire cycle (the fire cycle of Van Wagner 1978, <i>Canadian Journal of Forest Research</i>).</li>
-                <li><b>Mountain pine beetle.</b> In years 10 to 19, each pine stand aged 60 or more has a 12% chance a year of being killed.</li>
-                <li><b>Salvage.</b> Beetle-killed stands can be harvested within 5 years of death, recovering 70% of their volume. Salvage counts toward the year's harvest area.</li>
-                <li><b>Carbon.</b> Tree volume &times; 0.4 t/m³ wood density &times; 1.3 for branches and foliage &times; 0.5 carbon fraction. Illustrative factors.</li>
-                <li><b>Same disturbance for both plans.</b> Fires and the outbreak come from fixed random numbers, so both plans burn in the same places and years. Only the plans differ.</li>
-              </ul>
-            </details>
-            <p class="twin-note">Synthetic landscape and illustrative parameters. This shows how a twin compares plans. It is not a provincial yield table, a timber supply review or a forecast.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="pp-sec" aria-labelledby="layers-h">
-        <h2 id="layers-h">What goes into a twin</h2>
-        <ul class="df-layers">{layers}</ul>
-      </section>
-
-      <div class="df-two">
-      <section class="pp-sec" aria-labelledby="q-h">
-        <h2 id="q-h">Questions you can test first</h2>
-        <ul class="pp-outcomes">{questions}</ul>
-      </section>
-
-      <section class="pp-sec" aria-labelledby="steps-h">
-        <h2 id="steps-h">How it starts</h2>
-        <ol class="pp-steps">{steps}</ol>
-      </section>
-      </div>
-
-      <section class="pp-sec" aria-labelledby="who-h">
-        <h2 id="who-h">Who it is for</h2>
-        <p>Provincial and territorial forest agencies, regional districts and municipalities, First Nations and tenure holders, forest companies and research institutes. If you are applying for federal or provincial digital forestry funding, I can also help shape the technical plan and the proposal.</p>
-      </section>
-    </div>
-
-    <section class="section section-alt pp-related" id="work" aria-labelledby="work-h">
-      <div class="container">
-        <h2 id="work-h">Work it builds on</h2>
-        <p class="df-work-lead">Parts of a twin I have already delivered: reporting platforms, data hubs, outbreak models and treatment economics.</p>
-        <div class="projects-grid">{cards}</div>
-        <p class="pp-note">Work done in university or government positions was delivered by those organizations and is listed as experience.</p>
-      </div>
-    </section>
-
-    <section class="pp-contact" aria-labelledby="contact-h">
-      <div class="container pp-contact-inner">
-        <div>
-          <h2 id="contact-h">Want to try a plan in a model first?</h2>
-          <p>Tell me the area and the decision you are facing. The first call is free.</p>
-        </div>
-        <div class="pp-contact-cta">
-          {book_btn}
-        </div>
-      </div>
-    </section>
-  </main>
-
-{footer}
-  <script src="{base}assets/js/covers.js?v={v}"></script>
-  <script src="{base}assets/js/project.js?v={v}"></script>
-  <script src="{base}assets/js/twin.js?v={v}"></script>
+<body>
+  <h1>{name}</h1>
+  <p>This page has moved to <a href="../{new}">{site}{new}</a>.</p>
 </body>
 </html>
-""".format(title=esc(title), h1=esc(h1), desc=esc(desc), url=esc(url), site=SITE_URL, icons=ICONS.format(base=base, v=ASSET_V),
-           ld=ld_json, header=header(base, booking, active="digital"), base=base, book_btn=book_btn, source=esc(DF_SOURCE),
-           layers=layers, questions=questions, steps=steps, cards=cards, footer=footer(base, ORDERED), v=ASSET_V)
+""".format(site=SITE_URL, new=new, name=esc(name))
 
 
 # ------------------------------------------------------------------ SERVICE PAGES
@@ -1659,7 +1430,7 @@ def service_page(site, s):
 
     <nav class="container svc-others" aria-labelledby="others-h">
       <h2 id="others-h">Other services</h2>
-      <ul>{others}<li><a href="{base}digital-forestry/">Digital forest twins</a></li></ul>
+      <ul>{others}<li><a href="{base}digital-twin/">Digital forest twins</a></li></ul>
     </nav>
 
     <section class="pp-contact" aria-labelledby="contact-h">
@@ -1694,7 +1465,7 @@ def services_index(site):
     items = "".join(
         '<li><a href="%s/">%s<b>%s</b><span>%s</span><i>Read more <span aria-hidden="true">→</span></i></a></li>'
         % (esc(s["slug"]), pic(s["slug"]), esc(s["title"]), esc(s["summary"])) for s in SERVICES)
-    items += ('<li class="svc-wide"><a href="../digital-forestry/"><b>Digital forest twins</b><span>Test harvest, reforestation, wildfire and pest '
+    items += ('<li class="svc-wide"><a href="../digital-twin/"><b>Digital forest twins</b><span>Test harvest, reforestation, wildfire and pest '
               'plans in a model first, with growth and yield, disturbance and carbon.</span><i>Read more <span aria-hidden="true">→</span></i></a></li>')
     body = ('    <section class="section" aria-labelledby="svc-h">\n      <div class="container">\n'
             '        <h2 class="sr-only" id="svc-h">All services</h2>\n'
@@ -1717,7 +1488,7 @@ def services_index(site):
 def sitemap(projects):
     today = datetime.date.today().isoformat()
     urls = ([SITE_URL, SITE_URL + "services/"] + [SITE_URL + "services/%s/" % s["slug"] for s in SERVICES]
-            + [SITE_URL + "demos/", SITE_URL + "projects/", SITE_URL + "research/", SITE_URL + "digital-forestry/", SITE_URL + "digital-twin/", SITE_URL + "data/"]
+            + [SITE_URL + "demos/", SITE_URL + "projects/", SITE_URL + "research/", SITE_URL + "digital-twin/", SITE_URL + "data/"]
             + [SITE_URL + "projects/%s/" % p["slug"] for p in projects])
     body = "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, today) for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body
@@ -1863,8 +1634,8 @@ def main():
         if bad:
             sys.exit("Data catalogue links that did not answer:\n" + "\n".join("  %s  (%s)" % b for b in bad))
     write("data/index.html", data_page(site))
-    write("digital-forestry/index.html", digital_page(site))
-    write("digital-twin/index.html", risk_page(site))
+    write("digital-twin/index.html", twin_page(site))
+    write("digital-forestry/index.html", moved_page("digital-twin/", "Digital forest twins"))
     write("projects/index.html", projects_page(site))
     write("demos/index.html", demos_page(site))
     write("research/index.html", research_page(site))
@@ -1872,7 +1643,7 @@ def main():
     for s in SERVICES:
         write("services/%s/index.html" % s["slug"], service_page(site, s))
     refresh_index(site, ORDERED)
-    print("Built %d project pages, the projects list, the services pages (%d), the tools, research, digital forestry and forest risk twin pages, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(SERVICES) + 1, len(open_data.DATASETS)))
+    print("Built %d project pages, the projects list, the services pages (%d), the tools, research and digital forest twin pages, the data catalogue (%d datasets), sitemap.xml and 404.html" % (len(ORDERED), len(SERVICES) + 1, len(open_data.DATASETS)))
 
 
 ORDERED = []
