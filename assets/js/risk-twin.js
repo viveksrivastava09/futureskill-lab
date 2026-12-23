@@ -19,7 +19,7 @@
   function round$(v) { var p = v >= 1e5 ? 1e4 : 1e3; return money(Math.round(v / p) * p); }
 
   /* ------------------------------------------------------------- settings */
-  var DEF = { lam: 2.2, det: 60, cha: 2, brk: 3, oth: 0, wx: "veryhigh", plan: "both", price: 45, survey: 5, fell: 450, cap: 3000, thin: 7100, keep: 1500, fight: 600, plant: 2000, disc: 3 };
+  var DEF = { lam: 2.2, det: 50, cha: 2, brk: 3, oth: 0, wx: "veryhigh", plan: "both", price: 45, survey: 5, fell: 450, cap: 3000, thin: 7100, keep: 1500, fight: 600, plant: 2000, disc: 3 };
   var CTL = { lam: "cLam", det: "cDet", cha: "cCha", brk: "cBrk", oth: "cOth", wx: "rtWx", plan: "rtPlan", price: "nPrice", survey: "nSurvey", fell: "nFell", cap: "nCap", thin: "nThin", keep: "nKeep", fight: "nFight", plant: "nPlant", disc: "nDisc" };
   var S = {}, k; for (k in DEF) S[k] = DEF[k];
   (location.hash.match(/^#s=(.+)/) || ["", ""])[1].split("&").forEach(function (p) {          // a shared link holds only the changed settings
@@ -289,7 +289,7 @@
   function write() {
     for (var k in CTL) { var el = $(CTL[k]); if (document.activeElement !== el || el.type !== "number") el.value = S[k]; if (el.type === "range") el.style.setProperty("--fill", 100 * (S[k] - el.min) / (el.max - el.min) + "%"); }
     $("cLamO").textContent = num(S.lam, 1) + " times a year"; $("cDetO").textContent = S.det + "%"; $("cChaO").textContent = num(S.cha, S.cha % 1 ? 1 : 0) + "%"; $("cBrkO").textContent = S.brk; $("cOthO").textContent = S.oth ? "$" + num(S.oth) + " per ha" : "not counted";
-    var lim = 1 / (1 - S.det / 100); $("cDetH").textContent = "Crews who find " + S.det + "% can hold a beetle that grows up to " + num(lim, 1) + " times a year. " + (S.lam > lim ? "Yours grows faster, so the outbreak will get past them." : "Yours grows more slowly, so they can stay ahead, unless mass flights or the crew limit get in the way.");
+    var lim = 1 / (1 - S.det / 100); $("cDetH").textContent = "Crews who find " + S.det + "% can hold a beetle that grows up to " + num(lim, 1) + " times a year. " + (S.lam > 1.4 * lim ? "Yours grows much faster, so the outbreak will get past them." : S.lam > lim ? "Yours grows faster, so they can slow the outbreak but not end it." : "Yours grows more slowly, so they can stay ahead, unless mass flights or the crew limit get in the way.");
   }
   var cheap = { cha: 1, oth: 1, price: 1, survey: 1, fell: 1, thin: 1, keep: 1, fight: 1, plant: 1, disc: 1 }, redo = null;
   function changed(key) {

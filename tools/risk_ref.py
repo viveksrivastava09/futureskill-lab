@@ -239,9 +239,9 @@ if __name__ == "__main__":
     L = land(load(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "media", "twin")))
     S = np.where(L["brood"] > 0, .8 * L["vol"] * L["pine"], 0); print("volume m3 %d, per forested ha %.0f, susceptible pine m3 %d, pine share of volume %.2f" % (L["vol"].sum(), L["vol"].sum() / ((L["vol"] > 0).sum() * HA), S.sum(), S.sum() / L["vol"].sum()))
     for lam in (1.6, 2.2, 3.0, 3.6):
-        a, p = beetle(L, lam), beetle(L, lam, .6, 3000); print("lambda", lam, "killed % no action", round(100 * sum(a["killed"]) / S.sum()), "acting", round(100 * sum(p["killed"]) / S.sum()), "felled m3", round(sum(p["felled"])))
+        a, p = beetle(L, lam), beetle(L, lam, .5, 3000); print("lambda", lam, "killed % no action", round(100 * sum(a["killed"]) / S.sum()), "acting", round(100 * sum(p["killed"]) / S.sum()), "felled m3", round(sum(p["felled"])))
     if len(sys.argv) > 1:
-        A, P, tr, fires = run(L, 2.2, .6, 3000, 3, "veryhigh", 1); f = fuels(L, A, 12)
+        A, P, tr, fires = run(L, 2.2, .5, 3000, 3, "veryhigh", 1); f = fuels(L, A, 12)
         json.dump(dict(pine=L["pine"].tolist(), vol=L["vol"].tolist(), A=[float(v) for v in A["killed"]], P=[float(v) for v in P["killed"]], felled=[float(v) for v in P["felled"]], tr=tr.tolist(), fires=fires, fuel=f), open(sys.argv[1], "w"))
         for n, q in fires.items(): print(n, "mean fire ha %.0f, timber m3 %.0f, CO2 t %.0f" % tuple(np.mean([x[k] for x in q]) for k in ("ha", "m3", "co2")))
         print("breaks ha %.0f" % ((tr > 0).sum() * HA), "fuels year 12", {k: f.count(k) for k in sorted(set(f))})
