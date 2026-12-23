@@ -213,7 +213,7 @@
     }
     var at = {}; cells.forEach(function (x, i) { x.i = i; at[x.c + "," + x.r] = x; });
 
-    var k = 5, lvl = 0, view = "pred", selected = null, cursor = null;
+    var k = 5, lvl = 1, view = "pred", selected = null, cursor = null;
 
     function computeAll() {
       cells.forEach(function (cell) {
@@ -238,7 +238,7 @@
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     function fill(cell) {
       if (view === "truth") return CLS[cell.cls].col;
-      if (view === "err") return cell.pred === cell.cls ? "#e4e2db" : "#a8382a";
+      if (view === "err") return cell.pred === cell.cls ? "#e0e5e2" : "#a8382a";
       return CLS[cell.pred].col;
     }
     function render() {
@@ -394,7 +394,7 @@
     var ROWL = "ABCDEFGHIJKLMN";
     // Diverging scale: red = canopy loss, blue = gain, gray = little change.
     // Darker steps sit near zero so they recede into the dark map.
-    var LOSS = ["#e9c17f", "#cf964a", "#a8661f", "#6f3d10"], GAIN = ["#9fd2c6", "#5fa99c", "#2f8278", "#175954"], MID = "#e6e3da";   // light page: small change pale, big change dark
+    var LOSS = ["#e9c17f", "#cf964a", "#a8661f", "#6f3d10"], GAIN = ["#9fd2c6", "#5fa99c", "#2f8278", "#175954"], MID = "#e1e6e3";   // light page: small change pale, big change dark
     var WATER = "#c9dbe9";
     var BASINS = ["West", "North", "East", "South"];
     var EVNAME = { harvest: "Harvest", fire: "Wildfire", defol: "Defoliator outbreak", drought: "Drought", regrow: "Regrowth after logging before 1986" };

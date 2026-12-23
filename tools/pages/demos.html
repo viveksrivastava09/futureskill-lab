@@ -42,7 +42,7 @@
                   <h3>Disturbance detective</h3>
                   <p class="q">“Was it bark beetles, fire or logging, and when?”</p>
                   <p>Each forest stand leaves a 36-year record in Landsat imagery. This model compares a stand's Normalized Burn Ratio (NBR) record with a library of stands whose cause is known, and the closest matches vote. That is time-series k-nearest-neighbour classification, the method behind the provincial forest pest early-warning model I built at the BC Ministry of Forests, applied here to synthetic satellite records. Closeness is measured with dynamic time warping, so two stands still match when the same disturbance started a year or two apart.</p>
-                  <p>Click a stand to see its record and the neighbours that voted. Then add haze and cloud and watch the accuracy fall: cleaning the imagery matters as much as the model.</p>
+                  <p>Click a stand to see its record and the neighbours that voted. The demo starts with some haze. Switch to clear or cloudy images and watch the accuracy change: cleaning the imagery matters as much as the model.</p>
                 </div>
                 <div class="demo-info">
                   <h4>In a real engagement</h4>
@@ -67,8 +67,8 @@
                   </div>
                   <div class="ctl"><span class="ctl-l">Image quality</span>
                     <div class="seg-row small" role="radiogroup" aria-label="Image quality">
-                      <button type="button" class="seg-btn is-on" data-noise="0" role="radio" aria-checked="true">Clear</button>
-                      <button type="button" class="seg-btn" data-noise="1" role="radio" aria-checked="false">Some haze</button>
+                      <button type="button" class="seg-btn" data-noise="0" role="radio" aria-checked="false">Clear</button>
+                      <button type="button" class="seg-btn is-on" data-noise="1" role="radio" aria-checked="true">Some haze</button>
                       <button type="button" class="seg-btn" data-noise="2" role="radio" aria-checked="false">Cloudy</button>
                     </div>
                   </div>

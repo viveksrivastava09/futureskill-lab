@@ -27,7 +27,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "30"  # keep in step with the ?v= number in index.html
+ASSET_V = "31"  # keep in step with the ?v= number in index.html
 # Says what the firm does, under the name in every header and footer. Keep in step with index.html.
 BRAND_TAG = "Forest, watershed and farm analytics"
 
@@ -619,7 +619,7 @@ def page(site, p, prev_p, next_p, related):
   <title>{title} | FutureSkill Lab</title>
   <meta name="description" content="{desc}">
   <meta name="author" content="Dr. Vivek Srivastava">
-  <meta name="theme-color" content="#f6f4ee">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="FutureSkill Lab">
@@ -766,7 +766,7 @@ def not_found(site):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | FutureSkill Lab</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f6f4ee">
+  <meta name="theme-color" content="#ffffff">
 {icons}
 </head>
 <body class="pp">
@@ -809,7 +809,7 @@ def data_page(site):
   <title>{title} | FutureSkill Lab</title>
   <meta name="description" content="{desc}">
   <meta name="author" content="Dr. Vivek Srivastava">
-  <meta name="theme-color" content="#f6f4ee">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FutureSkill Lab">
@@ -927,7 +927,7 @@ def section_page(site, slug, crumb, active, title, desc, kicker, lead, body, con
   <title>{title} | FutureSkill Lab</title>
   <meta name="description" content="{desc}">
   <meta name="author" content="Dr. Vivek Srivastava">
-  <meta name="theme-color" content="#f6f4ee">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FutureSkill Lab">
@@ -1339,7 +1339,7 @@ def service_page(site, s):
   <title>{title} | FutureSkill Lab</title>
   <meta name="description" content="{desc}">
   <meta name="author" content="Dr. Vivek Srivastava">
-  <meta name="theme-color" content="#f6f4ee">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FutureSkill Lab">

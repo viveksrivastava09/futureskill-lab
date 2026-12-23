@@ -289,7 +289,7 @@
     function pressure(md) { return md < 1.67 ? "Low" : md < 2.34 ? "Moderate" : "High"; }
 
     function render() {
-      var s = '<defs><pattern id="nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#efede7"/><line x1="0" y1="0" x2="0" y2="6" stroke="#d3d0c6" stroke-width="2"/></pattern></defs>';
+      var s = '<defs><pattern id="nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#eef1ef"/><line x1="0" y1="0" x2="0" y2="6" stroke="#cfd5d1" stroke-width="2"/></pattern></defs>';
       hexes.forEach(function (h) {
         var st = stats(h);
         s += '<path class="hx' + (h.id === selected ? " sel" : "") + (h.id === cursor ? " cur" : "") + '" data-id="' + h.id + '" d="' + hexPath(h.cx, h.cy, R - 1) + '" fill="' + fillFor(st) + '"/>';

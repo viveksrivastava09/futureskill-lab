@@ -198,8 +198,8 @@
     // One hue per species so the two maps never look alike: blue for the cold-adapted
     // beetle, orange for the warm-adapted aphid. Light = unsuitable, dark = highly suitable.
     var RAMPS = {
-      cold: [[236, 233, 223], [196, 216, 230], [118, 168, 205], [44, 108, 164], [14, 58, 108]],
-      warm: [[236, 233, 223], [245, 214, 172], [230, 150, 80], [186, 92, 26], [116, 50, 10]]
+      cold: [[230, 235, 232], [196, 216, 230], [118, 168, 205], [44, 108, 164], [14, 58, 108]],
+      warm: [[230, 235, 232], [245, 214, 172], [230, 150, 80], [186, 92, 26], [116, 50, 10]]
     };
     var ramp = RAMPS.cold;
     var legendBar = $(".lab-legend i");
