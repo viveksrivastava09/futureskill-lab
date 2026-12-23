@@ -1,7 +1,7 @@
 /* ==========================================================================
    FutureSkill Lab: the harvest twin (page: /digital-twin/, section #harvest)
    A synthetic 26,940 ha management unit run forward 100 years under two
-   plans with the same fires and the same beetle outbreak, so differences
+   plans with the same fires and the same beetle outbreaks, so differences
    come from the plans. Growth: Chapman-Richards. Harvest: area control,
    oldest first. Fire: stand-replacing, scaled to the chosen fire cycle.
    Every number is illustrative; see "How the model works" on the page.
@@ -16,7 +16,7 @@
   var W = 48, H = 30, N = W * H, CELL_HA = 20, SEED = 20261014, YEARS = 100;
   var A = [260, 380, 480], K = 0.028, C = 3.2, HM = [20, 27, 33];
   var NAT_DELAY = 6, PLANT_DELAY = 1;
-  var B_START = 10, B_END = 19, B_P = 0.12, B_AGE = 60;
+  var B_START = 10, B_LEN = 10, B_P = 0.12, B_AGE = 60;   // outbreaks of 10 years; dist.beetle is the years between starts (0 = none, 1000 = only one)
   var SALV_WIN = 5, SALV_REC = 0.7;
   var FIRE_MEAN = 10, FIRE_SPREAD = 0.8, FIRE_MAXN = 200;
   var C_PER_M3 = 0.4 * 1.3 * 0.5;
@@ -118,7 +118,7 @@
         i = fl[n]; age[i] = -NAT_DELAY; dead[i] = 0; ev[i] = 2; evY[i] = y; bh += CELL_HA;
       }
       var kh = 0;
-      if (dist.beetle && y >= B_START && y <= B_END) {
+      if (dist.beetle && y >= B_START && (y - B_START) % dist.beetle < B_LEN) {
         for (n = 0; n < nf; n++) {
           i = forest[n];
           if (pine[i] && age[i] >= B_AGE && mulberry32((SEED * 31 + i * 7919 + y * 104729) >>> 0)() < B_P) {
@@ -184,7 +184,7 @@
   function plan(p) {
     return { rot: +$("tw" + p + "Rot").value, regen: $("tw" + p + "Regen").value, salvage: $("tw" + p + "Salv").checked };
   }
-  function dist() { return { fire: +$("twFire").value, beetle: $("twBeetle").checked }; }
+  function dist() { return { fire: +$("twFire").value, beetle: +$("twBeetle").value }; }
 
   function ageClass(a) { return a <= 20 ? 0 : a <= 60 ? 1 : a <= 100 ? 2 : 3; }
   function shade(hex, f) {

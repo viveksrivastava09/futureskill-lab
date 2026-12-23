@@ -17,7 +17,7 @@
           <fieldset class="twin-box">
             <legend>Same for both plans</legend>
             <label class="ctl"><span class="ctl-l">Wildfire</span><select id="twFire"><option value="0">No fire</option><option value="300" selected>Fire cycle of 300 years</option><option value="150">Fire cycle of 150 years</option><option value="75">Fire cycle of 75 years</option></select></label>
-            <label class="twin-check"><input type="checkbox" id="twBeetle" checked> Mountain pine beetle outbreak in years 10 to 19</label>
+            <label class="ctl"><span class="ctl-l">Mountain pine beetle</span><select id="twBeetle"><option value="0">No outbreak</option><option value="1000">One outbreak, in years 10 to 19</option><option value="40" selected>An outbreak every 40 years</option><option value="30">An outbreak every 30 years</option></select></label>
           </fieldset>
             </div>
             <div class="twin-main">
@@ -72,10 +72,10 @@
                 <li><b>Harvest.</b> Area control: each year a plan harvests the forest area divided by its rotation age (17 stands a year at an 80-year rotation), oldest stands first, and only stands at or past rotation age. When too few stands are old enough, the harvest falls.</li>
                 <li><b>Regeneration.</b> Planted stands start growing after 1 year, natural regeneration after about 6. Salvaged stands follow the plan, like harvested stands. Burned stands, and beetle-killed stands left unsalvaged, regenerate naturally.</li>
                 <li><b>Wildfire.</b> Stand-replacing fires that spread in patches. The area burned each year is drawn at random so that, on average, an area equal to the whole unit burns once per fire cycle (the fire cycle of Van Wagner 1978, <i>Canadian Journal of Forest Research</i>).</li>
-                <li><b>Mountain pine beetle.</b> In years 10 to 19, each pine stand aged 60 or more has a 12% chance a year of being killed.</li>
+                <li><b>Mountain pine beetle.</b> The first outbreak runs from year 10 to 19, and later ones start 30 or 40 years apart, the return interval found in tree rings across B.C. and Alberta.<sup><a href="#src-12">12</a></sup> During an outbreak, each pine stand aged 60 or more has a 12% chance a year of being killed. That chance and the fixed timing are assumptions.</li>
                 <li><b>Salvage.</b> Beetle-killed stands can be harvested within 5 years of death, recovering 70% of their volume. Salvage counts toward the year's harvest area.</li>
                 <li><b>Carbon.</b> Tree volume &times; 0.4 t/m³ wood density &times; 1.3 for branches and foliage &times; 0.5 carbon fraction. Illustrative factors.</li>
-                <li><b>Same disturbance for both plans.</b> Fires and the outbreak come from fixed random numbers, so both plans burn in the same places and years. Only the plans differ.</li>
+                <li><b>Same disturbance for both plans.</b> Fires and outbreaks come from fixed random numbers, so both plans burn in the same places and years. Only the plans differ.</li>
               </ul>
             </details>
             <p class="twin-note">Synthetic landscape and illustrative parameters. This shows how a twin compares plans. It is not a provincial yield table, a timber supply review or a forecast.</p>

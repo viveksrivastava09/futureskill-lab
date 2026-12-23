@@ -1,7 +1,7 @@
 """Reference implementation of the forest twin simulation (must match assets/js/twin.js exactly).
 
 Run it with any Python 3 to print the landscape summary and the default
-scenario (fire cycle 150, beetle on, rotation 80, Plan B salvages). Pass a
+scenario (fire cycle 150, a beetle outbreak every 40 years, rotation 80, Plan B salvages). Pass a
 file path to also write the yearly series as JSON for comparison with
 window.FSLTwin.run() in the browser.
 """
@@ -16,7 +16,7 @@ A = [260.0, 380.0, 480.0]          # asymptotic volume, m3/ha (poor, medium, goo
 K, C = 0.028, 3.2                    # Chapman-Richards rate and shape
 HM = [20.0, 27.0, 33.0]
 NAT_DELAY, PLANT_DELAY = 6, 1
-B_START, B_END, B_P, B_AGE = 10, 19, 0.12, 60
+B_START, B_LEN, B_P, B_AGE = 10, 10, 0.12, 60   # dist["beetle"]: years between outbreak starts (0 = none, 1000 = only one)
 SALV_WIN, SALV_REC = 5, 0.7
 FIRE_MEAN, FIRE_SPREAD, FIRE_MAXN = 10, 0.8, 200
 C_PER_M3 = 0.4 * 1.3 * 0.5          # t C per m3 (illustrative)
@@ -135,7 +135,7 @@ def simulate(L, plan, dist, fires):
         for i in (fires[y] if fires else []):
             age[i] = -NAT_DELAY; dead[i] = 0.0; ev[i] = 2; evY[i] = y; bh += CELL_HA
         kh = 0
-        if dist["beetle"] and B_START <= y <= B_END:
+        if dist["beetle"] and y >= B_START and (y - B_START) % dist["beetle"] < B_LEN:
             for i in forest:
                 if pine[i] and age[i] >= B_AGE and mulberry32((SEED * 31 + i * 7919 + y * 104729) & M32)() < B_P:
                     dead[i] = vol(age[i], site[i]); deadY[i] = y; age[i] = -NAT_DELAY; ev[i] = 3; evY[i] = y; kh += CELL_HA
@@ -181,7 +181,7 @@ if __name__ == "__main__":
     print("MAI culmination age", best, "MAI medium", round(vol(best, 1) / best, 2), "m3/ha/yr")
     for s in range(3):
         print("site", s, "V60/80/100/120", [round(vol(a, s)) for a in (60, 80, 100, 120)])
-    d = {"fire": 150, "beetle": True}
+    d = {"fire": 150, "beetle": 40}
     A_ = {"rot": 80, "regen": "plant", "salvage": False}
     B_ = {"rot": 80, "regen": "plant", "salvage": True}
     _, ra, rb = run(A_, B_, d)

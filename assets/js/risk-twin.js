@@ -117,7 +117,7 @@
     if (mode === "beetle") {
       var a = at(sums(A.killed), year), b = at(sums(plan(1).B.killed), year), all = A.total / 0.8;
       return say(year < 0.5 ? "Four small patches of beetle attack to start with, too few to see from here. Press play." : S.plan === "fuel" ? "Year " + Math.round(year) + ": fuel breaks do not slow the beetle, so both forests lose the same pine." :
-        "Year " + Math.round(year) + ": with no action, " + Math.round(100 * a / all) + "% of the tall pine is dead. With crews finding " + S.det + "% of attacked trees, " + (100 * b / all < 1 ? "under 1" : Math.round(100 * b / all)) + "% is." );
+        "Year " + Math.round(year) + ": with no action, beetles have killed " + Math.round(100 * a / all) + "% of the tall pine. With crews finding " + S.det + "% of attacked trees, they have killed " + (100 * b / all < 1 ? "under 1" : Math.round(100 * b / all)) + "%." );
     }
     if (!fire[0]) return;
     var x = upTo(fire[0].ha, minute), y = upTo(fire[1].ha, minute);

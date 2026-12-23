@@ -1595,7 +1595,7 @@ a.project, a.project:hover { text-decoration: none; color: var(--text); }
 .rt-facts li { padding-top: 16px; border-top: 2px solid var(--text); }
 .rt-facts b { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 1.15rem + .6vw, 1.7rem); line-height: 1.15; margin-bottom: 8px; }
 .rt-facts span { color: var(--muted); font-size: 1rem; }
-.rt sup, .rt-facts sup, .rt-method sup { font-size: .8125rem; line-height: 0; }
+.rt sup, .rt-facts sup, .rt-method sup, .rt-hint sup, .rt-tab sup, .twin-method sup { font-size: .8125rem; line-height: 0; }
 .rt-gain { margin-top: 48px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 16px 40px; }
 .rt-gain h3 { font-size: 1.5rem; margin: 0; max-width: 14ch; }
 .rt-gain ul { list-style: none; margin: 0; padding: 0; }
@@ -1615,7 +1615,7 @@ a.project, a.project:hover { text-decoration: none; color: var(--text); }
 .rt-ask { margin: 32px 0 0; max-width: 72ch; }
 .rt-vs td { padding-right: 24px; }
 .rt-vs table { min-width: 640px; }
-#costs + .rt-vs td:nth-child(2) { white-space: nowrap; }
+#costs + .rt-vs td:nth-child(2), #stress + .rt-vs td:nth-child(2), #stress + .rt-vs td:nth-child(3) { white-space: nowrap; }
 .rt-method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(32px, 5vw, 72px); }
 .rt-method h3 { font-size: 1.15rem; margin: 0 0 4px; }
 .rt-method p { color: var(--muted); margin: 0 0 22px; font-size: 1rem; line-height: 1.6; }
