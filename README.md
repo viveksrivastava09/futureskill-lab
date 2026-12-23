@@ -18,7 +18,7 @@ It is a static site: plain HTML, CSS and JavaScript with no framework and no ser
 website/
 ├── index.html              the home page: featured project, five more projects, three sectors, a list of services, one live model
 ├── demos/                  the sector demos (built by tools/build_pages.py from tools/pages/demos.html)
-├── research/               funding, publications, figures, career path and partners
+├── research/               funding, publications, figures and partners
 │                           (built from tools/pages/research.html and tools/pages/career.html)
 ├── projects/               all projects (projects/index.html) and one page per project in projects/<slug>/
 │                           (all built by tools/build_pages.py)
@@ -38,9 +38,9 @@ website/
 ├── tools/twin_lidar.py     rebuilds the LiDAR layers in assets/media/twin/ from the public NRCan files
 ├── assets/
 │   ├── css/style.css       all styling
-│   ├── js/data.js          ALL CONTENT: projects, publications, grants, timeline, contact details
+│   ├── js/data.js          ALL CONTENT: projects, publications, grants, contact details
 │   ├── js/main.js          menu, reveal, videos and contact form on every main page; home page chart readout and climate model;
-│                           funding chart, publications and career path on the research page
+│                           funding chart and publications on the research page
 │   ├── js/cta.js           phones only: the "Book a free call" and "Email" bar at the bottom of the screen
 │   ├── js/covers.js        project covers: photo map with credits, then drawn illustrations (project pages and the projects list)
 │   ├── js/project.js       project pages: menu, "on this page" highlight, share and copy-citation buttons
@@ -68,10 +68,10 @@ Everything you would normally change is in **`assets/js/data.js`**, written as p
 - **Projects on the home page** are written into `index.html` by `tools/build_pages.py`, between the `build:work` markers, so change them there and never by hand. `HOME_CASE` is the large featured project and `ORDER_FIRST` sets which others follow, in order, on the home page and the projects page. The text comes from each project's `takeaway`.
 - **The featured chart** is one stand's Landsat record, held in `STAND_NBR` (one value a year from `STAND_FROM`). The values are rounded from the published watershed figure. To add a year, add a value to the list, then update the note and the "in 2025" and "Cut in 2026" labels in `stand_chart()` and `home_work()`.
 - **The phone action bar** is written by `cta_bar()` in `tools/build_pages.py`, between the `build:cta` markers on the home page and in the footer of every other page.
-- **Tools and research pages:** the sector demos, their track record and the "About these demos" note are in `tools/pages/demos.html`; the research figures and press list in `tools/pages/research.html`; teaching, service and partners in `tools/pages/career.html`. Grants, papers and the career path still come from `assets/js/data.js`. Rebuild after editing. Old home page links such as `/#watersheds` and `/#research` forward to the new pages.
+- **Tools and research pages:** the sector demos, their track record and the "About these demos" note are in `tools/pages/demos.html`; the research figures and press list in `tools/pages/research.html`; teaching, service and partners in `tools/pages/career.html`. Grants and papers still come from `assets/js/data.js`. Rebuild after editing. Old home page links such as `/#watersheds` and `/#research` forward to the new pages.
 - **Papers, grants and demos on project pages** are paired in the lists at the top of `tools/build_pages.py`. Project-page figures are listed in `FIGURES` there.
 - **Add a paper:** add a line to `publications`. Wrap species names in underscores to italicise them: `_Pinus contorta_`.
-- **Grants and timeline:** the same pattern.
+- **Grants:** the same pattern.
 - **Contact:** `emailUser` and `emailDomain` (split in two to slow down spam harvesters) and `bookingUrl`, which every "Book a free call" button opens.
 
 Keep the commas between blocks. If the page goes blank after an edit, a comma or quote is usually missing: undo the last change.
@@ -121,5 +121,5 @@ This is already set up and needs no changes.
 - One digital forest twin page (`/digital-twin/`), which replaced the separate digital forestry page in December 2026. It cites the Natural Resources Canada release of October 14, 2026 on the New Brunswick Strategic Innovation Centre in Digital Forestry and states that FutureSkill Lab is not part of that centre. The source link and project list are at `DF_SOURCE` and `DF_PROJECTS` in `tools/build_pages.py`.
 - An open data catalogue of 29 free public datasets for forests, watersheds, agriculture and climate in Canada.
 - An interactive species distribution model, all publications (searchable), a funding chart with a table view, and figures from published open-access papers.
-- About, career timeline, ways to work together and a contact form that prepares the message for the visitor's own email (email app, Gmail, Outlook on the web, or copy). No form data is stored.
+- About, ways to work together and a contact form that prepares the message for the visitor's own email (email app, Gmail, Outlook on the web, or copy). No form data is stored.
 - Keyboard navigation (including the maps), screen-reader labels, reduced-motion support and a mobile layout.

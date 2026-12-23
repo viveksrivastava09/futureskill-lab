@@ -1,6 +1,6 @@
 /* ==========================================================================
    FutureSkill Lab: site content
-   Edit this file to change projects, publications, grants and the timeline.
+   Edit this file to change projects, publications and grants.
    Everything here comes from Dr. Vivek Srivastava's CV and project records.
    ========================================================================== */
 
@@ -150,9 +150,11 @@ window.SITE = {
         "Overlaid those limits on the beetle's projected range to find where the beetle and its fungi match and where they part ways."
       ],
       outcome: [
-        "The models match the beetle's current range with a mean true skill statistic of 0.72-0.79 on validation data, where 1 is a perfect match and 0 is no better than chance. Scores like this can run high when validation records sit close to the ones used for fitting.",
+        "The models match the beetle's current range with a mean true skill statistic of 0.72-0.79 on validation data, where 1 is a perfect match and 0 is no better than chance. Beetle records were first thinned to about 110 km apart, then split at random, 70% to fit and 30% to check, three times for each of five background sets.",
+        "Every model scored above 0.80 on a separate 10% held back at random, but that is only 18 beetle records. Random splits don't show how well a model works in regions it has not seen.",
         "For the beetle alone, suitable habitat grows by about 180,000 km² by 2100 under SSP2-4.5 and by about 310,000 km² under SSP5-8.5, mostly to the north.",
-        "With the fungal limits added, outbreak range may contract in the US Rocky Mountains (Wyoming, Colorado and Utah) and in western boreal Alberta, and spread east into boreal jack pine may be more limited than expected.",
+        "With the fungal limits added, outbreak range may contract in the US Rocky Mountains (Wyoming, Colorado and Utah) and in western boreal Alberta, and spread east into boreal jack pine may be more limited than expected. This is a first assessment, not a validated forecast.",
+        "The heat limit drives most of that contraction and has field support. The cold limit comes from laboratory tests and is the weaker of the two.",
         "Manuscript in preparation with Allan Carroll (UBC) and the Canadian Forest Service. Related work was presented at IUFRO 2022 in Lisbon."
       ],
       tools: ["R", "biomod2", "Ensemble SDMs", "BioSIM", "ClimateNA", "ArcGIS Pro"]
@@ -370,20 +372,5 @@ window.SITE = {
     { years: "2023-25", funder: "BC Ministry of Forests", title: "Bark beetle, fire, drought and defoliator synergies", amount: 60000 },
     { years: "2023-25", funder: "BC Ministry of Forests", title: "Western balsam bark beetle dynamics", amount: 50000 },
     { years: "2018", funder: "Mitacs Globalink", title: "Computer-assisted risk models for forest invaders", amount: 7595 }
-  ],
-
-  /* ---------------------------------------------------------------- TIMELINE */
-  timeline: [
-    { years: "2026", title: "FutureSkill Lab Ltd. incorporated", org: "British Columbia, Canada", text: "The consulting practice (since 2025) becomes a B.C. corporation.", kind: "lab" },
-    { years: "2026-present", title: "Research Associate", org: "University of British Columbia", text: "Bark beetle outbreak modelling with Allan Carroll, and pest risk modelling for IRIS; course assistance and special lectures.", kind: "academic" },
-    { years: "2025-present", title: "Principal Consultant", org: "FutureSkill Lab", text: "Spatial ecology and geospatial analytics for provincial and research clients.", kind: "lab" },
-    { years: "2024-2025", title: "Adjunct Professor, Faculty of Forestry", org: "University of British Columbia", text: "Supervised a PhD candidate; assisted in Biotic Disturbances and Advanced Insect Ecology with special lectures.", kind: "academic" },
-    { years: "2023-2025", title: "Postdoctoral Research Scientist (part-time)", org: "Agriculture and Agri-Food Canada", text: "Prairie pest risk models, the national pest-cost estimate and the start of IRIS.", kind: "gov" },
-    { years: "2022-2025", title: "Research Climatologist & Data Analyst", org: "BC Ministry of Forests, Office of the Chief Forester", text: "BC Bark Beetle Data Hub and a forest pest early-warning model.", kind: "gov" },
-    { years: "2020-2023", title: "Postdoctoral Researcher", org: "University of British Columbia", text: "Dynamic outbreak models for mountain pine beetle and western spruce budworm. Honorary Research Associate, 2023-2024.", kind: "academic" },
-    { years: "2017-2020", title: "PhD, Forest Ecology & Applied Machine Learning", org: "University of British Columbia · bioSAFE", text: "Invasive forest pest risk models; visiting researcher at INRIA, France (2018).", kind: "academic" },
-    { years: "2013-2016", title: "Instructor, School of Agriculture", org: "Lovely Professional University, India", text: "Forest inventory, silviculture, ecology, remote sensing and GIS.", kind: "academic" },
-    { years: "2011-2013", title: "MTech, Remote Sensing & GIS (Forestry and Ecology)", org: "Indian Institute of Remote Sensing (ISRO)", text: "Graduated with distinction; ensemble invasion models in the eastern Himalayas.", kind: "academic" },
-    { years: "2007-2011", title: "BSc, Forestry", org: "H.N.B. Garhwal Central University, India", text: "First class.", kind: "academic" }
   ]
 };

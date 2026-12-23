@@ -27,7 +27,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "33"  # keep in step with the ?v= number in index.html
+ASSET_V = "34"  # keep in step with the ?v= number in index.html
 # Says what the firm does, under the name in every header and footer. Keep in step with index.html.
 BRAND_TAG = "Forest, watershed and farm analytics"
 
@@ -1023,12 +1023,12 @@ def research_page(site):
             '      <h2 class="sr-only" id="research-h">Funding, publications and figures</h2>\n'
             '      <div class="container">\n' + read_fragment("research.html") + "\n      </div>\n    </section>\n\n"
             '    <section class="section section-alt career-sec" id="career" aria-labelledby="career-h">\n'
-            '      <h2 class="sr-only" id="career-h">Career path, teaching and partners</h2>\n'
+            '      <h2 class="sr-only" id="career-h">Teaching, service and partners</h2>\n'
             + read_fragment("career.html") + "\n    </section>")
     return section_page(
         site, "research/", "Research", "research-page", "Research, funding and publications",
         "Research by Dr. Vivek Srivastava on forest and crop pests, invasions and spatial methods: %d peer-reviewed papers and an editorial, "
-        "competitive research funding, figures from published studies, career path and partners." % published,
+        "competitive research funding, figures from published studies, and partners." % published,
         "Evidence behind the work",
         "Peer-reviewed methods, used in operational tools. %d papers and an editorial, and about CAD $870,000 in competitive funding "
         "across six grants as principal or co-investigator." % published,

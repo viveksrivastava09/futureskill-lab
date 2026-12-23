@@ -427,35 +427,6 @@
     render();
   })();
 
-  /* -------------------------------------------------------------- timeline */
-  (function timeline() {
-    var host = $("#timeline");
-    var data = SITE.timeline || [];
-    if (!host) return;
-    var key = document.createElement("div");
-    key.className = "tl-key reveal";
-    key.innerHTML = '<span><i></i>FutureSkill Lab</span><span class="k-gov"><i></i>Government</span><span class="k-academic"><i></i>Academic</span>';
-    host.parentNode.insertBefore(key, host);
-    host.innerHTML = data.map(function (t) {
-      return '<li class="tl reveal ' + esc(t.kind) + '"><div class="tl-card"><span class="tl-years">' + esc(t.years) + "</span><h4>" + esc(t.title) + '</h4><div class="tl-org">' + esc(t.org) + "</div><p>" + esc(t.text) + "</p></div></li>";
-    }).join("");
-    // The six most recent roles show; earlier ones fold away
-    var SHOW = 6, items = $$(".tl", host), extra = items.slice(SHOW);
-    if (!extra.length) return;
-    extra.forEach(function (li) { li.hidden = true; });
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "show-more";
-    b.setAttribute("aria-expanded", "false");
-    b.textContent = "Show full career path";
-    host.parentNode.insertBefore(b, host.nextSibling);
-    b.addEventListener("click", function () {
-      var open = b.getAttribute("aria-expanded") === "true";
-      extra.forEach(function (li) { li.hidden = open; if (!open) li.classList.add("is-in"); });
-      b.setAttribute("aria-expanded", open ? "false" : "true");
-      b.textContent = open ? "Show full career path" : "Show less";
-    });
-  })();
-
   /* --------------------------------------------------------------- contact */
   (function contact() {
     var c = SITE.contact || {};
