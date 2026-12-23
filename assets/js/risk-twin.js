@@ -210,7 +210,7 @@
   function cost(o) { var c = { price: S.price, survey: S.survey, fell: S.fell, thin: S.thin, keep: S.keep, fight: S.fight, plant: S.plant, other: S.oth, disc: S.disc / 100, chance: S.cha / 100 }; for (var k in o) c[k] = o[k]; return c; }
 
   /* ------------------------------------------------------------- results */
-  var PART = [["prev", "Prevention: crews and fuel breaks", "#3f6fa3"], ["beetle", "Pine lost to beetle", "#c2572b"], ["burn", "Fire: timber, firefighting, replanting", "#e8ad45"], ["other", "Fire: homes, water, roads, power lines", "#2f6b4f"]];
+  var PART = [["prev", "Prevention: crews and fuel breaks", "#5a9d80"], ["beetle", "Pine lost to beetle", "#94303c"], ["burn", "Fire: timber, firefighting, replanting", "#212826"], ["other", "Fire: homes, water, roads, power lines", "#3f7390"]];
   function mean(p, f) { var a = res.fires[p]; return a.reduce(function (s, x) { return s + x[f]; }, 0) / a.length; }
   function results() {
     var c = cost(); C = M.costs(L, res, c); F20 = M.futures(res, C, c, 4000);

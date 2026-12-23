@@ -1278,10 +1278,10 @@ a.project, a.project:hover { text-decoration: none; color: var(--text); }
 .st-ax { fill: var(--faint); font: 400 14px var(--font-body); text-anchor: end; font-variant-numeric: tabular-nums; }
 .st-yr { text-anchor: middle; }
 .st-ln, .st-drop { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; }
-.st-drop { stroke: #9c3a26; }
-.st-end { fill: #9c3a26; stroke: #fff; stroke-width: 2; }
+.st-drop { stroke: #94303c; }
+.st-end { fill: #94303c; stroke: #fff; stroke-width: 2; }
 .st-lab { fill: var(--text); font: 600 15px var(--font-body); text-anchor: end; font-variant-numeric: tabular-nums; }
-.st-cut { fill: #9c3a26; }
+.st-cut { fill: #94303c; }
 .st-hover[hidden] { display: none; }
 .st-hover line { stroke: rgba(29, 38, 34, .4); stroke-width: 1; }
 .st-hover circle { fill: var(--text); stroke: #fff; stroke-width: 2; }
@@ -1572,9 +1572,9 @@ a.project, a.project:hover { text-decoration: none; color: var(--text); }
 .rt-pair figcaption { min-height: 2.8em; }
 .mini-chart .fig.rt-fig { height: 230px; }
 .fig .rt-ln { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
-.fig .rt-ln.a { stroke: #c2572b; }
+.fig .rt-ln.a { stroke: #94303c; }
 .fig .rt-ln.b { stroke: #1d2622; }
-.fig .rt-ln.c { stroke: #3f6fa3; stroke-dasharray: 7 4; }
+.fig .rt-ln.c { stroke: #3f8a6a; stroke-dasharray: 7 4; }
 .fig .rt-cross { fill: var(--bg); stroke: var(--text); stroke-width: 2; }
 .rt-break { margin: 14px 0 0; max-width: 78ch; }
 .rt-tab { margin-top: 28px; }

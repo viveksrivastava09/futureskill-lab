@@ -177,7 +177,7 @@
   var RAMP = ["#f0f1e6", "#a9c98c", "#5a9159", "#1b4630"];
   var RAMP_LBL = ["0-20 years", "21-60 years", "61-100 years", "Over 100 years"];
   var WATER = "#7fa9c9";
-  var EVC = { 1: "#3a7aa3", 2: "#9c3a26", 3: "#d08c2c", 4: "#3a7aa3" };
+  var EVC = { 1: "#3f7390", 2: "#1f2523", 3: "#a83a48", 4: "#3f7390" };
   var EVTXT = { 1: "Harvested", 2: "Burned", 3: "Killed by mountain pine beetle", 4: "Salvage harvested" };
   var fmt = function (v, d) { return v.toLocaleString("en-CA", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
 

@@ -119,10 +119,10 @@
     var ROWL = "ABCDEFGHIJ";
     // Three categorical hues (validated, all pairs) + neutral gray for "no disturbance"
     var CLS = {
-      beetle: { name: "Bark beetle", col: "#d08c2c" },
-      fire: { name: "Wildfire", col: "#9c3a26" },
-      harvest: { name: "Harvest", col: "#3a7aa3" },
-      stable: { name: "No disturbance", col: "#c9cec4", line: "#7b857e" }
+      beetle: { name: "Bark beetle", col: "#94303c" },
+      fire: { name: "Wildfire", col: "#212826" },
+      harvest: { name: "Harvest", col: "#4a829f" },
+      stable: { name: "No disturbance", col: "#cfd9d2", line: "#7b857e" }
     };
     var ORDER = ["beetle", "fire", "harvest", "stable"];
     var NOISE = [{ sd: 0.015, cloud: 0 }, { sd: 0.04, cloud: 0.06 }, { sd: 0.07, cloud: 0.16 }];
@@ -238,7 +238,7 @@
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     function fill(cell) {
       if (view === "truth") return CLS[cell.cls].col;
-      if (view === "err") return cell.pred === cell.cls ? "#e0e5e2" : "#a8382a";
+      if (view === "err") return cell.pred === cell.cls ? "#e0e5e2" : "#94303c";
       return CLS[cell.pred].col;
     }
     function render() {
@@ -259,7 +259,7 @@
       var html;
       if (view === "err") {
         var wrong = cells.filter(function (x) { return x.pred !== x.cls; }).length;
-        html = '<span class="lg-item"><i style="background:#a8382a"></i>✕ Mistake <b>' + wrong + '</b></span><span class="lg-item"><i class="lg-dim"></i>Correct <b>' + (cells.length - wrong) + "</b></span>";
+        html = '<span class="lg-item"><i style="background:#94303c"></i>✕ Mistake <b>' + wrong + '</b></span><span class="lg-item"><i class="lg-dim"></i>Correct <b>' + (cells.length - wrong) + "</b></span>";
       } else {
         var counts = { beetle: 0, fire: 0, harvest: 0, stable: 0 };
         cells.forEach(function (x) { counts[view === "truth" ? x.cls : x.pred]++; });
