@@ -27,7 +27,7 @@ import open_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.futureskilllab.ca/"
-ASSET_V = "32"  # keep in step with the ?v= number in index.html
+ASSET_V = "33"  # keep in step with the ?v= number in index.html
 # Says what the firm does, under the name in every header and footer. Keep in step with index.html.
 BRAND_TAG = "Forest, watershed and farm analytics"
 
@@ -141,7 +141,7 @@ FIG_WATERSHED = {
     "alt": "Line chart of one forest stand's Landsat NDVI and NBR from 1984 to 2026: values rise and hold steady, then fall sharply in 2026. Beside it, two Sentinel-2 images from 16 October 2026 show cleared ground inside the stand outline",
     "title": "A 2026 cut, caught by satellite",
     "text": "One forest stand on land next to the watershed. Its Landsat record shows four decades of regrowth and stable canopy. Then, in 2026, the normalized burn ratio (NBR) falls from 0.78 to 0.31 and NDVI from 0.87 to 0.51. Sentinel-2 images from October show the cleared ground. The portal keeps this record for every stand in and around the watershed.",
-    "note": "Landsat data courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2026.",
+    "note": "Made from public data, not from the client's records. Landsat data courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2026. Stand outline: Vegetation Resources Inventory, Province of British Columbia, Open Government Licence - British Columbia.",
 }
 FIG_IRIS = {
     "src": "assets/media/figs/iris-prairie-suitability-2050s.jpg", "w": 1200, "h": 900,
@@ -1018,7 +1018,7 @@ def demos_page(site):
 
 def research_page(site):
     pubs = site.get("publications", [])
-    published = sum(1 for p in pubs if isinstance(p.get("year"), int))
+    published = sum(1 for p in pubs if isinstance(p.get("year"), int) and not p["title"].startswith("Editorial"))
     body = ('    <section class="section" id="research" aria-labelledby="research-h">\n'
             '      <h2 class="sr-only" id="research-h">Funding, publications and figures</h2>\n'
             '      <div class="container">\n' + read_fragment("research.html") + "\n      </div>\n    </section>\n\n"
@@ -1027,11 +1027,11 @@ def research_page(site):
             + read_fragment("career.html") + "\n    </section>")
     return section_page(
         site, "research/", "Research", "research-page", "Research, funding and publications",
-        "Research by Dr. Vivek Srivastava on forest and crop pests, invasions and spatial methods: %d peer-reviewed papers, "
+        "Research by Dr. Vivek Srivastava on forest and crop pests, invasions and spatial methods: %d peer-reviewed papers and an editorial, "
         "competitive research funding, figures from published studies, career path and partners." % published,
         "Evidence behind the work",
-        "Peer-reviewed methods, used in operational tools. About CAD $870,000 in competitive funding across six grants as "
-        "principal or co-investigator.",
+        "Peer-reviewed methods, used in operational tools. %d papers and an editorial, and about CAD $870,000 in competitive funding "
+        "across six grants as principal or co-investigator." % published,
         body, "Need this kind of evidence behind a decision?",
         "I turn published methods into risk maps, forecasts and tools your team can use. The first call is free.",
         ["data.js", "main.js"])
@@ -1053,6 +1053,14 @@ def twin_page(site):
     cards = "".join(card(byid[i], "../projects/%s/" % byid[i]["slug"], "../") for i in DF_PROJECTS)
     part = (read_fragment("digital-twin.html").replace("{harvest}", read_fragment("harvest-twin.html").rstrip("\n") + "\n")
             .replace("{cards}", cards).replace("{nrcan}", esc(DF_SOURCE)))
+    # On phones these tables stack, so each cell carries its column's name.
+    def name_cells(m):
+        heads = re.findall(r'<th scope="col">(.*?)</th>', m.group(0))
+        def row(r):
+            k = iter(heads[1:])
+            return re.sub(r"<td>", lambda _: '<td data-th="%s">' % next(k), r.group(0))
+        return re.sub(r"<tr><th scope=\"row\">.*?</tr>", row, m.group(0), flags=re.S)
+    part = re.sub(r'<div class="table-wrap rt-tab rt-vs">.*?</table>', name_cells, part, flags=re.S)
     cut = part.index('    <section class="section rt-bill"')
     desc = ("Digital forest twins for governments, First Nations, companies and funders. Compare wildfire, bark beetle and harvest "
             "plans in 3D on real LiDAR, and see the cost of waiting.")
@@ -1100,19 +1108,21 @@ SERVICES = [
         "crumb": "Forest health and pest risk",
         "title": "Forest health and pest risk consulting",
         "kicker": "Forests",
-        "desc": "Bark beetle and defoliator risk models, outbreak early warning, disturbance and burn severity mapping, and forest health data hubs, in BC and across Canada.",
-        "summary": "Bark beetle and defoliator risk, outbreak early warning, disturbance and burn severity mapping, and forest health data hubs.",
+        "desc": "Bark beetle and defoliator risk models, outbreak early warning, treatment economics, disturbance mapping and forest health data hubs, in BC and across Canada.",
+        "summary": "Bark beetle and defoliator risk, outbreak early warning, treatment economics, disturbance mapping and forest health data hubs.",
         "lead": "Where will bark beetles, defoliators and fire hit next, and what is it worth doing about it? I build the risk models, maps and data hubs that forest health teams, licensees and communities use to plan surveys, treatments and salvage. From 2022 to 2025 I built this kind of system at the BC Ministry of Forests.",
         "offers": [
             ("Outbreak early warning & risk indices", "Machine-learning risk for bark beetles and defoliators, delivered to the planners who act on it."),
             ("Disturbance & change mapping", "What changed, where and when: beetles, fire, harvest and drought, from 40 years of satellite records."),
-            ("Wildfire risk & burn severity", "Fuel and fire-risk maps before the season, and burn severity (dNBR) maps after it, to plan salvage, recovery and replanting."),
             ("Climate range shifts & invasive species", "Where forest pests and invaders could establish under future climate scenarios."),
             ("Forest health data hubs & field apps", "Hubs, portals and Survey123 apps that join legacy records with new data streams."),
             ("Cumulative effects & reporting", "How beetles, fire, drought and defoliators interact, written up for provincial reporting."),
-            ("LiDAR forest inventory", "Tree height, canopy cover, basal area and volume from airborne LiDAR, calibrated with ground plots."),
-            ("Forest carbon & biomass", "Biomass and carbon maps from inventory plots, LiDAR and satellite data, to support carbon project baselines and monitoring. Analysis, not third-party verification."),
             ("Digital forest twins", 'Test harvest, reforestation, wildfire and pest plans in a model first. <a href="{base}digital-twin/">See the cost of waiting in 3D</a>'),
+        ],
+        "also": [
+            ("Wildfire risk & burn severity", "Fuel and fire-risk maps before the season, and burn severity (dNBR) maps after it, to plan salvage, recovery and replanting."),
+            ("LiDAR forest inventory", "Tree height, canopy cover, basal area and volume from airborne LiDAR, calibrated with ground plots. With Haitao Li, research partner."),
+            ("Forest carbon & biomass", "Biomass and carbon maps from inventory plots, LiDAR and satellite data, to support carbon project baselines and monitoring. Analysis, not third-party verification. With Enes Satir, research partner."),
         ],
         "questions": [
             "Which stands are most likely to be attacked next, and where should surveys go first?",
@@ -1139,11 +1149,13 @@ SERVICES = [
             ("Disturbance risk to source water", 'Fire, drought and insect risk mapped against intakes, reservoirs and streams. <a href="{base}digital-twin/">See fire and beetle in 3D</a>'),
             ("Hotspots & field watch lists", "Canopy loss and crown browning ranked by terrain and distance to water, so crews go where it matters."),
             ("Forest health portals for water managers", "Decades of records in one portal that staff use without GIS software."),
-            ("Urban & community tree canopy", "Canopy cover and change from LiDAR and high-resolution imagery, by neighbourhood, to track urban forest targets."),
-            ("Species-at-risk habitat", "Habitat suitability models and maps for species at risk, for environmental assessments and recovery planning."),
             ("Invasive plant early detection", "Risk maps that tell field crews where to survey first, along roads, streams and shorelines, before new invaders spread."),
             ("Repeatable annual updates", "Tested Python pipelines and manuals, so your team can run the update every year."),
             ("Reporting for boards & the public", "Plain-language summaries, story maps and briefings."),
+        ],
+        "also": [
+            ("Urban & community tree canopy", "Canopy cover and change from LiDAR and high-resolution imagery, by neighbourhood, to track urban forest targets. With Haitao Li, research partner."),
+            ("Species-at-risk habitat", "Habitat suitability models and maps for species at risk, for environmental assessments and recovery planning."),
         ],
         "questions": [
             "Where has canopy cover changed in our watershed since the 1980s?",
@@ -1161,18 +1173,20 @@ SERVICES = [
         "crumb": "Crop pest risk",
         "title": "Crop pest risk mapping and farm decision tools",
         "kicker": "Agriculture",
-        "desc": "Crop pest range forecasts, economic thresholds, spray decision tools, scouting apps and crop health maps for grower groups and agronomists across Canada.",
-        "summary": "Crop pest range forecasts, economic thresholds, spray decision tools, scouting apps and crop health maps.",
+        "desc": "Crop pest range forecasts, economic thresholds, spray decision tools, scouting apps and pest cost estimates for grower groups and agronomists across Canada.",
+        "summary": "Crop pest range forecasts, economic thresholds, spray decision tools, scouting apps and pest cost estimates.",
         "lead": "Which pests could reach your growing region, when to scout, and when a spray pays for itself. I build pest risk maps, threshold calculators and field reporting apps for grower commissions, agronomists and governments, drawing on research with Agriculture and Agri-Food Canada and Prairie crop commissions.",
         "offers": [
             ("Pest risk & range-expansion forecasts", "Which pests could reach your growing region, and when, under today's and future climates."),
             ("Thresholds & spray decision tools", "Economic thresholds built into tools agronomists use at the field edge."),
             ("Field scouting apps & live dashboards", "Bilingual Survey123 apps with privacy built in, feeding maps that update as reports arrive."),
+            ("Beneficial insect & biocontrol mapping", "Where natural enemies already keep pests in check, and where habitat is worth protecting."),
+            ("Economic impact & research ROI", "What pests cost, and where research and extension dollars return the most."),
+        ],
+        "also": [
             ("Drone crop health analysis", "Multispectral drone imagery turned into crop vigour and stress maps (NDVI, NDRE), from your own drone or a certified operator's flights."),
             ("Precision-ag management zones", "In-field zones from multi-year satellite vegetation, yield and soil data, ready for variable-rate plans with your agronomist."),
             ("Crop & climate risk mapping", "Where heat, drought and pest pressure are building across your acres, for growers, insurers and lenders."),
-            ("Beneficial insect & biocontrol mapping", "Where natural enemies already keep pests in check, and where habitat is worth protecting."),
-            ("Economic impact & research ROI", "What pests cost, and where research and extension dollars return the most."),
             ("Evidence for regulatory reviews", "Spatial evidence on pest pressure and alternatives, prepared for regulators and decision-makers."),
         ],
         "questions": [
@@ -1191,18 +1205,20 @@ SERVICES = [
         "crumb": "Species distribution modelling",
         "title": "Species distribution modelling and invasion risk maps",
         "kicker": "Modelling",
-        "desc": "Ensemble species distribution models for forest and crop pests, invasive species and species at risk, under future climate scenarios, with uncertainty mapped.",
-        "summary": "Ensemble models for pests, invaders and species at risk, under future climate scenarios, with uncertainty mapped.",
-        "lead": "Species distribution models show where a species can live and how climate change will move that range. I build ensemble models for pests, invaders and species at risk, test them on independent data, map the uncertainty and explain the results in plain language. This has been the core of my research since my master's work at the Indian Institute of Remote Sensing.",
+        "desc": "Ensemble species distribution models for forest and crop pests and invasive species, under today's and future climates, with the uncertainty mapped.",
+        "summary": "Ensemble models for forest and crop pests and invasive species, under future climate scenarios, with uncertainty mapped.",
+        "lead": "Species distribution models show where a species can live and how climate change will move that range. I build ensemble models for pests and invaders, test them on records kept out of the fitting, map the uncertainty and explain the results in plain language. This has been the core of my research since my master's work at the Indian Institute of Remote Sensing.",
         "offers": [
-            ("Ensemble models", "GLM, GAM, MARS, boosted regression trees, random forest and MaxEnt, combined and checked on validation data."),
+            ("Ensemble models", "GLM, GAM, MARS, boosted regression trees, random forest and MaxEnt, combined, and scored on records kept out of the fitting."),
             ("Climate range shifts", "Suitable range today and for 2011-2040, 2041-2070 and 2071-2100, under middle and high emissions scenarios."),
             ("Invasion risk maps", "Where an invader could arrive, establish and spread, including spread along road networks."),
             ("Niche shift tests", "Whether an invader's climate niche shifts between its native and invaded ranges, which decides how far a model can be trusted."),
             ("Physiological limits", "Heat and cold tolerance, and the limits of partner species, added to correlative models."),
-            ("Dynamic outbreak models", "Where outbreaks will be, year by year, and not only where a species could live."),
-            ("Species-at-risk habitat", "Habitat suitability models and maps for environmental assessments and recovery planning."),
+            ("Dynamic outbreak models", "Where outbreaks are most likely, year by year, and not only where a species could live."),
             ("Uncertainty you can see", "Where models and scenarios agree, and where they don't, mapped alongside the result."),
+        ],
+        "also": [
+            ("Species-at-risk habitat", "Habitat suitability models and maps for environmental assessments and recovery planning."),
         ],
         "questions": [
             "Where could this species establish in Canada, now and later this century?",
@@ -1221,18 +1237,20 @@ SERVICES = [
         "crumb": "Remote sensing",
         "title": "Remote sensing and satellite change detection",
         "kicker": "Earth observation",
-        "desc": "Landsat, Sentinel-2, LiDAR and drone data turned into canopy change, burn severity, forest inventory and crop health maps, with tested pipelines.",
-        "summary": "Landsat, Sentinel-2, LiDAR and drone data turned into canopy change, burn severity, inventory and crop health maps.",
-        "lead": "Forty years of free satellite records can show what changed, where and when. I turn Landsat, Sentinel-2, LiDAR and drone data into monitoring products: canopy change, burn severity, forest structure and crop health, built as tested pipelines your team can rerun every year.",
+        "desc": "Landsat, Sentinel-2, aerial photos and LiDAR turned into canopy change, disturbance and forest health maps, with tested pipelines your team can rerun.",
+        "summary": "Landsat, Sentinel-2, aerial photos and LiDAR turned into canopy change, disturbance and forest health maps.",
+        "lead": "Forty years of free satellite records can show what changed, where and when. I turn Landsat and Sentinel-2 images, aerial photos and LiDAR into monitoring products: canopy change, browning trees and disturbance history, built as tested pipelines your team can rerun every year.",
         "offers": [
             ("Satellite time series", "Vegetation and burn indices (NDVI, EVI, NBR) from Landsat and Sentinel-2 in Google Earth Engine, back to the 1980s."),
             ("Disturbance & change mapping", "What changed, where and when: beetles, fire, harvest and drought."),
-            ("Burn severity", "dNBR maps after a fire, to plan salvage, recovery and replanting."),
             ("Crown browning hotspots", "Stressed and dying trees picked out in colour-infrared aerial photos."),
-            ("LiDAR forest inventory", "Tree height, canopy cover, basal area and volume from airborne LiDAR, calibrated with ground plots."),
-            ("Urban & community tree canopy", "Canopy cover and change from LiDAR and high-resolution imagery, by neighbourhood."),
-            ("Drone crop health analysis", "Multispectral drone imagery turned into crop vigour and stress maps (NDVI, NDRE)."),
             ("Repeatable pipelines", "Tested Python code and manuals, so the update runs every year without starting over."),
+        ],
+        "also": [
+            ("Burn severity", "dNBR maps after a fire, to plan salvage, recovery and replanting."),
+            ("LiDAR forest inventory", "Tree height, canopy cover, basal area and volume from airborne LiDAR, calibrated with ground plots. With Haitao Li, research partner."),
+            ("Urban & community tree canopy", "Canopy cover and change from LiDAR and high-resolution imagery, by neighbourhood. With Haitao Li, research partner."),
+            ("Drone crop health analysis", "Multispectral drone imagery turned into crop vigour and stress maps (NDVI, NDRE)."),
         ],
         "questions": [
             "What changed in this forest or watershed, and when?",
@@ -1289,12 +1307,9 @@ SERVICE_PICS = {
     "gis-data-hubs-portals": ("cine/svc-data.jpg", 960, 420, "Satellite view of British Columbia with wildfire smoke spreading east across the mountains",
         'Wildfire smoke over British Columbia, 27 July 2017. Image: Jeff Schmaltz, <a href="https://commons.wikimedia.org/wiki/File:Smoke_and_fires_in_British_Columbia_(MODIS_2017-07-27).jpg" target="_blank" rel="noopener">NASA MODIS Land Rapid Response Team</a>, public domain. Cropped.'),
 }
-SERVICE_STEPS = [
-    ("Free 30-minute call.", "We agree on the decision the work has to support, the area and the data you already hold."),
-    ("Scope.", "A short written plan with deliverables, timeline and price, before any work starts."),
-    ("Model and build.", "Reproducible Python and R pipelines, validated and documented, then the maps, portal or tool."),
-    ("Hand over.", "Training, manuals and a refresh process your team owns."),
-]
+# Offers in a service's "also" list have no project on this site behind them yet, and the page says so.
+ALSO_NOTE = ("Newer offers. They use the same data and methods, but no project on this site covers them yet, so each one starts "
+             "with a small, scoped trial.")
 
 
 def service_page(site, s):
@@ -1314,7 +1329,10 @@ def service_page(site, s):
     cards = "".join(card(byid[i], "%sprojects/%s/" % (base, byid[i]["slug"]), base) for i in s["projects"])
     offers = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(n), t.format(base=base) if "<a " in t else esc(t)) for n, t in s["offers"])
     questions = "".join("<li>%s</li>" % esc(q) for q in s["questions"])
-    steps = "".join("<li><b>%s</b> %s</li>" % (esc(a), esc(b)) for a, b in SERVICE_STEPS)
+    also = ""
+    if s.get("also"):
+        also = ('\n        <h3 class="svc-also-h">Also possible</h3>\n        <p class="svc-also-p">%s</p>\n        <dl class="offers-also svc-also">%s</dl>'
+                % (ALSO_NOTE, "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(n), esc(t)) for n, t in s["also"])))
     tools = "".join("<span>%s</span>" % esc(t) for t in s["tools"])
     dhref, dname, dtext = s["demo"]
     pic = SERVICE_PICS[s["slug"]]
@@ -1384,7 +1402,7 @@ def service_page(site, s):
     <div class="container df-body">
       <section class="pp-sec" aria-labelledby="offer-h">
         <h2 id="offer-h">What you can get</h2>
-        <ul class="df-layers">{offers}</ul>
+        <ul class="df-layers">{offers}</ul>{also}
       </section>
 
       <div class="df-two">
@@ -1393,16 +1411,12 @@ def service_page(site, s):
         <ul class="pp-outcomes">{questions}</ul>
       </section>
 
-      <section class="pp-sec" aria-labelledby="steps-h">
-        <h2 id="steps-h">How a project runs</h2>
-        <ol class="pp-steps">{steps}</ol>
-      </section>
-      </div>
-
       <section class="pp-sec" aria-labelledby="who-h">
         <h2 id="who-h">Who it is for</h2>
         <p>{who}</p>
+        <p>It starts with a free call. Then you get a written plan with the deliverables, timeline and price before any work begins. <a href="{base}#run">How a project runs</a></p>
       </section>
+      </div>
 
       <section class="pp-sec" aria-labelledby="tools-h">
         <h2 id="tools-h">Methods and tools</h2>
@@ -1453,26 +1467,35 @@ def service_page(site, s):
 </html>
 """.format(title=esc(s["title"]), desc=esc(s["desc"]), url=esc(url), site=SITE_URL, icons=ICONS.format(base=base, v=ASSET_V),
            ld=ld_json, header=header(base, booking, active="services"), base=base, crumb=esc(s["crumb"]), kicker=esc(s["kicker"]),
-           lead=esc(s["lead"]), book_btn=book_btn, offers=offers, questions=questions, steps=steps, who=esc(s["who"]), tools=tools,
+           lead=esc(s["lead"]), book_btn=book_btn, offers=offers, also=also, questions=questions, who=esc(s["who"]), tools=tools,
            extra=extra, dhref=dhref, dname=esc(dname), dtext=esc(dtext), cards=cards, others=others,
            footer=footer(base, ORDERED), v=ASSET_V, pic=pic[0], pic_w=pic[1], pic_h=pic[2], pic_alt=esc(pic[3]), pic_cap=pic[4])
+
+
+LEAD_SERVICES = ["forest-health-pest-risk", "watershed-forest-monitoring", "crop-pest-risk"]
 
 
 def services_index(site):
     def pic(slug):
         f, w, h = SERVICE_PICS[slug][:3]
         return '<img src="../assets/media/%s" alt="" width="%d" height="%d" loading="lazy">' % (f.replace("-1600.jpg", "-800.jpg"), w, h)
-    items = "".join(
-        '<li><a href="%s/">%s<b>%s</b><span>%s</span><i>Read more <span aria-hidden="true">→</span></i></a></li>'
-        % (esc(s["slug"]), pic(s["slug"]), esc(s["title"]), esc(s["summary"])) for s in SERVICES)
-    items += ('<li class="svc-wide"><a href="../digital-twin/"><b>Digital forest twins</b><span>Test harvest, reforestation, wildfire and pest '
-              'plans in a model first, with growth and yield, disturbance and carbon.</span><i>Read more <span aria-hidden="true">→</span></i></a></li>')
+    def item(s):
+        return ('<li><a href="%s/">%s<b>%s</b><span>%s</span><i>Read more <span aria-hidden="true">→</span></i></a></li>'
+                % (esc(s["slug"]), pic(s["slug"]), esc(s["title"]), esc(s["summary"])))
+    byslug = {s["slug"]: s for s in SERVICES}
+    lead = "".join(item(byslug[x]) for x in LEAD_SERVICES)
+    more = "".join(item(s) for s in SERVICES if s["slug"] not in LEAD_SERVICES)
+    more += ('<li class="svc-wide"><a href="../digital-twin/"><b>Digital forest twins</b><span>Test harvest, reforestation, wildfire and pest '
+             'plans in a model first. A working demo you can try, and a pilot to test it against your own records.</span>'
+             '<i>Read more <span aria-hidden="true">→</span></i></a></li>')
     body = ('    <section class="section" aria-labelledby="svc-h">\n      <div class="container">\n'
-            '        <h2 class="sr-only" id="svc-h">All services</h2>\n'
+            '        <h2 class="svc-h" id="svc-h">Three places to start</h2>\n'
+            '        <ul class="svc-list svc-lead">%s</ul>\n'
+            '        <h2 class="svc-h" id="svc-m">The methods behind them, also available on their own</h2>\n'
             '        <ul class="svc-list">%s</ul>\n'
             '        <p class="svc-ways">Every service can start small, with a rapid risk assessment or a pilot, or grow into a full platform. '
             'See <a href="../#engage">ways to work together</a>.</p>\n'
-            '      </div>\n    </section>' % items)
+            '      </div>\n    </section>' % (lead, more))
     return section_page(
         site, "services/", "Services", "services-page", "Geospatial consulting services for forests, watersheds and farms",
         "Forest health and pest risk, watershed monitoring, crop pest risk, species distribution modelling, remote sensing, "
@@ -1557,7 +1580,7 @@ def home_work(site):
         '<div class="case-plot" role="img" aria-label="%s">%s%s'
         '<div class="case-chip"><img src="assets/media/figs/watershed-stand-2026.jpg" alt="" width="341" height="339" loading="lazy"></div></div>'
         '<p class="case-note">Normalized burn ratio from Landsat, one value each summer. It falls when canopy is lost. The image shows the stand, outlined in '
-        'yellow, on 16 October 2026; it is on land next to the watershed. Landsat data courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2026.</p>'
+        'yellow, on 16 October 2026; it is on land next to the watershed. Made from public data, not from the client\'s records. Landsat data courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data 2026. Stand outline: Vegetation Resources Inventory, Province of British Columbia, Open Government Licence - British Columbia.</p>'
         '</figure>'
         '<div class="case-txt">'
         '<p class="case-top">%s<span class="years">%s</span></p>'

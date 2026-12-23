@@ -307,6 +307,7 @@
   })(k);
   $("rtForm").addEventListener("submit", function (e) { e.preventDefault(); });
   $("cReset").addEventListener("click", function () { for (var k in DEF) S[k] = DEF[k]; write(); changed("lam"); });
+  $("cAlb").addEventListener("click", function () { for (var k in DEF) S[k] = DEF[k]; S.det = 40; write(); changed("det"); $("rBig").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); });
   write();
   var rz = null, lastW = 0; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { var w = $("rPine").clientWidth; if (res && w !== lastW) { lastW = w; drawPine(); drawEven(); } }, 150); });
 

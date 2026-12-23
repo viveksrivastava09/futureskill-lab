@@ -16,7 +16,7 @@ It is a static site: plain HTML, CSS and JavaScript with no framework and no ser
 
 ```
 website/
-├── index.html              the home page: featured project, five more projects, three sectors, six services, one live model
+├── index.html              the home page: featured project, five more projects, three sectors, a list of services, one live model
 ├── demos/                  the sector demos (built by tools/build_pages.py from tools/pages/demos.html)
 ├── research/               funding, publications, figures, career path and partners
 │                           (built from tools/pages/research.html and tools/pages/career.html)
@@ -64,11 +64,11 @@ Everything you would normally change is in **`assets/js/data.js`**, written as p
 
 - **Add a project:** copy an existing `{ ... }` block in `projects`, change the text, give it its own `id` and `slug` (the page address, lowercase words joined by hyphens), and set `status` to `"current"` or `"completed"`. `sectors` sets the sector tags on its page and which related projects it lists. Every project needs a `takeaway`: one or two plain sentences with the result, shown first on its page in the "In short" box (the build stops if it is missing). Optional: `numbers`, up to three real key figures shown under the takeaway, and `image`, a crop of a real study figure used as the cover instead of the illustration. Then rebuild.
 - **The line under the company name** ("Forest, watershed and farm analytics") is `BRAND_TAG` in `tools/build_pages.py` and appears twice in `index.html` (header and footer). Change all three together.
-- **Service pages** (`/services/` and one page per service) come from the `SERVICES` list in `tools/build_pages.py`. Each page exists so a search for that service lands on a page about exactly that. Keep every offer true and already on the site, keep `desc` to 160 characters (the build stops if it is longer), and list the project ids that prove the service. If you add or rename a service, also update `hasOfferCatalog` in the JSON-LD at the top of `index.html` and the links in the home page services and sector films. The picture and credit on each service page are in `SERVICE_PICS`.
+- **Service pages** (`/services/` and one page per service) come from the `SERVICES` list in `tools/build_pages.py`. `offers` are backed by a project on this site; `also` holds newer offers that are not, and the page says so. When a project covers one, move its line from `also` to `offers`. Each page exists so a search for that service lands on a page about exactly that. Keep every offer true and already on the site, keep `desc` to 160 characters (the build stops if it is longer), and list the project ids that prove the service. If you add or rename a service, also update `hasOfferCatalog` in the JSON-LD at the top of `index.html` and the links in the home page services and sector films. The picture and credit on each service page are in `SERVICE_PICS`.
 - **Projects on the home page** are written into `index.html` by `tools/build_pages.py`, between the `build:work` markers, so change them there and never by hand. `HOME_CASE` is the large featured project and `ORDER_FIRST` sets which others follow, in order, on the home page and the projects page. The text comes from each project's `takeaway`.
 - **The featured chart** is one stand's Landsat record, held in `STAND_NBR` (one value a year from `STAND_FROM`). The values are rounded from the published watershed figure. To add a year, add a value to the list, then update the note and the "in 2025" and "Cut in 2026" labels in `stand_chart()` and `home_work()`.
 - **The phone action bar** is written by `cta_bar()` in `tools/build_pages.py`, between the `build:cta` markers on the home page and in the footer of every other page.
-- **Tools and research pages:** the sector demos, their service lists and the "About these demos" note are in `tools/pages/demos.html`; the research figures and press list in `tools/pages/research.html`; teaching, service and partners in `tools/pages/career.html`. Grants, papers and the career path still come from `assets/js/data.js`. Rebuild after editing. Old home page links such as `/#watersheds` and `/#research` forward to the new pages.
+- **Tools and research pages:** the sector demos, their track record and the "About these demos" note are in `tools/pages/demos.html`; the research figures and press list in `tools/pages/research.html`; teaching, service and partners in `tools/pages/career.html`. Grants, papers and the career path still come from `assets/js/data.js`. Rebuild after editing. Old home page links such as `/#watersheds` and `/#research` forward to the new pages.
 - **Papers, grants and demos on project pages** are paired in the lists at the top of `tools/build_pages.py`. Project-page figures are listed in `FIGURES` there.
 - **Add a paper:** add a line to `publications`. Wrap species names in underscores to italicise them: `_Pinus contorta_`.
 - **Grants and timeline:** the same pattern.
@@ -115,7 +115,7 @@ This is already set up and needs no changes.
 
 - A home page that leads with the work: an opening film, four key figures, a featured project with its own satellite record as a chart, and five more projects.
 - Three sector films (forests, watersheds, agriculture), each with a question, a services link and a demo link.
-- Six services, each linked to the projects that used it, with a page for each main service.
+- A short list of services, each linked to the projects that used it, with a page for each main service.
 - **Try the tools**, one tab per sector, all on synthetic data: a forest disturbance classifier, a watershed canopy explorer and farm pest decision tools.
 - 12 projects with their own pages: the challenge, the work, outcomes, tools, research funding, papers with DOI links, figures and related projects, each with its own search engine metadata.
 - One digital forest twin page (`/digital-twin/`), which replaced the separate digital forestry page in December 2026. It cites the Natural Resources Canada release of October 14, 2026 on the New Brunswick Strategic Innovation Centre in Digital Forestry and states that FutureSkill Lab is not part of that centre. The source link and project list are at `DF_SOURCE` and `DF_PROJECTS` in `tools/build_pages.py`.

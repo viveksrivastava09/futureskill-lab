@@ -59,7 +59,7 @@
           <h2 id="bill-h">Four plans, the same beetles, the same fires, one total</h2>
           <p>Every plan meets the same beetle outbreak, starting now, and the same 100 simulated fires. Change any number and the page works it out again.</p>
         </header>
-        <noscript><p class="rt-big">With the starting values, doing nothing costs about $11.3 million over 20 years. Finding and felling beetle trees early costs about $4.3 million, prevention included. These are estimates for a simulated forest.</p><p>The calculator needs JavaScript. The method and sources are below.</p></noscript>
+        <noscript><p class="rt-big">With the starting values, doing nothing costs about $11.3 million over 20 years. Finding and felling beetle trees early costs about $4.3 million, prevention included, or about $8.9 million if control works only as well as it did in Alberta. These are estimates for a simulated forest.</p><p>The calculator needs JavaScript. The method and sources are below.</p></noscript>
         <div class="rt-bill-grid">
           <form class="rt-ctl" id="rtForm" aria-label="Assumptions">
             <h3>Beetle</h3>
@@ -96,6 +96,7 @@
           <div class="rt-res" id="rtRes" aria-busy="true">
             <p class="rt-big" id="rBig" aria-live="polite">Burning 100 test fires under four plans.</p>
             <p class="rt-sub" id="rSub"></p>
+            <div class="rt-alb"><p>The starting plan is probably too hopeful. It cuts tree deaths by 93%, where a study of Alberta's program estimated 79%.<sup><a href="#src-13">13</a></sup> At Alberta's level, with everything else at its starting value, finding and felling costs about $8.9 million and the combined plan about $9.9 million. Both still cost less than doing nothing.</p><button type="button" class="btn btn-ghost btn-small" id="cAlb">Try Alberta's level</button></div>
             <div class="rt-prog" id="rProg"><i></i></div>
             <figure class="rt-bars">
               <figcaption>Estimated cost over 20 years, million dollars today</figcaption>
@@ -144,7 +145,8 @@
           <li><b>About $80 million</b><span>put into treating 11,246 hectares of Crown land in B.C. to lower wildfire risk since 2019, roughly $7,100 a hectare.<sup><a href="#src-3">3</a></sup></span></li>
           <li><b>Up to $50 million</b><span>in federal support announced in October 2026 for a digital forestry centre in New Brunswick, conditional on final approval. FutureSkill Lab is not part of that centre.<sup><a href="#src-7">7</a></sup></span></li>
         </ul>
-        <h3 class="rt-h3">What each funder can ask it</h3>
+        <details class="rt-fold" data-wide>
+          <summary><h3>What each funder can ask it</h3><span>Seven kinds of funder, from provinces to insurers</span></summary>
         <div class="table-wrap rt-tab rt-who">
           <table>
             <thead><tr><th scope="col">If you are</th><th scope="col">The question you have to answer</th><th scope="col">What the twin puts in front of you</th></tr></thead>
@@ -159,6 +161,7 @@
             </tbody>
           </table>
         </div>
+        </details>
         <div class="rt-gain">
           <h3>What every funder gets</h3>
           <ul>
@@ -187,7 +190,8 @@
           <li><b>Compare plans</b><p>Run your plans with your unit costs, hundreds of fires and several beetle futures, including the plan to do nothing.</p><small>You keep: a ranked list of plans and a one-page brief for decision makers.</small></li>
           <li><b>Hand over</b><p>A portal your staff can run, with code, a manual, training and a yearly update from new surveys.</p><small>You keep: the working twin and everything needed to run it.</small></li>
         </ol>
-        <h3 class="rt-h3">What changes between this demo and your twin</h3>
+        <details class="rt-fold">
+          <summary><h3>What changes between this demo and your twin</h3><span>Eight layers, side by side</span></summary>
         <div class="table-wrap rt-tab rt-vs">
           <table>
             <thead><tr><th scope="col">Layer</th><th scope="col">This demo</th><th scope="col">A twin for a real decision</th></tr></thead>
@@ -203,12 +207,53 @@
             </tbody>
           </table>
         </div>
+        </details>
       </div>
     </section>
 
     <section class="section section-alt rt-how" id="method" aria-labelledby="how-h">
       <div class="container">
-        <header class="section-head"><p class="kicker">The science</p><h2 id="how-h">How the model works</h2><p>The code is open to read in your browser, and a separate version written in Python gives the same results.</p></header>
+        <header class="section-head"><p class="kicker">The science</p><h2 id="how-h">How far you can trust it</h2><p>What is tested, what is not, and what changes if the assumptions are wrong. The method, costs and sources open below the tables.</p></header>
+        <h3 class="rt-h3" id="tested">What is tested and what is not</h3>
+        <div class="table-wrap rt-tab rt-vs">
+          <table>
+            <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">What that rests on</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fire spread and intensity</th><td>Published and tested</td><td>Canada's national fire behaviour system.<sup><a href="#src-1">1</a></sup> This code reproduces its test cases to within 0.04%.</td></tr>
+              <tr><th scope="row">Fire growth over the land</th><td>Published method</td><td>Minimum travel time.<sup><a href="#src-6">6</a></sup> This version has not been compared with mapped fires.</td></tr>
+              <tr><th scope="row">Beetle-killed trees as fuel</th><td>Evidence is mixed</td><td>The fuel types follow B.C.'s rules,<sup><a href="#src-4">4</a></sup> and fires in B.C. have spread faster in recently killed pine.<sup><a href="#src-5">5</a></sup> A study of the western United States found that beetle-hit forest did not burn more than expected.<sup><a href="#src-14">14</a></sup> With this effect switched off, no action costs $10.9 million instead of $11.3 million.</td></tr>
+              <tr><th scope="row">Outbreak length and timing</th><td>Fits published history</td><td>One outbreak, with about 10 years of heavy attack.<sup><a href="#src-12">12</a></sup> When the next one starts is not predicted.</td></tr>
+              <tr><th scope="row">How far beetles fly</th><td>Simplified</td><td>Most land close by, as in Alberta, where the middle distance was about 60 m. There, 5% went nearly 5 km or further,<sup><a href="#src-15">15</a></sup> which this demo leaves out.</td></tr>
+              <tr><th scope="row">Growth rate, arrivals and share of pine killed</th><td>My assumptions</td><td>Growth of 2.2 times a year, beetles arriving from outside, and up to 80% of tall pine volume killed. All three vary widely between places and years.</td></tr>
+              <tr><th scope="row">What early felling achieves</th><td>Probably too hopeful</td><td>A study of Alberta's program estimated that control cut tree deaths by 79%, with a range of 58% to 89%.<sup><a href="#src-13">13</a></sup> The starting plan here cuts them by 93%. If crews find 40% of attacked trees, not 50%, the cut here is also 79%, and early felling costs $8.9 million.</td></tr>
+              <tr><th scope="row">Pine share, volume, trees killed by fire</th><td>My simplifications</td><td>Simple formulas, not checked against field plots.</td></tr>
+              <tr><th scope="row">The whole model</th><td>Not validated</td><td>It has not been run against a past outbreak or fire season. That is stage 2 of a <a href="#pilot">pilot</a>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="rt-fold" id="stress" data-wide>
+          <summary><h3>What if the beetle assumptions are wrong?</h3><span>Eight changes, and whether acting early still pays</span></summary>
+        <div class="table-wrap rt-tab rt-vs">
+          <table>
+            <thead><tr><th scope="col">If this changes</th><th scope="col">No action</th><th scope="col">Find and fell</th><th scope="col">Is acting early still cheaper?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nothing, starting values</th><td>$11.3 million</td><td>$4.3 million</td><td>Yes</td></tr>
+              <tr><th scope="row">Crews find 60% of attacked trees, not 50%</th><td>$11.3 million</td><td>$2.8 million</td><td>Yes</td></tr>
+              <tr><th scope="row">Crews find 40%</th><td>$11.3 million</td><td>$8.9 million</td><td>Yes, but by much less</td></tr>
+              <tr><th scope="row">Crews find 30%</th><td>$11.3 million</td><td>$15.7 million</td><td><b>No</b></td></tr>
+              <tr><th scope="row">Beetles triple each year</th><td>$12.4 million</td><td>$18.8 million</td><td><b>No</b></td></tr>
+              <tr><th scope="row">Twice as many beetles arrive from outside</th><td>$11.6 million</td><td>$7.5 million</td><td>Yes, but by less</td></tr>
+              <tr><th scope="row">Three times as many arrive</th><td>$11.8 million</td><td>$10.6 million</td><td>Only just</td></tr>
+              <tr><th scope="row">Ten times as many arrive</th><td>$12.3 million</td><td>$23.1 million</td><td><b>No</b></td></tr>
+              <tr><th scope="row">The outbreak never takes off</th><td>$1.0 million</td><td>$1.5 million</td><td><b>No</b>, the plan is then like insurance you did not need</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </details>
+        <p class="rt-odds"><b>What if an outbreak never comes?</b> This page assumes one is starting now. Where an outbreak is only possible, acting early still pays on average once its chance over the 20 years is above about 7%. If control works only as well as in Alberta, that rises to about 16%. Below that, the surveys and felling cost more than they save. This weighs the first and last rows of the table by the chance of an outbreak, and it is an estimate like every other figure here.</p>
+        <p class="rt-hint">In western Alberta, ground crews found about 65% of attacked trees in years with few beetles arriving, and as few as 40% in years with many.<sup><a href="#src-10">10</a></sup> The starting value of 50% sits between the two. Changing one value at a time, acting early stops paying once crews find fewer than about 36%, or once beetles grow more than about 2.6 times a year. Those are the first two numbers a pilot should measure.</p>
+        <details class="rt-fold" id="steps">
+          <summary><h3>How each part works</h3><span>Landscape, beetle, fuels, fire, costs and what it leaves out</span></summary>
         <div class="rt-method">
           <div>
             <h3>Landscape</h3>
@@ -227,45 +272,12 @@
             <h3>What it leaves out</h3>
             <p>Trees do not grow back over the 20 years. Cold winters, which can end an outbreak, are not simulated. Fires do not throw embers ahead or change with the hour, and their behaviour in fuel breaks is simplified. Salvage income is not counted, so the loss from doing nothing is somewhat high where dead trees could still be sold.</p>
             <h3>How it was checked</h3>
-            <p>The fire equations reproduce published test cases from the Canadian Forest Service to within 0.04%. The whole model was written twice, in JavaScript and Python, and the two agree. That shows the code does what it should. It does not show that the forecast is right: the model has not been compared with a real outbreak. <a href="#tested">See what is tested and what is not</a>.</p>
+            <p>The code is open to read in your browser. The fire equations reproduce published test cases from the Canadian Forest Service to within 0.04%. The whole model was written twice, in JavaScript and Python, and the two agree. That shows the code does what it should. It does not show that the forecast is right: the model has not been compared with a real outbreak. <a href="#tested">See what is tested and what is not</a>.</p>
           </div>
         </div>
-        <h3 class="rt-h3" id="tested">What is tested and what is not</h3>
-        <div class="table-wrap rt-tab rt-vs">
-          <table>
-            <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">What that rests on</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Fire spread and intensity</th><td>Published and tested</td><td>Canada's national fire behaviour system.<sup><a href="#src-1">1</a></sup> This code reproduces its test cases to within 0.04%.</td></tr>
-              <tr><th scope="row">Fire growth over the land</th><td>Published method</td><td>Minimum travel time.<sup><a href="#src-6">6</a></sup> This version has not been compared with mapped fires.</td></tr>
-              <tr><th scope="row">Beetle-killed trees as fuel</th><td>Evidence is mixed</td><td>The fuel types follow B.C.'s rules,<sup><a href="#src-4">4</a></sup> and fires in B.C. have spread faster in recently killed pine.<sup><a href="#src-5">5</a></sup> A study of the western United States found that beetle-hit forest did not burn more than expected.<sup><a href="#src-14">14</a></sup> With this effect switched off, no action costs $10.9 million instead of $11.3 million.</td></tr>
-              <tr><th scope="row">Outbreak length and timing</th><td>Fits published history</td><td>One outbreak, with about 10 years of heavy attack.<sup><a href="#src-12">12</a></sup> When the next one starts is not predicted.</td></tr>
-              <tr><th scope="row">How far beetles fly</th><td>Simplified</td><td>Most land close by, as in Alberta, where the middle distance was about 60 m. There, 5% went nearly 5 km or further,<sup><a href="#src-15">15</a></sup> which this demo leaves out.</td></tr>
-              <tr><th scope="row">Growth rate, arrivals and share of pine killed</th><td>My assumptions</td><td>Growth of 2.2 times a year, beetles arriving from outside, and up to 80% of tall pine volume killed. All three vary widely between places and years.</td></tr>
-              <tr><th scope="row">What early felling achieves</th><td>Probably too hopeful</td><td>A study of Alberta's program estimated that control cut tree deaths by 79%, with a range of 58% to 89%.<sup><a href="#src-13">13</a></sup> The starting plan here cuts them by 93%. If crews find 40% of attacked trees, not 50%, the cut here is also 79%, and early felling costs $8.9 million.</td></tr>
-              <tr><th scope="row">Pine share, volume, trees killed by fire</th><td>My simplifications</td><td>Simple formulas, not checked against field plots.</td></tr>
-              <tr><th scope="row">The whole model</th><td>Not validated</td><td>It has not been run against a past outbreak or fire season. That is stage 2 of a <a href="#pilot">pilot</a>.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h3 class="rt-h3" id="stress">What if the beetle assumptions are wrong?</h3>
-        <div class="table-wrap rt-tab rt-vs">
-          <table>
-            <thead><tr><th scope="col">If this changes</th><th scope="col">No action</th><th scope="col">Find and fell</th><th scope="col">Is acting early still cheaper?</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Nothing, starting values</th><td>$11.3 million</td><td>$4.3 million</td><td>Yes</td></tr>
-              <tr><th scope="row">Crews find 60% of attacked trees, not 50%</th><td>$11.3 million</td><td>$2.8 million</td><td>Yes</td></tr>
-              <tr><th scope="row">Crews find 40%</th><td>$11.3 million</td><td>$8.9 million</td><td>Yes, but by much less</td></tr>
-              <tr><th scope="row">Crews find 30%</th><td>$11.3 million</td><td>$15.7 million</td><td><b>No</b></td></tr>
-              <tr><th scope="row">Beetles triple each year</th><td>$12.4 million</td><td>$18.8 million</td><td><b>No</b></td></tr>
-              <tr><th scope="row">Twice as many beetles arrive from outside</th><td>$11.6 million</td><td>$7.5 million</td><td>Yes, but by less</td></tr>
-              <tr><th scope="row">Three times as many arrive</th><td>$11.8 million</td><td>$10.6 million</td><td>Only just</td></tr>
-              <tr><th scope="row">Ten times as many arrive</th><td>$12.3 million</td><td>$23.1 million</td><td><b>No</b></td></tr>
-              <tr><th scope="row">The outbreak never takes off</th><td>$1.0 million</td><td>$1.5 million</td><td><b>No</b>, the plan is then like insurance you did not need</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="rt-hint">In western Alberta, ground crews found about 65% of attacked trees in years with few beetles arriving, and as few as 40% in years with many.<sup><a href="#src-10">10</a></sup> The starting value of 50% sits between the two. Changing one value at a time, acting early stops paying once crews find fewer than about 36%, or once beetles grow more than about 2.6 times a year. Those are the first two numbers a pilot should measure.</p>
-        <h3 class="rt-h3" id="costs">Where the costs come from</h3>
+        </details>
+        <details class="rt-fold" id="costs">
+          <summary><h3>Where the costs come from</h3><span>Nine starting costs: which are published and which are my estimates</span></summary>
         <div class="table-wrap rt-tab rt-vs">
           <table>
             <thead><tr><th scope="col">Cost</th><th scope="col">Starting value</th><th scope="col">Basis</th></tr></thead>
@@ -283,7 +295,9 @@
           </table>
         </div>
         <p class="rt-hint">How far can these be wrong? With everything else at its starting value, finding and felling early still costs less than doing nothing until timber is worth less than about $13 per m³, or until finding and felling costs more than about $1,570 per m³.</p>
-        <h3 class="rt-h3">Sources</h3>
+        </details>
+        <details class="rt-fold" id="sources">
+          <summary><h3>Sources</h3><span>Fifteen reports and papers</span></summary>
         <ol class="rt-src">
           <li id="src-1">Forestry Canada Fire Danger Group (1992), <i>Development and structure of the Canadian Forest Fire Behavior Prediction System</i>, ST-X-3; Wotton, Alexander and Taylor (2009), updates and revisions, GLC-X-10. Test cases from the <a href="https://cran.r-project.org/package=cffdrs" target="_blank" rel="noopener">cffdrs package</a>.</li>
           <li id="src-2">Carroll and others (2017), <a href="https://friresearch.ca/data/MPBEP_2017_07_%20Control%20Efficacy%20report_0.pdf" target="_blank" rel="noopener">Assessing the effectiveness of Alberta's mountain pine beetle control program</a>, fRI Research (PDF).</li>
@@ -301,13 +315,14 @@
           <li id="src-14">Hart, Schoennagel, Veblen and Chapman (2015), <a href="https://doi.org/10.1073/pnas.1424037112" target="_blank" rel="noopener">Area burned in the western United States is unaffected by recent mountain pine beetle outbreaks</a>, <i>PNAS</i> 112(14).</li>
           <li id="src-15">Johnson, Brush and Lewis (2024), <a href="https://arxiv.org/abs/2409.05320" target="_blank" rel="noopener">Stratified dispersal explains mountain pine beetle's range expansion in Alberta</a>, preprint.</li>
         </ol>
+        </details>
         <p class="pp-note"><b>About these demos.</b> They are small and simplified, made for this page, and not taken from any client project. They are not endorsed by the agencies whose data and publications they use, and they should not be used to plan treatments or fight a fire.</p>
       </div>
     </section>
     <section class="section pp-related" id="work" aria-labelledby="work-h">
       <div class="container">
         <h2 id="work-h">Work it builds on</h2>
-        <p class="df-work-lead">Parts of a twin I have already delivered: reporting platforms, data hubs, outbreak models and treatment economics.</p>
+        <p class="df-work-lead">Projects that use parts of a twin: reporting platforms, data hubs, outbreak models and treatment economics. Some are finished and some are still under way, as marked. None of them is a full twin.</p>
         <div class="projects-grid">{cards}</div>
         <p class="pp-note">Work done in university or government positions was delivered by those organizations and is listed as experience.</p>
       </div>

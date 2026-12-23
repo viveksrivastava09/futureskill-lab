@@ -96,7 +96,7 @@ window.SITE = {
       challenge: "The province treats mountain pine beetle infestations in northern British Columbia. Treatment has a cost, and deciding where and how much to treat needs an estimate of what the treatments cost and what they protect.",
       did: [
         "An estimate of the economic impacts of mountain pine beetle treatments in northern British Columbia.",
-        "Builds on earlier work: the national estimate of what crop insect pests cost Canada, mountain pine beetle outbreak models and the BC Bark Beetle Data Hub."
+        "Builds on earlier work: the estimate of what insect pests cost Prairie farmers, mountain pine beetle outbreak models and the BC Bark Beetle Data Hub."
       ],
       outcome: [
         "Project under way. Results will be added here when they can be shared."
@@ -150,7 +150,7 @@ window.SITE = {
         "Overlaid those limits on the beetle's projected range to find where the beetle and its fungi match and where they part ways."
       ],
       outcome: [
-        "The models reproduce the beetle's current range well (mean true skill statistic 0.72-0.79 on validation data).",
+        "The models match the beetle's current range with a mean true skill statistic of 0.72-0.79 on validation data, where 1 is a perfect match and 0 is no better than chance. Scores like this can run high when validation records sit close to the ones used for fitting.",
         "For the beetle alone, suitable habitat grows by about 180,000 km² by 2100 under SSP2-4.5 and by about 310,000 km² under SSP5-8.5, mostly to the north.",
         "With the fungal limits added, outbreak range may contract in the US Rocky Mountains (Wyoming, Colorado and Utah) and in western boreal Alberta, and spread east into boreal jack pine may be more limited than expected.",
         "Manuscript in preparation with Allan Carroll (UBC) and the Canadian Forest Service. Related work was presented at IUFRO 2022 in Lisbon."
@@ -176,6 +176,7 @@ window.SITE = {
         "Built automated pipelines joining legacy provincial forest health records with new data streams and remote sensing products."
       ],
       outcome: [
+        "District planners and licensees across the province could open the same outbreak risk maps in one place, and crews could send field surveys to it from a phone.",
         "Featured in BC Forest Professional (2023 and 2025).",
         "Poster at the Esri User Conference, San Diego (2024), and a talk at the 7th Annual Bark Beetle Summit (2023)."
       ],
@@ -202,7 +203,7 @@ window.SITE = {
         "Modelled western balsam bark beetle dynamics in a warming climate."
       ],
       outcome: [
-        "A practical early-warning capability for provincial timber assets.",
+        "An early-warning model for forest pest outbreaks, and range forecasts for five or more forest insects, delivered to provincial forest health planners.",
         "Supported by two BC Ministry of Forests grants (CAD $60,000 and $50,000)."
       ],
       tools: ["R", "Python", "k-nearest neighbours", "Climate scenarios", "Statistical modelling"]
@@ -210,23 +211,24 @@ window.SITE = {
     {
       id: "cost",
       slug: "crop-insect-pest-cost-canada",
-      title: "What crop insect pests cost Canada",
+      title: "What insect pests cost Prairie farmers",
       status: "completed",
       years: "2023-2025",
       sectors: ["agriculture", "research"],
       role: "Lead author",
       with: "Agriculture and Agri-Food Canada",
-      summary: "The first national estimate of the total cost of Prairie crop insect pests to Canada.",
-      takeaway: "Crop insect pests cost Canada about $204 million a year. It is the first national figure, and it is now used to set research funding priorities.",
-      metric: { value: "~$204M", label: "per year, national estimate" },
-      challenge: "Research funding for crop pests was set without a national figure for what those pests actually cost, and economic thresholds were calculated in inconsistent ways.",
+      summary: "The first published estimate of what insect pests cost Prairie farmers in total, with the data gaps that limit it.",
+      takeaway: "Insect pests cost Prairie farmers about $204 million in an average year. Flea beetles, grasshoppers, cutworms and lygus bugs lead the list.",
+      metric: { value: "~$204M", label: "in an average year, on the Prairies" },
+      challenge: "There was no estimate of what insect pests cost Prairie agriculture in total. Key pests had no survey or no economic threshold, and nobody kept records of the area affected or treated.",
       did: [
-        "Compiled and analysed economic impact estimates for Prairie crop insect pests.",
-        "Identified structural gaps in how economic thresholds are calculated, and how the national estimate can be improved."
+        "Estimated the cost of each pest from ten years of annual reports (2015 to 2024) in the minutes of the Western Committee on Crop Pests.",
+        "Identified structural gaps in how economic thresholds are calculated, and set out which records would improve the estimate."
       ],
       outcome: [
         "About CAD $204 million a year, published in the Canadian Journal of Plant Science (2025).",
-        "Covered by The Western Producer and Top Crop Manager. The figure is now used to set research funding priorities."
+        "The estimate rests on reported scores and assumed values, so it is approximate. The paper asks for standard pest reports, so the next one is firmer and research money can go where the losses are.",
+        "Covered by The Western Producer and Top Crop Manager."
       ],
       tools: ["Economic analysis", "Literature synthesis"]
     },
@@ -264,17 +266,19 @@ window.SITE = {
       sectors: ["forests", "research"],
       role: "Principal investigator · lead author",
       with: "University of British Columbia · fRI Research (Federal-Provincial Mountain Pine Beetle Research Program)",
-      summary: "Models that track where insect outbreaks will be, year by year, as well as where a species could live.",
-      takeaway: "The first landscape-scale model of its kind for an irruptive folivore, the western spruce budworm, predicts where outbreaks will be year by year, not only where the insect could live.",
+      summary: "Models that estimate where insect outbreaks are most likely, year by year, and not only where a species could live.",
+      takeaway: "Models that follow the climate and the trees year by year estimate where mountain pine beetle and western spruce budworm outbreaks are most likely, not only where the insects could live.",
       numbers: [{ value: "2", label: "species modelled" }, { value: "2", label: "papers in Ecological Modelling" }],
-      metric: { value: "First", label: "DODM for an irruptive folivore" },
+      metric: { value: "Year by year", label: "outbreak likelihood maps" },
       challenge: "Standard species distribution models show where a species could live. Managers dealing with outbreak insects need to know where outbreaks will happen next.",
       did: [
         "Dynamic distribution model for mountain pine beetle, including its potential spread into Canada's boreal forest.",
-        "The first dynamic outbreak distribution model (DODM) at landscape scale for an irruptive folivore, the western spruce budworm.",
+        "A dynamic outbreak distribution model (DODM) for the western spruce budworm, built from decades of aerial survey records of where outbreaks were and were not found.",
         "Combined remote sensing, phenology and machine learning."
       ],
       outcome: [
+        "For mountain pine beetle, the dynamic model predicted better on independent test data than a standard one that treats the climate as fixed (2023 paper).",
+        "For budworm, the best predictor was whether larvae emerge in spring just as the buds open (2024 paper).",
         "Two papers in Ecological Modelling (2023, 2024).",
         "CAD $180,000 research grant as principal investigator, with Allan Carroll."
       ],

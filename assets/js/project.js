@@ -12,6 +12,18 @@
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* ------------------------------------------------------------ folded sections: a link to something inside opens them */
+  // Folded sections marked data-wide start open where there is room for them
+  if (window.matchMedia("(min-width: 761px)").matches) $$("details[data-wide]").forEach(function (d) { d.open = true; });
+  function unfold(id) {
+    var el = /^[\w-]+$/.test(id) && document.getElementById(id), box = el && el.closest("details"), shut = false;
+    for (; box; box = box.parentElement && box.parentElement.closest("details")) if (!box.open) { box.open = true; shut = true; }
+    if (shut) el.scrollIntoView();
+  }
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) unfold(a.getAttribute("href").slice(1)); });
+  window.addEventListener("hashchange", function () { unfold(location.hash.slice(1)); });
+  if (location.hash) unfold(location.hash.slice(1));
+
   /* ------------------------------------------------------------ menu */
   var header = $(".site-header"), navToggle = $("#navToggle"), navLinks = $("#navLinks");
   function setMenu(open) {

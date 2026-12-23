@@ -133,25 +133,8 @@
     });
   })();
 
-  // Sector service lists: the strongest three show, the rest fold away
-  $$(".agri-services").forEach(function (list) {
-    var cards = $$(".asvc", list);
-    if (cards.length <= 3) return;
-    var extra = cards.slice(3);
-    extra.forEach(function (c) { c.hidden = true; });
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "show-more";
-    b.setAttribute("aria-expanded", "false");
-    b.textContent = "Show all " + cards.length + " services";
-    list.parentNode.insertBefore(b, list.nextSibling);
-    b.addEventListener("click", function () {
-      var open = b.getAttribute("aria-expanded") === "true";
-      extra.forEach(function (c) { c.hidden = open; if (!open) c.classList.add("is-in"); });
-      b.setAttribute("aria-expanded", open ? "false" : "true");
-      b.textContent = open ? "Show all " + cards.length + " services" : "Show fewer services";
-    });
-  });
-
+  // Folded sections marked data-wide start open where there is room for them
+  if (window.matchMedia("(min-width: 761px)").matches) $$("details[data-wide]").forEach(function (d) { d.open = true; });
 
   /* --------------------------------------------------- SDM interactive lab */
   (function sdmLab() {
