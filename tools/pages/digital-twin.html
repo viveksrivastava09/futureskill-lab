@@ -59,7 +59,7 @@
           <h2 id="bill-h">Four plans, the same beetles, the same fires, one total</h2>
           <p>Every plan meets the same 100 simulated fires. Change any number and the page works it out again.</p>
         </header>
-        <noscript><p class="rt-big">With the starting values, doing nothing costs about $11.3 million over 20 years. Finding and felling beetle trees early costs about $1.7 million, prevention included.</p><p>The calculator needs JavaScript. The method and sources are below.</p></noscript>
+        <noscript><p class="rt-big">With the starting values, doing nothing costs about $11.3 million over 20 years. Finding and felling beetle trees early costs about $2.8 million, prevention included. These are estimates for a simulated forest.</p><p>The calculator needs JavaScript. The method and sources are below.</p></noscript>
         <div class="rt-bill-grid">
           <form class="rt-ctl" id="rtForm" aria-label="Assumptions">
             <h3>Beetle</h3>
@@ -77,10 +77,11 @@
             <input type="range" id="cOth" min="0" max="200000" step="5000" value="0">
             <p class="rt-hint">Damage for each hectare burned, on top of timber. Zero means timber only.</p>
             <details><summary>Unit costs, in Canadian dollars</summary>
+              <p class="rt-hint">Timber value, survey, upkeep, the crew limit and the discount rate are my own estimates. The rest start from published figures. <a href="#costs">See where each one comes from</a>.</p>
               <div class="rt-nums">
                 <label>Timber value, per m³<input type="number" id="nPrice" min="0" max="500" step="5" value="45"></label>
-                <label>Beetle survey, per ha of pine a year<input type="number" id="nSurvey" min="0" max="200" step="1" value="5"></label>
-                <label>Felling attacked trees, per m³<input type="number" id="nFell" min="0" max="2000" step="10" value="150"></label>
+                <label>Yearly beetle survey, per ha of pine<input type="number" id="nSurvey" min="0" max="200" step="1" value="5"></label>
+                <label>Finding and felling attacked trees, per m³<input type="number" id="nFell" min="0" max="5000" step="10" value="450"></label>
                 <label>Crew limit, m³ a year<input type="number" id="nCap" min="0" max="50000" step="500" value="3000"></label>
                 <label>Thinning a fuel break, per ha<input type="number" id="nThin" min="0" max="50000" step="100" value="7100"></label>
                 <label>Upkeep of a break after 10 years, per ha<input type="number" id="nKeep" min="0" max="50000" step="100" value="1500"></label>
@@ -97,7 +98,7 @@
             <p class="rt-sub" id="rSub"></p>
             <div class="rt-prog" id="rProg"><i></i></div>
             <figure class="rt-bars">
-              <figcaption>Expected cost over 20 years, million dollars today</figcaption>
+              <figcaption>Estimated cost over 20 years, million dollars today</figcaption>
               <ul class="rt-legend" id="rLeg"></ul>
               <div id="rBars"></div>
             </figure>
@@ -197,7 +198,7 @@
               <tr><th scope="row">Fire</th><td>Canadian FBP equations, one steady wind per fire</td><td>The same equations with hourly weather, spotting and mapped fuels, run beside the tools your wildfire service uses</td></tr>
               <tr><th scope="row">Growth, harvest and carbon</th><td>The separate 100-year demo above, on synthetic stands</td><td>The growth and yield models your province already relies on, with your harvest and planting rules</td></tr>
               <tr><th scope="row">Climate</th><td>Three fixed levels of fire weather</td><td>Future scenarios that shift growth, fire weather and where pests can live</td></tr>
-              <tr><th scope="row">Costs</th><td>Published averages and round figures you can edit</td><td>Your contracts, stumpage, suppression records and values at risk</td></tr>
+              <tr><th scope="row">Costs</th><td>Estimates you can edit, <a href="#costs">some from published figures</a></td><td>Your contracts, stumpage, suppression records and values at risk</td></tr>
               <tr><th scope="row">Uncertainty</th><td>100 fires, one beetle history</td><td>Many beetle, weather and price futures, with ranges on every number</td></tr>
             </tbody>
           </table>
@@ -221,13 +222,31 @@
             <h3>Fire</h3>
             <p>Spread and intensity come from the Canadian Forest Fire Behavior Prediction System, with slope and wind combined as its authors describe.<sup><a href="#src-1">1</a></sup> Fire then takes the fastest path from cell to cell.<sup><a href="#src-6">6</a></sup> A finished fuel break stops a fire arriving below 4,000 kW/m, a common limit for holding a line. Stronger fires cross it.</p>
             <h3>Costs</h3>
-            <p>Losses and spending are discounted to today. Thinning uses the B.C. average of about $7,100 a hectare, and firefighting sits within the $390 to $830 a hectare that follows from B.C. season totals.<sup><a href="#src-3">3</a></sup> Timber value, survey, felling and replanting are round figures of mine, there to be edited. The default counts timber, firefighting and replanting only. Homes, health, tourism and water start at zero because they differ so much by place.</p>
+            <p>Losses and spending are discounted to today. Every dollar figure here is an estimate, and you can change each one. <a href="#costs">The table below</a> says which start from published figures and which are my own. The default counts timber, firefighting and replanting only. Homes, health, tourism and water start at zero because they differ so much by place.</p>
             <h3>What it leaves out</h3>
             <p>Trees do not grow back over the 20 years. Fires do not throw embers ahead or change with the hour, and their behaviour in fuel breaks is simplified. Salvage income is not counted, so the loss from doing nothing is somewhat high where dead trees could still be sold.</p>
             <h3>How it was checked</h3>
             <p>The fire equations reproduce published test cases from the Canadian Forest Service to within 0.04%. The whole model was written twice, in JavaScript and Python, and the two agree. It has not been compared with the real history of this valley. A pilot would do that first.</p>
           </div>
         </div>
+        <h3 class="rt-h3" id="costs">Where the costs come from</h3>
+        <div class="table-wrap rt-tab rt-vs">
+          <table>
+            <thead><tr><th scope="col">Cost</th><th scope="col">Starting value</th><th scope="col">Basis</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Timber value</th><td>$45 per m³</td><td><b>My estimate</b> of what standing timber is worth. For scale, spruce, pine and balsam sawlogs in the B.C. Interior sold for an average of $114 per m³ from July to September 2026, before any logging or hauling cost is taken off.<sup><a href="#src-8">8</a></sup> The province's own fee for lodgepole pine sawlogs averaged between $0.55 and $13.54 by zone in December 2026.<sup><a href="#src-9">9</a></sup></td></tr>
+              <tr><th scope="row">Finding and felling</th><td>$450 per m³</td><td><b>Published, plus one assumption.</b> Alberta spent $456 million and removed about 1.43 million infested trees, close to $320 a tree for the whole program.<sup><a href="#src-10">10</a></sup> I assume 0.7 m³ in a tree. Not adjusted for inflation.</td></tr>
+              <tr><th scope="row">Yearly survey</th><td>$5 per ha of pine</td><td><b>My estimate.</b> For scale, surveys and removal together averaged about $1 a hectare in lightly infested parts of Alberta in 2015, and about $40 in heavily infested ones.<sup><a href="#src-10">10</a></sup></td></tr>
+              <tr><th scope="row">Crew limit</th><td>3,000 m³ a year</td><td><b>My assumption.</b> The starting plan never reaches it.</td></tr>
+              <tr><th scope="row">Thinning</th><td>$7,100 per ha</td><td><b>Published.</b> The average that follows from about $80 million spent on 11,246 ha in B.C.<sup><a href="#src-3">3</a></sup></td></tr>
+              <tr><th scope="row">Upkeep of a break</th><td>$1,500 per ha</td><td><b>My estimate.</b> I did not find a published average.</td></tr>
+              <tr><th scope="row">Firefighting</th><td>$600 per ha burned</td><td><b>Published range.</b> B.C. season totals work out to between $390 and $830 a hectare.<sup><a href="#src-3">3</a></sup></td></tr>
+              <tr><th scope="row">Replanting</th><td>$2,000 per ha</td><td><b>Published range.</b> A 2021 B.C. government guide lists $800 to $1,000 for planting and $500 to $3,000 for preparing the site.<sup><a href="#src-11">11</a></sup></td></tr>
+              <tr><th scope="row">Discount rate</th><td>3% a year</td><td><b>My assumption.</b> The plans keep the same order at 0% and at 6%.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rt-hint">How far can these be wrong? With everything else at its starting value, finding and felling early still costs less than doing nothing until timber is worth less than about $7 per m³, or until finding and felling costs more than about $2,800 per m³.</p>
         <h3 class="rt-h3">Sources</h3>
         <ol class="rt-src">
           <li id="src-1">Forestry Canada Fire Danger Group (1992), <i>Development and structure of the Canadian Forest Fire Behavior Prediction System</i>, ST-X-3; Wotton, Alexander and Taylor (2009), updates and revisions, GLC-X-10. Test cases from the <a href="https://cran.r-project.org/package=cffdrs" target="_blank" rel="noopener">cffdrs package</a>.</li>
@@ -237,6 +256,10 @@
           <li id="src-5">Perrakis, Lanoville, Taylor and Hicks (2014), <a href="https://doi.org/10.4996/fireecology.1002010" target="_blank" rel="noopener">Modeling wildfire spread in mountain pine beetle-affected forest stands</a>, <i>Fire Ecology</i> 10(2).</li>
           <li id="src-6">Finney (2002), Fire growth using minimum travel time methods, <i>Canadian Journal of Forest Research</i> 32.</li>
           <li id="src-7">Natural Resources Canada (October 14, 2026), <a href="{nrcan}" target="_blank" rel="noopener">news release on the New Brunswick Strategic Innovation Centre in Digital Forestry</a>.</li>
+          <li id="src-8">B.C. Ministry of Forests, <a href="https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/forestry/timber-pricing/interior-timber-pricing/interior-log-market-reports/3mi_sept_26.pdf" target="_blank" rel="noopener">Interior log market report, July to September 2026</a> (PDF).</li>
+          <li id="src-9">B.C. Ministry of Forests, <a href="https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/forestry/timber-pricing/interior-timber-pricing/interior_non-appraised_tabular_rates_dec_26.pdf" target="_blank" rel="noopener">Interior sawlog stumpage rate tables, December 1, 2026</a> (PDF), table 6-1.</li>
+          <li id="src-10">Hodge, Cooke and McIntosh (2017), <a href="https://www.ccfm.org/wp-content/uploads/2020/08/A-Strategic-Approach-to-Slow-the-Spread-of-Mountain-Pine-Beetle-across-Canada-2017.pdf" target="_blank" rel="noopener">A strategic approach to slow the spread of mountain pine beetle across Canada</a>, Canadian Council of Forest Ministers (PDF). Costs per tree and per hectare are my division of its totals.</li>
+          <li id="src-11">Government of B.C. (2021), <a href="https://www2.gov.bc.ca/assets/gov/environment/natural-resource-stewardship/nrs-climate-change/applied-science/262362_attachment_1_-_forest_management_strategies_for_offsets_march_2021.pdf" target="_blank" rel="noopener">Forest management strategies for creating carbon offsets</a> (PDF), table 1.</li>
         </ol>
         <p class="pp-note"><b>About these demos.</b> They are small and simplified, made for this page, and not taken from any client project. They are not endorsed by the agencies whose data and publications they use, and they should not be used to plan treatments or fight a fire.</p>
       </div>
